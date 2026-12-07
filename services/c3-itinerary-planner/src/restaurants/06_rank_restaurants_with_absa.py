@@ -5,6 +5,8 @@ import pandas as pd
 
 import numpy as np
 
+from evidence import load_absa_evidence
+
 
 
 
@@ -342,11 +344,13 @@ restaurants = pd.read_csv(
 
 
 
-absa = pd.read_csv(
+absa = load_absa_evidence(ABSA_FILE)
 
-    ABSA_FILE
-
-)
+if not ABSA_FILE.exists():
+    print(
+        "Restaurant ABSA evidence is unavailable; "
+        "ranking with the existing cuisine-and-detour fallback."
+    )
 
 
 
