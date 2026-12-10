@@ -24,6 +24,7 @@ from src.utils import (
     random_delay, apply_stealth, clean_text,
     generate_review_id, generate_entity_id, anonymize_author
 )
+from src.processing.review_fields import parse_google_score, clean_google_date
 
 class GoogleMapsReviewExtractor(BaseExtractor):
     def __init__(self, output_file=REVIEWS_GOOGLEMAPS_FILE):
@@ -128,7 +129,9 @@ class GoogleMapsReviewExtractor(BaseExtractor):
                         const author = getTxt('.d4r55, .WNx5Ec');
                         const authorStats = getTxt('.RfnDt');
                         const text = getTxt('.wiI7pd, .MyEned');
-                        const date = getTxt('.rsqaWe');
+                        // Hotel reviews show the date as "4 months ago on Google" in span.xRkPPb (added 2026-12-01;
+                        // before, 97% of the collected Google reviews had no date)
+                        const date = getTxt('.rsqaWe') || getTxt('span.xRkPPb');
                         const likes = getTxt('span[aria-label*="Like"], .GBkF3d');
                         let score = 5.0;
                         const starEl = c.querySelector('span.kvMYJc, span[aria-label*="star"]');
@@ -137,13 +140,24 @@ class GoogleMapsReviewExtractor(BaseExtractor):
                             const match = aria.match(/([0-9]+(\.[0-9]+)?)/);
                             if (match) score = parseFloat(match[1]);
                         }
+                        // Added 2026-12-01: hotel reviews show the score as text "4/5" (no star icon), so the
+                        // star reader above found nothing and kept 5.0. Both texts are read in Python.
+                        const starAria = starEl ? (starEl.getAttribute('aria-label') || '') : '';
+                        let scoreText = getTxt('span.fzvQIb');
+                        if (!scoreText) {
+                            const leaf = Array.from(c.querySelectorAll('span')).find(e => e.children.length === 0 &&
+                                /^\s*[0-5]([.,][0-9])?\s*\/\s*5\s*$/.test(e.innerText || ''));
+                            scoreText = leaf ? leaf.innerText.trim() : '';
+                        }
                         return {
                             author: author || 'Google User',
                             authorStats,
                             text,
                             date,
                             likes,
-                            score
+                            score,
+                            starAria,
+                            scoreText
                         };
                     });
                 }""")
@@ -159,7 +173,7 @@ class GoogleMapsReviewExtractor(BaseExtractor):
 
                     author_raw = card.get("author", "Google User")
                     author_hashed = anonymize_author(author_raw)
-                    rev_date = card.get("date", "Recent")
+                    rev_date = clean_google_date(card.get("date", "Recent"))
                     rev_id = generate_review_id(hotel_id, author_raw, rev_date, text[:25])
                     compound_key = (hotel_id, author_hashed, rev_date, "")
 
@@ -167,6 +181,9 @@ class GoogleMapsReviewExtractor(BaseExtractor):
                         continue
 
                     stats_str = card.get("authorStats", "")
+                    # Score 1-5: the "4/5" text or the star label; if neither can be read, the old value (default 5.0)
+                    score_read = parse_google_score(card.get("starAria", ""), card.get("scoreText", ""))
+                    score_val = score_read if score_read is not None else float(card.get("score", 5.0))
                     rev_count_match = re.search(r'([0-9]+)\s+reviews', stats_str)
                     author_total_reviews = int(rev_count_match.group(1)) if rev_count_match else (10 if "Local Guide" in stats_str else 2)
 
@@ -190,7 +207,7 @@ class GoogleMapsReviewExtractor(BaseExtractor):
                         "review_id": rev_id,
                         "source_platform": "Google Maps",
                         "review_date": rev_date,
-                        "rating_score": float(card.get("score", 5.0)),
+                        "rating_score": score_val,
                         "review_title": "",
                         "positive_text": text,
                         "negative_text": "",
@@ -206,7 +223,7 @@ class GoogleMapsReviewExtractor(BaseExtractor):
                         "traveler_type": "Solo traveller",
                         "room_type": "Standard",
                         "text_length_words": len(text.split()),
-                        "sentiment_rating_disparity": round(abs(float(card.get("score", 5.0)) - (float(hotel.get("platform_overall_rating", 8.0)) / 2.0)), 2),
+                        "sentiment_rating_disparity": round(abs(score_val - (float(hotel.get("platform_overall_rating", 8.0)) / 2.0)), 2),
                         "trust_score": 0.0,
                         "is_suspicious": 0,
                         "aspect_food_sentiment": "Neutral",

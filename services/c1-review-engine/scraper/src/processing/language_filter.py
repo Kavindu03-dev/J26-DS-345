@@ -23,11 +23,27 @@ COMMON_ENGLISH_WORDS = {
     "place", "view", "location", "nice", "service", "food", "pool", "bed"
 }
 
+# A review with at least this many words must have this share of common English words (added 2026-12-01).
+LONG_REVIEW_WORDS = 15
+LONG_REVIEW_MIN_ENGLISH_SHARE = 0.12
+
+
 def is_english_heuristic(text: str) -> bool:
-    """Fast lexical heuristic fallback to check if a review is in English."""
+    """Fast lexical heuristic fallback to check if a review is in English.
+
+    Fixed 2026-12-01: a long review (15+ words) now needs the same 12% share of common English words, counted
+    over ALL its words (also accents, Cyrillic, Tamil ...). Before, any 3 common words ("in", "we", "hotel")
+    were enough, and non-Latin words were not counted at all, so long German, Dutch or Russian reviews passed
+    (565 of the 39,399 reviews in the 28 Nov data). Short reviews keep the old rule ("Very Good" stays English).
+    """
     if not text:
         return False
-    
+
+    all_words = re.findall(r"[^\W\d_]{2,}", text.lower())
+    if len(all_words) >= LONG_REVIEW_WORDS:
+        english = sum(1 for w in all_words if w in COMMON_ENGLISH_WORDS)
+        return english / len(all_words) >= LONG_REVIEW_MIN_ENGLISH_SHARE
+
     words = re.findall(r'\b[a-zA-Z]{2,}\b', text.lower())
     if not words:
         return False

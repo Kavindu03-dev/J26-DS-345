@@ -9,7 +9,7 @@ import sys
 import json
 import time
 from pathlib import Path
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Tuple
 
 if hasattr(sys.stdout, 'reconfigure'):
     try:
@@ -140,7 +140,7 @@ class BatchEnricher:
                 r_score = float(r.get("rating_score", 8.0) or 8.0)
             except (ValueError, TypeError):
                 r_score = 8.0
-            _, p_disp = self.trust_engine.calculate_rating_disparity(r_score, baseline_10)
+            _, p_disp = self.trust_engine.calculate_rating_disparity(r_score, baseline_10, r.get("source_platform"))
 
             # 3. ABSA 6-Aspect Sentiment Analysis
             absa_res = self.absa_engine.analyze_review(r, baseline_rating_10=baseline_10)

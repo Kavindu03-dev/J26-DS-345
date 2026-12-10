@@ -133,3 +133,9 @@ TRUST_PARAMS = {
     "suspicious_trust_threshold": 0.22, # Flagged as suspicious if trust < threshold
     "suspicious_short_word_len": 6,    # Short unverified extreme reviews flagged
 }
+
+# Outputs for Component 2 (hotel ranking + fair price), added 2026-11-28 with the C1 owner's agreement.
+# Made by src/04_aggregation_alerts/05_export_c2_inputs.py from the stage 04 results (no C1 logic changes).
+C2_HOTELS_JSON = DATA_DIR / "c2_hotels.json"                              # {booking_hotel_id: hotel record}
+C2_TRUSTED_REVIEWS_CSV = PROCESSED_DATA_DIR / "c2_trusted_reviews.csv.gz" # one row per trusted review, gzip CSV (not in git)
+C2_EXPORT_REPORT = PROCESSED_DATA_DIR / "c2_export_report.json"           # counts and coverage

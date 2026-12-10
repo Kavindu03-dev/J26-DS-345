@@ -5,6 +5,7 @@ Port: 8001
 """
 
 import csv
+import gzip
 import json
 from pathlib import Path
 from typing import Dict, List, Any, Optional
@@ -14,6 +15,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from src.config import (
+    C2_HOTELS_JSON,
+    C2_TRUSTED_REVIEWS_CSV,
     HOTELS_SEED_FILE,
     REVIEWS_BOOKING_FILE,
     REVIEWS_GOOGLEMAPS_FILE,
@@ -722,4 +725,90 @@ def get_benchmarks_summary():
         "ranking_ablation": ranking_ablation_data,
         "halflife_sensitivity": sensitivity_data,
         "temporal_backtest": backtest_data
+    }
+
+
+# ============================================================
+# OUTPUTS FOR COMPONENT 2 (added 2026-11-28, with the C1 owner's agreement)
+# Read-only views of the stage 04 results by Booking.com hotel id, made by
+# src/04_aggregation_alerts/05_export_c2_inputs.py. No trust / aspect logic here.
+# ============================================================
+
+_C2_CACHE: Dict[str, Any] = {"hotels_mtime": None, "hotels": {}, "reviews_mtime": None, "reviews": {}}
+
+
+def get_c2_hotels() -> Dict[str, Dict[str, Any]]:
+    """{booking_hotel_id: record} from data/c2_hotels.json (read again when the file changes)."""
+    path = Path(C2_HOTELS_JSON)
+    if not path.exists():
+        return {}
+    mtime = path.stat().st_mtime
+    if _C2_CACHE["hotels_mtime"] != mtime:
+        with open(path, "r", encoding="utf-8") as f:
+            _C2_CACHE["hotels"] = json.load(f)
+        _C2_CACHE["hotels_mtime"] = mtime
+    return _C2_CACHE["hotels"]
+
+
+def get_c2_trusted_reviews() -> Dict[str, List[Dict[str, Any]]]:
+    """{booking_hotel_id: [trusted review rows]} from data/processed/c2_trusted_reviews.csv.gz."""
+    path = Path(C2_TRUSTED_REVIEWS_CSV)
+    if not path.exists():
+        return {}
+    mtime = path.stat().st_mtime
+    if _C2_CACHE["reviews_mtime"] != mtime:
+        grouped: Dict[str, List[Dict[str, Any]]] = {}
+        csv.field_size_limit(2 ** 31 - 1)
+        opener = gzip.open if path.suffix == ".gz" else open
+        with opener(path, "rt", encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                grouped.setdefault(row["booking_hotel_id"], []).append(row)
+        _C2_CACHE["reviews"], _C2_CACHE["reviews_mtime"] = grouped, mtime
+    return _C2_CACHE["reviews"]
+
+
+def _c2_not_found(booking_hotel_id: str):
+    if not Path(C2_HOTELS_JSON).exists():
+        detail = ("The Component 2 export is not made yet. Run: "
+                  "python src/04_aggregation_alerts/05_export_c2_inputs.py")
+    else:
+        detail = f"No Component 1 reviews for the Booking.com hotel '{booking_hotel_id}'."
+    raise HTTPException(status_code=404, detail=detail)
+
+
+@app.get("/c2/hotels")
+def list_c2_hotels():
+    """The Booking.com hotel ids that Component 1 has results for."""
+    hotels = get_c2_hotels()
+    return {"count": len(hotels), "booking_hotel_ids": sorted(hotels)}
+
+
+@app.get("/c2/hotels/{booking_hotel_id}")
+def get_c2_hotel(booking_hotel_id: str):
+    """One hotel for Component 2 by Booking.com id: the contract fields (aspect scores, trust, time-decay rating,
+    verified facts, last updated) + c1_hotel_id + quality_rating + review counts."""
+    rec = get_c2_hotels().get(booking_hotel_id)
+    if not rec:
+        _c2_not_found(booking_hotel_id)
+    return rec
+
+
+@app.get("/c2/hotels/{booking_hotel_id}/trusted-reviews")
+def get_c2_trusted_reviews_for_hotel(booking_hotel_id: str, limit: int = 100, newest_first: bool = True):
+    """The hotel's trusted reviews (not flagged suspicious by the trust engine) with text, date and trust score.
+    Reviews without a date come last."""
+    rec = get_c2_hotels().get(booking_hotel_id)
+    if not rec:
+        _c2_not_found(booking_hotel_id)
+    rows = list(get_c2_trusted_reviews().get(booking_hotel_id, []))
+    if newest_first:
+        rows.sort(key=lambda r: r.get("review_date") or "", reverse=True)
+    limit = max(1, min(int(limit), 1000))
+    return {
+        "booking_hotel_id": booking_hotel_id,
+        "c1_hotel_id": rec.get("c1_hotel_id"),
+        "hotel_name": rec.get("hotel_name", ""),
+        "trusted_reviews": len(rows),
+        "last_updated": rec.get("last_updated"),
+        "reviews": rows[:limit],
     }

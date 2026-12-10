@@ -17,6 +17,26 @@ from src.models.asd_calculator import AspectSpecificityDensityCalculator
 from src.models.ml_trust_classifier import MLTrustClassifier
 
 
+# Each review site's own score scale (added 2026-12-01)
+TEN_POINT_PLATFORMS = ("booking",)               # Booking.com: a review scores 1-10
+FIVE_POINT_PLATFORMS = ("google", "tripadvisor")  # Google Maps, TripAdvisor: 1-5 stars
+
+
+def review_score_on_10(score: float, platform: str = None) -> float:
+    """A review's score on the 1-10 scale, using the scale of the site it comes from.
+
+    Before 2026-12-01 the scale was guessed from the value: 5 or less meant "out of 5". That is right for
+    Google Maps and TripAdvisor stars, but a poor Booking.com review (5/10 or 4/10) was then doubled to 10/10
+    or 8/10. With the site known, its own scale is used; for an unknown site the old guess is kept.
+    """
+    p = str(platform or "").lower()
+    if any(k in p for k in TEN_POINT_PLATFORMS):
+        return score
+    if any(k in p for k in FIVE_POINT_PLATFORMS):
+        return score * 2.0
+    return score * 2.0 if score <= 5.0 else score
+
+
 class TrustEngine:
     def __init__(self, params: Dict[str, Any] = None, use_ml_classifier: bool = True):
         self.params = params or TRUST_PARAMS
@@ -114,14 +134,15 @@ class TrustEngine:
         richness = 0.30 + 0.70 * (math.log(1.0 + min(120, w_count)) / math.log(1.0 + 120))
         return max(0.25, min(1.0, richness))
 
-    def calculate_rating_disparity(self, review_score: float, hotel_rating: float) -> Tuple[float, float]:
+    def calculate_rating_disparity(self, review_score: float, hotel_rating: float, platform: str = None) -> Tuple[float, float]:
         """
         Computes disparity penalty P_disp.
         review_score: rating given by user (normalized to 1-5 or 1-10)
         hotel_rating: hotel baseline rating (normalized to 1-10)
+        platform: review site, for its score scale (added 2026-12-01; None = old guess from the value)
         """
         # Standardize review_score to 1-10 scale for comparison
-        score_10 = review_score * 2.0 if review_score <= 5.0 else review_score
+        score_10 = review_score_on_10(review_score, platform)
         baseline_10 = hotel_rating if hotel_rating > 5.0 else hotel_rating * 2.0
 
         disparity = abs(score_10 - baseline_10)
@@ -158,7 +179,7 @@ class TrustEngine:
             r_score = float(review.get("rating_score", 8.0) or 8.0)
         except (ValueError, TypeError):
             r_score = 8.0
-        _, p_disp = self.calculate_rating_disparity(r_score, hotel_baseline_rating)
+        _, p_disp = self.calculate_rating_disparity(r_score, hotel_baseline_rating, review.get("source_platform"))
         # Disparity penalty is reduced if text is rich and detailed
         p_disp_adjusted = p_disp * (1.0 - 0.65 * i_text)
 
@@ -202,7 +223,7 @@ class TrustEngine:
             score = float(review.get("rating_score", 8.0) or 8.0)
         except (ValueError, TypeError):
             score = 8.0
-        score_5 = score / 2.0 if score > 5.0 else score
+        score_5 = review_score_on_10(score, review.get("source_platform")) / 2.0
         raw_v = review.get("is_verified_stay")
         if raw_v is None:
             is_verified = True
@@ -269,7 +290,7 @@ class TrustEngine:
                 raw_score = float(r.get("rating_score", 8.0) or 8.0)
             except (ValueError, TypeError):
                 raw_score = 8.0
-            score_5 = max(1.0, min(5.0, (raw_score / 2.0) if raw_score > 5.0 else raw_score))
+            score_5 = max(1.0, min(5.0, review_score_on_10(raw_score, r.get("source_platform")) / 2.0))
 
             # Effective weight combines trust and recency
             eff_weight = t_score * w_time

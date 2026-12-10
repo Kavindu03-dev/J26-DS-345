@@ -23,6 +23,11 @@ for d in [RAW_DIR, PROCESSED_DIR, CHECKPOINTS_DIR, LOG_DIR]:
 HOTELS_SEED_FILE = RAW_DIR / "hotels_seed.csv"
 DESTINATIONS_SEED_FILE = RAW_DIR / "destinations_seed.csv"
 REVIEWS_BOOKING_FILE = RAW_DIR / "reviews_raw_booking.csv"
+# Real scores / reviewer countries re-read for reviews already collected (--refresh-scores, added 2026-12-01)
+BOOKING_SCORE_FIXES_FILE = RAW_DIR / "reviews_booking_score_fixes.csv"
+# Random sample of each hotel's English Booking.com reviews (--random-sample, added 2026-12-01). Kept apart from
+# reviews_raw_booking.csv; the export uses a hotel's random sample instead of its older reviews once it has one.
+REVIEWS_BOOKING_RANDOM_FILE = RAW_DIR / "reviews_raw_booking_random.csv"
 REVIEWS_TRIPADVISOR_FILE = RAW_DIR / "reviews_raw_tripadvisor.csv"
 REVIEWS_GOOGLEMAPS_FILE = RAW_DIR / "reviews_raw_googlemaps.csv"
 MASTER_DATASET_FILE = PROCESSED_DIR / "research_dataset_unified.csv"
@@ -34,6 +39,13 @@ DEFAULT_HOTELS_PER_DISTRICT = 42
 DEFAULT_REVIEWS_PER_ENTITY = 60
 DEFAULT_MAX_PAGES_PER_ENTITY = 6
 MAX_DISCOVERY_PAGES = 4
+
+# Booking.com review order (switch added 2026-11-28 for Component 2).
+# Value of Booking.com's "Sort reviews by" box: MOST_RELEVANT (Booking.com's default = the old behaviour, nothing is
+# clicked), NEWEST_FIRST, OLDEST_FIRST, SCORE_DESC, SCORE_ASC. If the box is missing, the default order is kept.
+# Test 28 Nov 2026 (3 Ella hotels, 20 reviews each): NEWEST_FIRST gave only reviews from the last 12 months but
+# half the text (27 of 60 reviews under 5 words); MOST_RELEVANT gave 50 of 60 from the last 12 months and 2x the text.
+BOOKING_REVIEW_SORT = "MOST_RELEVANT"
 
 # Browser Automation & Anti-Bot Settings
 DEFAULT_HEADLESS = True
