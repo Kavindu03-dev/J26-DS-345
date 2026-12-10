@@ -1,0 +1,438 @@
+request,town,hotel_id,rank,fair,price,verdict,musts,breaks,not_sure,side
+T01,Ella,ananda-rest-ella,1,17530,11240,within range,"['budget', 'low_steps']",False,False,november
+T01,Ella,kithaya-ella,2,13100,4830,good value,"['budget', 'low_steps']",False,True,november
+T01,Ella,new-uduwara-guest,3,12110,5730,good value,"['budget', 'low_steps']",False,True,november
+T01,Ella,nat-city-ella,4,19040,14280,within range,"['budget', 'low_steps']",False,True,november
+T01,Ella,thotupala-breeze-ella,5,13710,9980,within range,"['budget', 'low_steps']",False,True,november
+T02,Bentota,shandaru-blue-bentota-bentota,1,89540,61740,within range,['beach'],False,False,november
+T02,Bentota,chitra-ayurveda,2,17230,11620,within range,['beach'],False,False,november
+T02,Bentota,oasey-beach,3,26320,17290,within range,['beach'],False,False,november
+T02,Bentota,paradise-road-the-villa-bentota,4,104290,106130,within range,['beach'],False,False,november
+T02,Bentota,sama-retreats-kosgoda,5,133240,151380,within range,['beach'],False,False,november
+T03,Galle,arken-lanka,1,12240,5620,good value,"['budget', 'wifi']",False,False,november
+T04,Kandy,sunset-hill-resort,1,87280,60690,within range,['near_hospital'],False,False,november
+T04,Kandy,elegant,2,153460,74020,good value,['near_hospital'],False,False,november
+T04,Kandy,the-radh,3,157200,111800,within range,['near_hospital'],False,False,november
+T04,Kandy,the-golden-crown,4,119170,106330,within range,['near_hospital'],False,False,november
+T04,Kandy,ceylon-ayur-green-resort,5,74430,70690,within range,['near_hospital'],False,False,november
+T05,Hikkaduwa,the-lilly-apartment,1,16930,9060,good value,"['budget', 'ac']",False,False,november
+T05,Hikkaduwa,kavana-resort-and-villa,2,20140,8260,good value,"['budget', 'ac']",False,False,november
+T05,Hikkaduwa,rominrich,3,20160,9810,good value,"['budget', 'ac']",False,False,november
+T05,Hikkaduwa,ritas,4,8080,8480,within range,"['budget', 'ac']",False,False,november
+T06,Nuwara Eliya,glendower,1,35410,30140,within range,['low_steps'],False,False,november
+T06,Nuwara Eliya,queenswood-cottage,2,39990,40940,within range,['low_steps'],False,False,november
+T06,Nuwara Eliya,araliya-green-hills,3,38830,38310,within range,['low_steps'],False,False,november
+T06,Nuwara Eliya,araliya-green-city,4,39520,45100,within range,['low_steps'],False,False,november
+T06,Nuwara Eliya,88th-nuwara-eliya,5,16480,20580,within range,['low_steps'],False,False,november
+T07,Trincomalee,bluewater-beach-resort,1,18440,10370,good value,"['beach', 'wheelchair_access']",False,False,november
+T07,Trincomalee,golden-beach-amp-restaurant,2,14190,12440,within range,"['beach', 'wheelchair_access']",False,False,november
+T07,Trincomalee,mrd-beach,3,22200,18610,within range,"['beach', 'wheelchair_access']",False,False,november
+T07,Trincomalee,shivas-beach-resort,4,21440,23730,within range,"['beach', 'wheelchair_access']",False,False,november
+T07,Trincomalee,eastern-pearl-resort-amp-restaurant-nilaveli,5,10470,12580,within range,"['beach', 'wheelchair_access']",False,True,november
+T08,Dambulla,pearl-dambulla,1,6450,4790,within range,['budget'],False,False,november
+T08,Dambulla,sigora-retreat,2,10180,4590,good value,['budget'],False,False,november
+T09,Habarana,cinnamon-eye,1,9630,4630,good value,['parking'],False,False,november
+T09,Habarana,sky-forest,2,13030,9180,within range,['parking'],False,False,november
+T09,Habarana,bts-resort,3,16860,12190,within range,['parking'],False,False,november
+T09,Habarana,the-ima-reserve-habarana,4,26450,18300,within range,['parking'],False,False,november
+T09,Habarana,habarana-y-y-resort,5,18270,12860,within range,['parking'],False,False,november
+T09,Pasikudah,sunrise-pasikuda,1,68300,43610,within range,['parking'],False,False,november
+T09,Pasikudah,kayjay-palms,2,20710,17310,within range,['parking'],False,False,november
+T09,Pasikudah,kalkudah-beach-house,3,113050,107210,within range,['parking'],False,False,november
+T09,Pasikudah,passi-bay,4,23690,15280,within range,['parking'],False,False,november
+T09,Pasikudah,amanda-beach-resort,5,18320,21220,within range,['parking'],False,False,november
+T10,Jaffna,wonder-stay,1,11070,6640,within range,['near_hospital'],False,False,november
+T10,Jaffna,thishalan,2,11870,7440,within range,['near_hospital'],False,False,november
+T10,Jaffna,alpsvilla,3,11640,7140,within range,['near_hospital'],False,False,november
+T10,Jaffna,jaffna-palace,4,17800,14350,within range,['near_hospital'],False,False,november
+T10,Jaffna,the-thinnai,5,47780,40670,within range,['near_hospital'],False,False,november
+T11,Negombo,skylurk-transit-negombo,1,11680,7320,within range,['budget'],False,False,november
+T11,Negombo,dutch-canel-retreat-boutique-villa-eith-free-airport-pickup,2,24620,17730,within range,['budget'],False,False,november
+T11,Negombo,sunsei-beach-negombo,3,17030,11560,within range,['budget'],False,False,november
+T11,Negombo,negombo-new-queen-39-s-palace,4,20580,12070,within range,['budget'],False,False,november
+T11,Negombo,leisureo-and-spa-negombo,5,30000,16200,good value,['budget'],False,False,november
+T12,Anuradhapura,glory-rajarata-lakeside-resort,1,26140,16730,within range,['budget'],False,False,november
+T12,Anuradhapura,sorriso-amp-restaurant,2,17840,16980,within range,['budget'],False,False,november
+T12,Anuradhapura,lake-wave,3,24820,18590,within range,['budget'],False,False,november
+T12,Anuradhapura,villa-delorenta,4,20960,13410,within range,['budget'],False,False,november
+T12,Anuradhapura,grand-villa-anuradhapura,5,21010,11270,good value,['budget'],False,False,november
+T13,Kalpitiya,dolphinchilling,1,10630,1180,good value,[],False,False,november
+T13,Kalpitiya,kitelantis,2,26740,17820,within range,[],False,False,november
+T13,Kalpitiya,kite-surfing-lanka,3,19210,15360,within range,[],False,False,november
+T13,Kalpitiya,ommesha-beach,4,25130,20050,within range,[],False,False,november
+T13,Kalpitiya,sea-sand-resort,5,11440,9360,within range,[],False,False,november
+T14,Ella,winwood-ella,1,17310,16580,within range,['low_steps'],False,False,november
+T14,Ella,city-grand,2,13680,11160,within range,['low_steps'],False,False,november
+T14,Ella,nine-arch-holiday-resort,3,18660,10480,good value,['low_steps'],False,True,november
+T14,Ella,new-uduwara-guest,4,8210,3730,good value,['low_steps'],False,True,november
+T14,Ella,the-ledge-ella,5,28880,26540,within range,['low_steps'],False,True,november
+T15,Sinharaja,summora,1,14210,9280,within range,['budget'],False,False,november
+T15,Sinharaja,mountain-village-amp-bar,2,29890,23370,within range,['budget'],False,False,november
+T15,Sinharaja,sankara-resort-by-rajanewa,3,16760,9820,within range,['budget'],False,False,november
+T16,Unawatuna,lavendish-beach-resort,1,57680,43690,within range,[],False,False,november
+T16,Unawatuna,rock-fort-beach-resort-unawatuna1,2,86630,56140,within range,[],False,False,november
+T16,Unawatuna,radisson-collection-resort-galle,3,190570,149800,within range,[],False,False,november
+T16,Unawatuna,angel-beach-unawatuna,4,126500,130180,within range,[],False,False,november
+T16,Unawatuna,selenya,5,137930,173560,within range,[],False,False,november
+T17,Colombo,vivid-colombo,1,18200,9400,within range,['budget'],False,False,november
+T17,Colombo,kings-colombo2,2,14280,8370,within range,['budget'],False,False,november
+T17,Colombo,four-petals-inn,3,11140,9750,within range,['budget'],False,False,november
+T17,Colombo,lafala-amp-service-apartment,4,13210,9470,within range,['budget'],False,False,november
+T17,Colombo,green-palace-inn,5,4980,6900,within range,['budget'],False,False,november
+T19,Kandy,sunset-hill-resort,1,28120,21870,within range,['near_hospital'],False,False,november
+T19,Kandy,mount-randholee-resorts-amp-spa,2,32340,20900,within range,['near_hospital'],False,False,november
+T19,Kandy,galaxy,3,17790,8170,good value,['near_hospital'],False,False,november
+T19,Kandy,juliyanvilla,4,9730,6360,within range,['near_hospital'],False,False,november
+T19,Kandy,earthbound-residence,5,20830,12560,within range,['near_hospital'],False,False,november
+T20,Bentota,lagoon-bentota-resort,1,32890,23900,within range,['budget'],False,False,november
+T20,Bentota,amberhouse,2,80960,27680,good value,['budget'],False,False,november
+T20,Bentota,bentota-luxe,3,22620,16350,within range,['budget'],False,False,november
+T20,Bentota,chitra-ayurveda,4,17200,11590,within range,['budget'],False,False,november
+T20,Bentota,southern-blue-sapphire,5,44170,38670,within range,['budget'],False,False,november
+H01,Kandy,galaxy,1,17090,9070,good value,['budget'],False,False,november
+H01,Kandy,juliyanvilla,2,10490,6860,within range,['budget'],False,False,november
+H01,Kandy,queens-mount,3,10550,8500,within range,['budget'],False,False,november
+H01,Kandy,ganthera-kandy,4,18880,11510,within range,['budget'],False,False,november
+H01,Kandy,kandy-view-resort-kandy1,5,8390,6480,within range,['budget'],False,False,november
+H02,Nuwara Eliya,winsanda-bungalow-nuwara-eliya,1,57740,39750,within range,[],False,False,november
+H02,Nuwara Eliya,araliya-green-city,2,125380,104010,within range,[],False,False,november
+H02,Nuwara Eliya,the-grand,3,111670,119050,within range,[],False,False,november
+H02,Nuwara Eliya,the-golden-ridge,4,96930,120030,within range,[],False,False,november
+H02,Nuwara Eliya,the-blackpool,5,143610,168470,within range,[],False,False,november
+H03,Mirissa,mermaid-inn,1,11960,8950,within range,['view'],False,False,november
+H03,Mirissa,sky-garden-gust-house,2,17460,10300,within range,['view'],False,False,november
+H03,Mirissa,twenty-two-swiss-residence,3,33430,21960,within range,['view'],False,False,november
+H03,Mirissa,pearl-resort-mirissa,4,20540,7640,good value,['view'],False,False,november
+H03,Mirissa,coastal-retreat-mirissa,5,14970,12440,within range,['view'],False,False,november
+H04,Nuwara Eliya,crimple-cottage-by-ceylon-rare-finds,1,14540,12090,within range,['near_hospital'],False,False,november
+H04,Nuwara Eliya,villa-de-roshe,2,26680,18250,within range,['near_hospital'],False,False,november
+H04,Nuwara Eliya,the-westbury,3,95830,60430,within range,['near_hospital'],False,False,november
+H04,Nuwara Eliya,fort-windshire,4,34950,23770,within range,['near_hospital'],False,False,november
+H04,Nuwara Eliya,mirage-kings-cottage,5,38040,21630,within range,['near_hospital'],False,False,november
+H05,Sigiriya,lion-see-sigiriya,1,28750,19300,within range,[],False,False,november
+H05,Sigiriya,aranya-lake-by-cci,2,25050,21630,within range,[],False,False,november
+H05,Sigiriya,taprova-retreats-sigiriya,3,26680,21260,within range,[],False,False,november
+H05,Sigiriya,royal-rock,4,27620,22050,within range,[],False,False,november
+H05,Sigiriya,lion-gate-sigiriya,5,32380,27460,within range,[],False,False,november
+H06,Ella,berghause-bungalow,1,19680,14040,within range,['budget'],False,False,november
+H06,Ella,nine-arch-holiday-resort,2,18660,10480,good value,['budget'],False,False,november
+H06,Ella,kithal-ella-station-resort,3,17800,10320,good value,['budget'],False,False,november
+H06,Ella,okeed-ella,4,15090,11890,within range,['budget'],False,False,november
+H06,Ella,new-uduwara-guest,5,8210,3730,good value,['budget'],False,False,november
+H07,Galle,fairway-sunset,1,78060,45830,within range,[],False,False,november
+H07,Galle,ginganga-lodge,2,68190,45060,within range,[],False,False,november
+H07,Galle,olinda-galle,3,60520,34610,within range,[],False,False,november
+H07,Galle,ging-view-villa,4,23000,12240,good value,[],False,False,november
+H07,Galle,the-quale,5,38430,29560,within range,[],False,False,november
+H08,Bentota,lagoon-bentota-resort,1,32370,22930,within range,"['budget', 'ac']",False,False,november
+H08,Bentota,chitra-ayurveda,2,17000,11460,within range,"['budget', 'ac']",False,False,november
+H08,Bentota,oasey-beach,3,25970,17070,within range,"['budget', 'ac']",False,False,november
+H08,Bentota,southern-star,4,24280,19420,within range,"['budget', 'ac']",False,False,november
+H08,Bentota,mango-tree-villa-bentota-ben-tuo-ta1,5,20700,19510,within range,"['budget', 'ac']",False,False,november
+H09,Jaffna,wonder-stay,1,22740,14100,within range,['budget'],False,False,november
+H09,Jaffna,thishalan,2,20730,13160,within range,['budget'],False,False,november
+H09,Jaffna,alpsvilla,3,23420,15010,within range,['budget'],False,False,november
+H09,Jaffna,brinthavanam-days-inn,4,18090,9850,good value,['budget'],False,False,november
+H09,Jaffna,best-inn,5,18680,13940,within range,['budget'],False,False,november
+H10,Kandy,sunset-hill-resort,1,60060,39100,within range,['family_room'],False,False,november
+H10,Kandy,hanthana-breeze-bungalow-kandy,2,13200,9610,within range,['family_room'],False,False,november
+H10,Kandy,the-kandy-downtown-katugastota1,3,15530,10030,within range,['family_room'],False,False,november
+H10,Kandy,muduna-walawwa-resort-kandy,4,23490,14970,within range,['family_room'],False,False,november
+H10,Kandy,elegant,5,115140,51860,good value,['family_room'],False,False,november
+H11,Arugam Bay,fs-amp-villa,1,6760,4060,within range,['budget'],False,False,november
+H11,Arugam Bay,chill-out-lounge,2,9530,4990,good value,['budget'],False,False,november
+H11,Arugam Bay,ulla-arugam-bay,3,13720,7480,good value,['budget'],False,False,november
+H11,Arugam Bay,luna-mara,4,5700,4710,within range,['budget'],False,False,november
+H11,Arugam Bay,mila-guest-house,5,10010,7850,within range,['budget'],False,False,november
+H12,Mirissa,blu-ora-resort-mirissa,1,23560,12780,within range,['ac'],False,False,november
+H12,Mirissa,gihan-guesthouse,2,10530,7390,within range,['ac'],False,False,november
+H12,Mirissa,soul-of-ceylon-mirissa,3,23790,6980,good value,['ac'],False,False,november
+H12,Mirissa,mermaid-inn,4,11740,8740,within range,['ac'],False,False,november
+H12,Mirissa,silver-cloud,5,14680,6910,good value,['ac'],False,False,november
+H13,Tissamaharama,ceylon-river-front-tissamaharama1,1,47760,22970,good value,[],False,False,november
+H13,Tissamaharama,la-safari-inn-tissamaharama,2,11340,6400,within range,[],False,False,november
+H13,Tissamaharama,river-face-inn,3,16540,9580,within range,[],False,False,november
+H13,Tissamaharama,owin-rose-tissamaharama,4,14440,8330,within range,[],False,False,november
+H13,Tissamaharama,tissa-wild-heaven,5,22440,14170,within range,[],False,False,november
+H14,Ella,new-uduwara-guest,1,8600,3850,good value,['budget'],False,False,november
+H14,Ella,hostal-tree-house,2,12450,6140,good value,['budget'],False,False,november
+H14,Ella,happy-laugh-ella,3,15550,6720,good value,['budget'],False,False,november
+H14,Ella,queen-of-nature-palace,4,24740,8570,good value,['budget'],False,False,november
+H14,Ella,ella-solara-heaven-ella,5,7840,8150,within range,['budget'],False,False,november
+H15,Dambulla,sigora-retreat,1,20620,8690,good value,['budget'],False,False,november
+H16,Trincomalee,grea-natural-beach,1,12380,8550,within range,[],False,False,november
+H16,Trincomalee,rhythm-beach,2,23760,16350,within range,[],False,False,november
+H16,Trincomalee,diving-nest,3,13070,6900,good value,[],False,False,november
+H16,Trincomalee,diving-club-beach-resort,4,10720,8290,within range,[],False,False,november
+H16,Trincomalee,bluewater-beach-resort,5,20230,13990,within range,[],False,False,november
+H17,Tangalle,samadhi-by-the-venus-project,1,82240,41010,good value,[],False,False,november
+H17,Tangalle,lanka-beach-bungalows,2,69000,51150,within range,[],False,False,november
+H17,Tangalle,bungalow-by-the-beach,3,53350,35500,within range,[],False,False,november
+H17,Tangalle,grand-villa-kalametiya,4,35110,18600,good value,[],False,False,november
+H17,Tangalle,seven-turtles,5,71830,55280,within range,[],False,False,november
+H18,Galle,fairway-sunset,1,82810,48610,within range,['near_hospital'],False,False,november
+H18,Galle,ginganga-lodge,2,67010,44280,within range,['near_hospital'],False,False,november
+H18,Galle,olinda-galle,3,60070,34350,within range,['near_hospital'],False,False,november
+H18,Galle,ging-view-villa,4,22400,11930,good value,['near_hospital'],False,False,november
+H18,Galle,the-quale,5,38110,29310,within range,['near_hospital'],False,False,november
+H19,Kandy,galaxy,1,18490,8500,good value,['low_steps'],False,False,november
+H19,Kandy,royal-avenue-katugastota,2,23950,16830,within range,['low_steps'],False,False,november
+H19,Kandy,orbit88-hotels-by-amr-kandy,3,21590,16080,within range,['low_steps'],False,False,november
+H19,Kandy,kandy-myst-by-cinnamon,4,34520,26810,within range,['low_steps'],False,False,november
+H19,Kandy,fox-kandy-by-fox-resorts,5,38840,31510,within range,['low_steps'],False,False,november
+H20,Negombo,aayu-lagoon-negombo,1,22650,14050,within range,['budget'],False,False,november
+H20,Negombo,skylurk-transit-negombo,2,11130,6980,within range,['budget'],False,False,november
+H20,Negombo,sunsei-beach-negombo,3,16290,11060,within range,['budget'],False,False,november
+H20,Negombo,negombo-new-queen-39-s-palace,4,19730,11570,within range,['budget'],False,False,november
+H20,Negombo,transylvania-negombo,5,19270,13190,within range,['budget'],False,False,november
+H21,Hikkaduwa,hidden-villa,1,20430,11460,within range,[],False,False,november
+H21,Hikkaduwa,suite-lanka,2,66560,35690,good value,[],False,False,november
+H21,Hikkaduwa,riff-hikkaduwa,3,93940,64720,within range,[],False,False,november
+H21,Hikkaduwa,tantalize-beach,4,36140,27670,within range,[],False,False,november
+H21,Hikkaduwa,crystal-sands-hikkaduwa,5,93060,79200,within range,[],False,False,november
+H22,Kitulgala,old-bridge-riverside-kitulgala1,1,11450,7980,within range,['budget'],False,False,november
+H22,Kitulgala,carmel-hill-resort,2,8570,7980,within range,['budget'],False,False,november
+H22,Kitulgala,38-guest-house,3,8360,3890,good value,['budget'],False,False,november
+H22,Kitulgala,ever-top-resort-kithulgala-kitulgala,4,9410,5150,within range,['budget'],False,False,november
+H22,Kitulgala,kit-cot-resort,5,10290,5990,within range,['budget'],False,False,november
+H23,Colombo,marino-beach-colombo,1,54940,32080,within range,[],False,False,november
+H23,Colombo,seilan,2,23970,17550,within range,[],False,False,november
+H23,Colombo,zylan-luxury-villa,3,42230,31710,within range,[],False,False,november
+H23,Colombo,park-street-suites-colombo-colombo,4,27350,24890,within range,[],False,False,november
+H23,Colombo,cinnamon-red-colombo,5,43190,34370,within range,[],False,False,november
+H24,Belihuloya,the-capoe-house,1,224200,124040,within range,[],False,False,november
+H24,Belihuloya,mountain-paradise-bliss-guest-house,2,14480,11010,within range,[],False,False,november
+H24,Belihuloya,vantage-hills-haputale,3,32670,19880,within range,[],False,False,november
+H24,Belihuloya,sa-rest-inn,4,10550,4790,good value,[],False,False,november
+H24,Belihuloya,lilara-hills-diyatalawa,5,31410,15240,good value,[],False,False,november
+H25,Weligama,rise,1,20280,13990,within range,['budget'],False,False,november
+H25,Weligama,lucky-monkey-inn-and-restaurant,2,32920,15730,good value,['budget'],False,False,november
+H25,Weligama,classic-apartment,3,6190,3560,within range,['budget'],False,False,november
+H25,Weligama,mahinda-riverface,4,11370,5630,good value,['budget'],False,False,november
+H25,Weligama,denella-weligama-weligama,5,15500,14490,within range,['budget'],False,False,november
+H26,Kandy,kandy-tower-kandy1,1,9670,4770,good value,[],False,False,november
+H26,Kandy,sunset-hill-resort,2,32550,24740,within range,[],False,False,november
+H26,Kandy,kings-grove,3,23940,14980,within range,[],False,False,november
+H26,Kandy,mount-randholee-resorts-amp-spa,4,34130,22050,within range,[],False,False,november
+H26,Kandy,elegant,5,42410,25810,within range,[],False,False,november
+T01,Ella,ananda-rest-ella,1,19310,10140,good value,"['budget', 'low_steps']",False,False,weekly
+T01,Ella,city-grand,2,15240,11140,within range,"['budget', 'low_steps']",False,False,weekly
+T01,Ella,kithaya-ella,3,12950,4830,good value,"['budget', 'low_steps']",False,True,weekly
+T01,Ella,new-uduwara-guest,4,9030,5890,within range,"['budget', 'low_steps']",False,True,weekly
+T01,Ella,nat-city-ella,5,26400,14290,good value,"['budget', 'low_steps']",False,True,weekly
+T02,Bentota,sisis-place,1,21540,17660,within range,['beach'],False,False,weekly
+T02,Bentota,chitra-ayurveda,2,16360,11350,within range,['beach'],False,False,weekly
+T02,Bentota,sama-retreats-kosgoda,3,144230,137820,within range,['beach'],False,False,weekly
+T02,Bentota,amal-beach,4,32300,32110,within range,['beach'],False,False,weekly
+T02,Bentota,panchi-villa,5,20100,19480,within range,['beach'],False,False,weekly
+T03,Galle,arken-lanka,1,14990,5730,good value,"['budget', 'wifi']",False,False,weekly
+T04,Kandy,sunset-hill-resort,1,99120,60690,within range,['near_hospital'],False,False,weekly
+T04,Kandy,elegant,2,169810,74330,good value,['near_hospital'],False,False,weekly
+T04,Kandy,ceylon-ayur-green-resort,3,92600,59850,within range,['near_hospital'],False,False,weekly
+T04,Kandy,the-grand-kandyan,4,318560,178080,good value,['near_hospital'],False,False,weekly
+T04,Kandy,kandy-myst-by-cinnamon,5,164580,134950,within range,['near_hospital'],False,False,weekly
+T05,Hikkaduwa,lake-house-hikka,1,19570,8680,good value,"['budget', 'ac']",False,False,weekly
+T05,Hikkaduwa,new-imperial,2,13500,8650,within range,"['budget', 'ac']",False,False,weekly
+T05,Hikkaduwa,the-lilly-apartment,3,14800,9180,within range,"['budget', 'ac']",False,False,weekly
+T05,Hikkaduwa,hidden-villa,4,18340,11180,within range,"['budget', 'ac']",False,False,weekly
+T05,Hikkaduwa,kavana-resort-and-villa,5,24550,8360,good value,"['budget', 'ac']",False,False,weekly
+T06,Nuwara Eliya,the-lynden-grove,1,37460,36820,within range,['low_steps'],False,False,weekly
+T06,Nuwara Eliya,oakray-grand-by-seven-angel-nuwara-eliya,2,36860,32790,within range,['low_steps'],False,False,weekly
+T06,Nuwara Eliya,araliya-green-city,3,55370,48870,within range,['low_steps'],False,False,weekly
+T06,Nuwara Eliya,glendower,4,34730,32430,within range,['low_steps'],False,False,weekly
+T06,Nuwara Eliya,queenswood-cottage,5,35540,41460,within range,['low_steps'],False,False,weekly
+T07,Trincomalee,bluewater-beach-resort,1,16880,10200,within range,"['beach', 'wheelchair_access']",False,False,weekly
+T07,Trincomalee,golden-beach-amp-restaurant,2,15270,12490,within range,"['beach', 'wheelchair_access']",False,False,weekly
+T07,Trincomalee,da-grea-natural-beach,3,10700,6900,within range,"['beach', 'wheelchair_access']",False,False,weekly
+T07,Trincomalee,mrd-beach,4,22420,20410,within range,"['beach', 'wheelchair_access']",False,False,weekly
+T07,Trincomalee,shivas-beach-resort,5,19790,21680,within range,"['beach', 'wheelchair_access']",False,False,weekly
+T08,Dambulla,sigora-retreat,1,9590,4880,good value,['budget'],False,False,weekly
+T09,Habarana,bts-resort,1,20940,13000,within range,['parking'],False,False,weekly
+T09,Habarana,sky-forest,2,13910,9000,within range,['parking'],False,False,weekly
+T09,Habarana,cinnamon-eye,3,10090,5150,good value,['parking'],False,False,weekly
+T09,Habarana,the-ima-reserve-habarana,4,32550,19360,within range,['parking'],False,False,weekly
+T09,Habarana,the-mango-garden,5,20260,15010,within range,['parking'],False,False,weekly
+T09,Pasikudah,maalu-maalu-resorts,1,100840,35830,good value,['parking'],False,False,weekly
+T09,Pasikudah,sunrise-pasikuda,2,58360,44050,within range,['parking'],False,False,weekly
+T09,Pasikudah,the-calm-resort-amp-spa,3,46110,26940,good value,['parking'],False,False,weekly
+T09,Pasikudah,amaya-beach,4,53880,31070,good value,['parking'],False,False,weekly
+T09,Pasikudah,baden-beach,5,12960,10740,within range,['parking'],False,False,weekly
+T10,Jaffna,wonder-stay,1,8160,6630,within range,['near_hospital'],False,False,weekly
+T10,Jaffna,the-thinnai,2,61630,37890,within range,['near_hospital'],False,False,weekly
+T10,Jaffna,suisse-luxury-residency-nallur,3,22850,19630,within range,['near_hospital'],False,False,weekly
+T10,Jaffna,thishalan,4,11790,7650,within range,['near_hospital'],False,False,weekly
+T10,Jaffna,alpsvilla,5,13610,7930,within range,['near_hospital'],False,False,weekly
+T11,Negombo,skylurk-transit-negombo,1,10320,7350,within range,['budget'],False,False,weekly
+T11,Negombo,rivinson,2,8820,6430,within range,['budget'],False,False,weekly
+T11,Negombo,sunsei-beach-negombo,3,16730,11890,within range,['budget'],False,False,weekly
+T11,Negombo,negombo-new-queen-39-s-palace,4,18060,10500,good value,['budget'],False,False,weekly
+T11,Negombo,leisureo-and-spa-negombo,5,26560,13890,good value,['budget'],False,False,weekly
+T12,Anuradhapura,glory-rajarata-lakeside-resort,1,23060,17090,within range,['budget'],False,False,weekly
+T12,Anuradhapura,runaliya-resort,2,16970,15350,within range,['budget'],False,False,weekly
+T12,Anuradhapura,ceyon-white-resort-anuradhapura,3,17490,18220,within range,['budget'],False,False,weekly
+T12,Anuradhapura,sorriso-amp-restaurant,4,14230,16960,within range,['budget'],False,False,weekly
+T12,Anuradhapura,prabha-garden,5,22640,11160,good value,['budget'],False,False,weekly
+T13,Kalpitiya,dolphinchilling,1,12280,1200,good value,[],False,False,weekly
+T13,Kalpitiya,kite-surfing-lanka,2,24060,16770,within range,[],False,False,weekly
+T13,Kalpitiya,coco-cottage-kite-surfing-kalpitiya,3,19220,14040,within range,[],False,False,weekly
+T13,Kalpitiya,ommesha-beach,4,26230,18030,within range,[],False,False,weekly
+T13,Kalpitiya,kitelantis,5,37030,16810,good value,[],False,False,weekly
+T14,Ella,winwood-ella,1,28710,16980,within range,['low_steps'],False,False,weekly
+T14,Ella,city-grand,2,12920,12200,within range,['low_steps'],False,False,weekly
+T14,Ella,morning-dew,3,57830,115430,overpriced,['low_steps'],False,False,weekly
+T14,Ella,ella-gap-ella,4,21390,41000,overpriced,['low_steps'],False,False,weekly
+T14,Ella,the-jc-heights,5,23420,12450,good value,['low_steps'],False,True,weekly
+T15,Sinharaja,summora,1,12630,12520,within range,['budget'],False,False,weekly
+T15,Sinharaja,sankara-resort-by-rajanewa,2,16010,9820,within range,['budget'],False,False,weekly
+T15,Sinharaja,mountain-village-amp-bar,3,17810,23370,within range,['budget'],False,False,weekly
+T16,Unawatuna,selenya,1,205330,141870,within range,[],False,False,weekly
+T16,Unawatuna,oyo-461-zeilan-sunset-point,2,54290,35360,within range,[],False,False,weekly
+T16,Unawatuna,angel-beach-unawatuna,3,189810,175420,within range,[],False,False,weekly
+T16,Unawatuna,kingfisher-beach,4,145960,146100,within range,[],False,False,weekly
+T16,Unawatuna,lavendish-beach-resort,5,57480,46430,within range,[],False,False,weekly
+T17,Colombo,liptora-homestay,1,10170,5570,within range,['budget'],False,False,weekly
+T17,Colombo,the-bawas-guest-house,2,8290,7320,within range,['budget'],False,False,weekly
+T17,Colombo,kings-colombo2,3,14860,9360,within range,['budget'],False,False,weekly
+T17,Colombo,nest-amp-rest,4,9600,9700,within range,['budget'],False,False,weekly
+T17,Colombo,ez-stay-lodge,5,7860,6940,within range,['budget'],False,False,weekly
+T18,Udawalawe,kottawatta-village,1,28020,11960,good value,['breakfast'],False,False,weekly
+T18,Udawalawe,green-view-safari-paradise-udawalawe,2,13290,8790,within range,['breakfast'],False,True,weekly
+T18,Udawalawe,grand-toscana,3,33900,19930,within range,['breakfast'],False,True,weekly
+T18,Udawalawe,monkey-jungle-cottage,4,22770,8470,good value,['breakfast'],False,True,weekly
+T18,Udawalawe,green-banana-cottage,5,21630,18460,within range,['breakfast'],False,True,weekly
+T19,Kandy,sunset-hill-resort,1,39390,25080,within range,['near_hospital'],False,False,weekly
+T19,Kandy,mount-randholee-resorts-amp-spa,2,32690,23270,within range,['near_hospital'],False,False,weekly
+T19,Kandy,the-castle-by-don-louis,3,22120,11970,good value,['near_hospital'],False,False,weekly
+T19,Kandy,galaxy,4,17190,8400,good value,['near_hospital'],False,False,weekly
+T19,Kandy,earthbound-residence,5,19250,13050,within range,['near_hospital'],False,False,weekly
+T20,Bentota,arena,1,36250,18880,good value,['budget'],False,False,weekly
+T20,Bentota,amberhouse,2,40060,26790,within range,['budget'],False,False,weekly
+T20,Bentota,residence-jasmin,3,14740,10380,within range,['budget'],False,False,weekly
+T20,Bentota,bentota-luxe,4,24970,20540,within range,['budget'],False,False,weekly
+T20,Bentota,nilwala-bentota2,5,23410,18590,within range,['budget'],False,False,weekly
+H01,Kandy,galaxy,1,17140,9100,good value,['budget'],False,False,weekly
+H01,Kandy,juliyanvilla,2,10070,7460,within range,['budget'],False,False,weekly
+H01,Kandy,new-arverne-villa-kandy,3,12670,7110,good value,['budget'],False,False,weekly
+H01,Kandy,piumara-residence,4,16000,11890,within range,['budget'],False,False,weekly
+H01,Kandy,queens-mount,5,10480,6530,within range,['budget'],False,False,weekly
+H02,Nuwara Eliya,araliya-green-city,1,336160,186230,good value,[],False,False,weekly
+H02,Nuwara Eliya,winsanda-bungalow-nuwara-eliya,2,70620,45850,within range,[],False,False,weekly
+H02,Nuwara Eliya,the-blackpool,3,229880,170670,within range,[],False,False,weekly
+H02,Nuwara Eliya,the-grand,4,151530,173870,within range,[],False,False,weekly
+H02,Nuwara Eliya,the-golden-ridge,5,161810,216850,within range,[],False,False,weekly
+H03,Mirissa,mermaid-inn,1,12810,8980,within range,['view'],False,False,weekly
+H03,Mirissa,beach-mirissa-mirissa,2,62320,49980,within range,['view'],False,False,weekly
+H03,Mirissa,imagine-villa,3,82930,72790,within range,['view'],False,False,weekly
+H03,Mirissa,coastline-mirissa-boutique-and-spa,4,120430,109650,within range,['view'],False,False,weekly
+H03,Mirissa,twenty-two-swiss-residence,5,31940,22320,within range,['view'],False,False,weekly
+H04,Nuwara Eliya,crimple-cottage-by-ceylon-rare-finds,1,19450,13220,within range,['near_hospital'],False,False,weekly
+H04,Nuwara Eliya,anaya-villa,2,22130,10270,good value,['near_hospital'],False,False,weekly
+H04,Nuwara Eliya,jaithra-inn,3,12470,4970,good value,['near_hospital'],False,False,weekly
+H04,Nuwara Eliya,hilldale-retreat,4,84540,66250,within range,['near_hospital'],False,False,weekly
+H04,Nuwara Eliya,tea-bush,5,23320,16330,within range,['near_hospital'],False,False,weekly
+H05,Sigiriya,lion-gate-sigiriya,1,37570,26120,within range,[],False,False,weekly
+H05,Sigiriya,lion-see-sigiriya,2,30640,24030,within range,[],False,False,weekly
+H05,Sigiriya,the-cottage-sigiriya,3,32190,18610,good value,[],False,False,weekly
+H05,Sigiriya,royal-rock,4,34370,26750,within range,[],False,False,weekly
+H05,Sigiriya,pahana-village,5,28620,20880,within range,[],False,False,weekly
+H06,Ella,the-jc-heights,1,23420,12450,good value,['budget'],False,False,weekly
+H06,Ella,mountain-ring-and-restaurant,2,14760,9550,within range,['budget'],False,False,weekly
+H06,Ella,la-villa-ella,3,25260,17730,within range,['budget'],False,False,weekly
+H06,Ella,winwood-ella,4,28750,17000,within range,['budget'],False,False,weekly
+H06,Ella,bethel-ella,5,27790,16440,within range,['budget'],False,False,weekly
+H07,Galle,ginganga-lodge,1,83020,46700,within range,[],False,False,weekly
+H07,Galle,arabella-on-boossa,2,102290,56290,within range,[],False,False,weekly
+H07,Galle,olinda-galle,3,50690,35450,within range,[],False,False,weekly
+H07,Galle,the-sun-house-galle,4,124430,58390,good value,[],False,False,weekly
+H07,Galle,prince-of-galle,5,97680,45610,good value,[],False,False,weekly
+H08,Bentota,sisis-place,1,21370,17520,within range,"['budget', 'ac']",False,False,weekly
+H08,Bentota,chitra-ayurveda,2,16230,11270,within range,"['budget', 'ac']",False,False,weekly
+H08,Bentota,lagoon-bentota-resort,3,23400,21720,within range,"['budget', 'ac']",False,False,weekly
+H08,Bentota,janus-paradise-rest-induruwa,4,26920,22350,within range,"['budget', 'ac']",False,False,weekly
+H08,Bentota,ocean-view,5,12120,8470,within range,"['budget', 'ac']",False,False,weekly
+H09,Jaffna,wonder-stay,1,15920,12930,within range,['budget'],False,False,weekly
+H09,Jaffna,thishalan,2,19730,12460,within range,['budget'],False,False,weekly
+H09,Jaffna,alpsvilla,3,25960,15540,within range,['budget'],False,False,weekly
+H09,Jaffna,brinthavanam-days-inn,4,19200,9670,good value,['budget'],False,False,weekly
+H09,Jaffna,best-inn,5,21970,14750,within range,['budget'],False,False,weekly
+H10,Kandy,sunset-hill-resort,1,66640,32820,good value,['family_room'],False,False,weekly
+H10,Kandy,hanthana-breeze-bungalow-kandy,2,12630,9070,within range,['family_room'],False,False,weekly
+H10,Kandy,kaya-residence,3,59640,37890,within range,['family_room'],False,False,weekly
+H10,Kandy,blue-pillars-kandy,4,41990,30740,within range,['family_room'],False,False,weekly
+H10,Kandy,muduna-walawwa-resort-kandy,5,28040,18330,within range,['family_room'],False,False,weekly
+H11,Arugam Bay,fs-amp-villa,1,7210,4430,within range,['budget'],False,False,weekly
+H11,Arugam Bay,chill-out-lounge,2,12670,4990,good value,['budget'],False,False,weekly
+H11,Arugam Bay,ulla-arugam-bay,3,13020,7480,good value,['budget'],False,False,weekly
+H11,Arugam Bay,moms-villa-arugam-bay,4,10110,7020,within range,['budget'],False,False,weekly
+H11,Arugam Bay,star-rest-surf-camp-arugambay-arugambay,5,4620,4540,within range,['budget'],False,False,weekly
+H12,Mirissa,lush-beach-mirissa,1,39720,20810,within range,['ac'],False,False,weekly
+H12,Mirissa,cinnamon-hills-matara,2,22860,9850,good value,['ac'],False,False,weekly
+H12,Mirissa,rylennest,3,20170,11550,within range,['ac'],False,False,weekly
+H12,Mirissa,laroy,4,27180,16820,within range,['ac'],False,False,weekly
+H12,Mirissa,three-elements,5,20890,7500,good value,['ac'],False,False,weekly
+H13,Tissamaharama,my-resort,1,23380,17140,within range,[],False,False,weekly
+H13,Tissamaharama,ceylon-river-front-tissamaharama1,2,47530,25700,within range,[],False,False,weekly
+H13,Tissamaharama,la-safari-inn-tissamaharama,3,8950,6290,within range,[],False,False,weekly
+H13,Tissamaharama,river-face-inn,4,16150,10050,within range,[],False,False,weekly
+H13,Tissamaharama,my-home-resort-yala-safari,5,12490,8540,within range,[],False,False,weekly
+H14,Ella,mountain-ring-and-restaurant,1,14810,9580,within range,['budget'],False,False,weekly
+H14,Ella,ella-south-star,2,12840,5950,good value,['budget'],False,False,weekly
+H14,Ella,summer-villa-ella3,3,14050,9480,within range,['budget'],False,False,weekly
+H14,Ella,misty-elegance-ella,4,18630,8790,good value,['budget'],False,False,weekly
+H14,Ella,new-uduwara-guest,5,7150,4030,good value,['budget'],False,False,weekly
+H15,Dambulla,sigora-retreat,1,18190,8690,good value,['budget'],False,False,weekly
+H16,Trincomalee,grea-natural-beach,1,12920,7870,within range,[],False,False,weekly
+H16,Trincomalee,diving-club-beach-resort,2,11280,8180,within range,[],False,False,weekly
+H16,Trincomalee,golden-beach-amp-restaurant,3,19430,14290,within range,[],False,False,weekly
+H16,Trincomalee,diving-nest,4,9860,6870,within range,[],False,False,weekly
+H16,Trincomalee,bluewater-beach-resort,5,20030,14410,within range,[],False,False,weekly
+H17,Tangalle,samadhi-by-the-venus-project,1,69950,44400,within range,[],False,False,weekly
+H17,Tangalle,green-parrot,2,42230,28910,within range,[],False,False,weekly
+H17,Tangalle,all-view-rest,3,31500,20700,within range,[],False,False,weekly
+H17,Tangalle,grand-villa-kalametiya,4,30890,19510,within range,[],False,False,weekly
+H17,Tangalle,bungalow-by-the-beach,5,53190,38580,within range,[],False,False,weekly
+H18,Galle,white-house-101-galle1,1,13940,7160,good value,['near_hospital'],False,False,weekly
+H18,Galle,villa-hima-arana,2,15620,11700,within range,['near_hospital'],False,False,weekly
+H18,Galle,ginganga-lodge,3,73260,37790,good value,['near_hospital'],False,False,weekly
+H18,Galle,arabella-on-boossa,4,94360,51920,within range,['near_hospital'],False,False,weekly
+H18,Galle,the-sun-house-galle,5,118290,55510,good value,['near_hospital'],False,False,weekly
+H19,Kandy,galaxy,1,17420,8510,good value,['low_steps'],False,False,weekly
+H19,Kandy,orbit88-hotels-by-amr-kandy,2,25520,17340,within range,['low_steps'],False,False,weekly
+H19,Kandy,arambhaya-boutique,3,26910,21340,within range,['low_steps'],False,False,weekly
+H19,Kandy,royal-avenue-katugastota,4,24000,17490,within range,['low_steps'],False,False,weekly
+H19,Kandy,kandy-myst-by-cinnamon,5,50020,39340,within range,['low_steps'],False,False,weekly
+H20,Negombo,lourdes-inn-negombo,1,22980,13440,good value,['budget'],False,False,weekly
+H20,Negombo,skylurk-transit-negombo,2,10160,7240,within range,['budget'],False,False,weekly
+H20,Negombo,sunsei-beach-negombo,3,16070,10990,within range,['budget'],False,False,weekly
+H20,Negombo,negombo-new-queen-39-s-palace,4,17120,9950,good value,['budget'],False,False,weekly
+H20,Negombo,srinill-beach-resort,5,15980,11560,within range,['budget'],False,False,weekly
+H21,Hikkaduwa,oyo-262-avon-villa,1,23590,11340,good value,[],False,False,weekly
+H21,Hikkaduwa,hidden-villa,2,18590,12140,within range,[],False,False,weekly
+H21,Hikkaduwa,suite-lanka,3,52720,32430,within range,[],False,False,weekly
+H21,Hikkaduwa,33-lake-terrace,4,59950,42290,within range,[],False,False,weekly
+H21,Hikkaduwa,asian-jewel-boutique,5,29520,21960,within range,[],False,False,weekly
+H22,Kitulgala,eco-cabins-kitulgala-kitulagala,1,17910,6770,good value,['budget'],False,False,weekly
+H22,Kitulgala,kingland,2,15280,5730,good value,['budget'],False,False,weekly
+H22,Kitulgala,38-guest-house,3,6820,3970,within range,['budget'],False,False,weekly
+H22,Kitulgala,ever-top-resort-kithulgala-kitulgala,4,11940,5260,good value,['budget'],False,False,weekly
+H22,Kitulgala,kit-cot-resort,5,13750,5980,good value,['budget'],False,False,weekly
+H23,Colombo,marino-beach-colombo,1,56300,35310,within range,[],False,False,weekly
+H23,Colombo,zylan-luxury-villa,2,48650,34840,within range,[],False,False,weekly
+H23,Colombo,lavonca-boutique,3,24730,20410,within range,[],False,False,weekly
+H23,Colombo,cinnamon-red-colombo,4,49390,36890,within range,[],False,False,weekly
+H23,Colombo,silvikris-villas,5,17810,12660,within range,[],False,False,weekly
+H24,Belihuloya,the-capoe-house,1,269210,103490,good value,[],False,False,weekly
+H24,Belihuloya,worlds-end-base-eco-village,2,24890,29610,within range,[],False,False,weekly
+H24,Belihuloya,leisure-cottage,3,11300,5110,good value,[],False,False,weekly
+H24,Belihuloya,the-glenrock,4,44370,68860,within range,[],False,False,weekly
+H24,Belihuloya,white-lotus-haputale,5,14580,9720,within range,[],False,False,weekly
+H25,Weligama,lion-s-rest,1,50550,27080,within range,['budget'],False,False,weekly
+H25,Weligama,surf-orchid-villa,2,14500,8270,within range,['budget'],False,False,weekly
+H25,Weligama,rise,3,22040,15360,within range,['budget'],False,False,weekly
+H25,Weligama,shantha-inn,4,16220,4450,good value,['budget'],False,False,weekly
+H25,Weligama,denella-weligama-weligama,5,21520,18520,within range,['budget'],False,False,weekly
+H26,Kandy,sunset-hill-resort,1,39260,24920,within range,[],False,False,weekly
+H26,Kandy,kandy-tower-kandy1,2,11420,5220,good value,[],False,False,weekly
+H26,Kandy,blue-pillars-kandy,3,19400,14320,within range,[],False,False,weekly
+H26,Kandy,kings-grove,4,23630,15020,within range,[],False,False,weekly
+H26,Kandy,mount-randholee-resorts-amp-spa,5,32990,22120,within range,[],False,False,weekly

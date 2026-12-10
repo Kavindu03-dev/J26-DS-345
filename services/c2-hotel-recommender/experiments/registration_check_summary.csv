@@ -1,0 +1,26 @@
+measure,value,hotels_or_requests,note
+top-5 hotels not confirmed in the SLTDA register (%),83.7,1567,before: the tourist cannot see this at all
+top-5 hotels the tourist is told the register answer for - before (%),0.0,1567,
+top-5 hotels the tourist is told the register answer for - after (%),100.0,1567,
+top-5 hotels: valid (%),16.3,1567,
+top-5 hotels: not_renewed (%),7.2,1567,
+top-5 hotels: possible (%),7.3,1567,
+top-5 hotels: not_found (%),69.2,1567,
+top-5 hotels: not_checked (%),0.0,1567,
+requests whose top 5 has at least one not-confirmed hotel (%),98.1,320,
+not-overpriced top-5 picks that are not confirmed (%),83.6,1564,
+overpriced top-5 picks that are not confirmed (%),100.0,3,
+top-5 picks far below the fair price that are not confirmed (%),86.9,382,
+number-1 hotel not confirmed (%),83.8,320,
+not-confirmed top-5 hotels that get a registered option within 3 km (%),58.2,1311,
+registered option nearby: median extra per night (Rs),3540.0,763,
+registered option nearby: median extra per night (%),29.9,763,
+registered option nearby: cheaper or about the same (%),35.1,763,
+registered option nearby: not overpriced (%),97.6,763,
+registered option nearby: median distance (km),1.3,763,
+registered option nearby: median page rating difference (points out of 10),-0.8,734,
+with the 'registered' must: top-5 hotels confirmed registered (%),63.7,1567,without it: 16.3%
+with the 'registered' must: requests where every top-5 hotel is registered (%),42.2,320,
+with the 'registered' must: hotels removed,0.0,1567,"never removed: not-confirmed hotels come after the registered ones, marked NOT CONFIRMED"
+with the 'registered' must: change in the average top-5 price (median %),19.1,320,
+with the 'registered' must: top-5 picks overpriced (%),2.2,1567,without it: 0.2%

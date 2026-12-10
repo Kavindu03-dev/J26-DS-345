@@ -1,0 +1,7 @@
+test,period,model,learned_up_to,unseen_hotels_rows,unseen_hotels_error_pct,unseen_hotels_within_30_pct,unseen_hotels_r2,known_hotels_rows,known_hotels_error_pct,known_hotels_within_30_pct
+weekly,2026-11-26,weekly-retrained (last Sunday's model),2026-11-23,4652,29.11,51.0,0.644,17099,16.99,75.9
+weekly,2026-11-26,frozen thesis-2026-11-23,2026-11-23,4652,29.11,51.0,0.644,17099,16.99,75.9
+weekly,2026-11-29,weekly-retrained (last Sunday's model),2026-11-26,5533,29.27,51.1,0.682,20725,11.92,83.7
+weekly,2026-11-29,frozen thesis-2026-11-23,2026-11-23,5533,29.49,50.9,0.662,20725,14.3,77.4
+weekly,2026-12-06,weekly-retrained (last Sunday's model),2026-11-29,7428,27.29,54.1,0.743,28073,10.37,87.3
+weekly,2026-12-06,frozen thesis-2026-11-23,2026-11-23,7428,28.44,52.1,0.696,28073,15.75,74.6

@@ -18,8 +18,11 @@ export const FEATURE = {
   quiet: "Quiet", beach: "Beach", pool: "Pool", wifi: "WiFi", breakfast: "Breakfast", parking: "Parking",
   view: "A view", ac: "Air conditioning", family_room: "Family room", spa: "Spa", nature: "Nature or garden",
   near_hospital: "Near a hospital", low_steps: "Few steps or a lift", wheelchair_access: "Wheelchair access",
-  budget: "Budget", beachfront: "Beachfront", bar: "Bar",
+  flat_ground: "Not on a steep hill", budget: "Budget", beachfront: "Beachfront", bar: "Bar", registered: "Registered with SLTDA",
 };
+
+// SLTDA register check (registration.py): the badge colour for each answer
+export const REG_TONE = { valid: "ok", licence_unknown: "warn", not_renewed: "warn", possible: "warn", not_found: "warn" };
 export const feature = (k) => FEATURE[k] || String(k).replace(/_/g, " ");
 
 export const IMPORTANCE = { high: "really want", medium: "would like", low: "nice to have" };

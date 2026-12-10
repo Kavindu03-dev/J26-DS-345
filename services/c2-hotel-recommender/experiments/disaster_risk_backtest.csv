@@ -1,0 +1,9 @@
+rule,district_months,disrupted,flagged_pct,catches_pct,disrupted_when_flagged_pct,disrupted_when_not_pct
+district hit in 1 of 4 past years (used),1800,377,22.3,43.5,40.8,15.2
+district hit in 1 of 5 past years,1800,377,31.3,54.6,36.5,13.8
+rough rainy months (old rule),1800,377,34.0,61.0,37.6,12.4
+calibration: hit in 0 of 20 years (2000-2019),312,18,,,5.8,
+calibration: hit in 1-2 (2000-2019),642,90,,,14.0,
+calibration: hit in 3-4 (2000-2019),444,105,,,23.6,
+calibration: hit in 5-6 (2000-2019),264,96,,,36.4,
+calibration: hit in 7+ (2000-2019),138,68,,,49.3,

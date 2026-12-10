@@ -1,0 +1,21 @@
+part,measure,value,n,note
+all hotels,old rule says near (any hospital <= 5 km straight) (%),79.3,2745,
+all hotels,new rule says near (emergency unit <= 20 min by car) (%),82.5,2745,
+all hotels,old 'nearest hospital' has no emergency unit (% of old-near hotels),64.7,2178,
+all hotels,"old says near, new says not (%)",10.4,2745,
+all hotels,"old says not near, new says near (%)",13.6,2745,
+all hotels,"minutes by car to an emergency unit, 50th percentile",9.6,2745,"OSRM, no traffic"
+all hotels,"minutes by car to an emergency unit, 90th percentile",22.6,2745,"OSRM, no traffic"
+all hotels,road km / straight km (median),1.32,2745,
+towns,Ahangama: hotels more than 20 min from an emergency unit (%),92.3,91,median 22 min
+towns,Nilaveli: hotels more than 20 min from an emergency unit (%),80.0,35,median 22 min
+towns,Kitulgala: hotels more than 20 min from an emergency unit (%),68.6,35,median 25 min
+towns,Bentota: hotels more than 20 min from an emergency unit (%),65.0,60,median 23 min
+towns,Beruwala: hotels more than 20 min from an emergency unit (%),57.1,21,median 20 min
+towns,Weligama: hotels more than 20 min from an emergency unit (%),41.7,72,median 20 min
+towns,Kalpitiya: hotels more than 20 min from an emergency unit (%),40.9,44,median 13 min
+towns,Hikkaduwa: hotels more than 20 min from an emergency unit (%),40.7,86,median 20 min
+heart-patient top 5,old rule: hotels more than 20 min from an emergency unit (%),16.4,678,
+heart-patient top 5,old rule: median minutes to an emergency unit,9.1,678,
+heart-patient top 5,new rule: hotels more than 20 min from an emergency unit (%),0.0,678,
+heart-patient top 5,new rule: median minutes to an emergency unit,9.8,678,

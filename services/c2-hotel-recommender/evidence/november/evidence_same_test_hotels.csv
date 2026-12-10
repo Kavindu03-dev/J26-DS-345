@@ -1,0 +1,3 @@
+,typical error %,within 10 %,within 20 %,within 30 %,MAE (LKR),R2
+earlier v5 gradient boosting,29.877,17.073,34.112,50.108,12036.326,0.667
+new LightGBM,27.085,20.272,38.008,54.484,11443.847,0.706

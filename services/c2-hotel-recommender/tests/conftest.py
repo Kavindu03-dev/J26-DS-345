@@ -10,6 +10,11 @@ from src.c2.data import HotelData, set_data
 from tests.helpers import make_files
 
 os.environ["C2_PRICE_MARGINS"] = "off"      # the tests use the fixed 30% rule (tests/test_price_margins.py: the file)
+os.environ["C2_SLTDA_MATCH"] = "off"        # no SLTDA register file (tests/test_registration.py gives its own)
+os.environ["C2_ROOM_RATES"] = "off"         # no room tables (tests/test_cancellation.py gives its own)
+os.environ["C2_DISASTER_RISK"] = "off"      # rough rainy months (tests/test_cancellation.py tests the records)
+os.environ["C2_GALA_CHARGES"] = "off"       # no Christmas / New Year charges (tests/test_festive.py gives its own)
+os.environ["C2_LIVE_REVIEWS"] = "off"       # never start Component 1 (tests/test_live_reviews.py uses a stand-in)
 
 
 @pytest.fixture(scope="session")

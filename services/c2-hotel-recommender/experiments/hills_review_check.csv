@@ -1,0 +1,25 @@
+part,measure,value,n,note
+reviews,hotels with trusted reviews and a height measurement,301,10587,reviews
+reviews,"reviews that mention a steep hill, a climb or many steps",134,10587,
+"slope bands, all towns",slope 0-5%: reviews mentioning hills / steps (per 100),0.54,6710,"185 hotels, 13% with at least one mention"
+"slope bands, all towns",slope 5-10%: reviews mentioning hills / steps (per 100),0.67,2226,"62 hotels, 10% with at least one mention"
+"slope bands, all towns",slope 10-15%: reviews mentioning hills / steps (per 100),2.36,382,"15 hotels, 33% with at least one mention"
+"slope bands, all towns",slope 15-25%: reviews mentioning hills / steps (per 100),5.4,648,"19 hotels, 42% with at least one mention"
+"slope bands, all towns",slope 25-101%: reviews mentioning hills / steps (per 100),6.28,621,"20 hotels, 70% with at least one mention"
+"slope bands, hilly towns only",slope 0-10%: reviews mentioning hills / steps (per 100),2.68,447,"15 hotels, 20% with at least one mention"
+"slope bands, hilly towns only",slope 10-15%: reviews mentioning hills / steps (per 100),2.5,360,"12 hotels, 42% with at least one mention"
+"slope bands, hilly towns only",slope 15-25%: reviews mentioning hills / steps (per 100),4.61,607,"18 hotels, 39% with at least one mention"
+"slope bands, hilly towns only",slope 25-101%: reviews mentioning hills / steps (per 100),6.56,579,"19 hotels, 68% with at least one mention"
+shuffle test,steep (>= 15%) vs not: mention rate ratio,9.06,301,slopes shuffled inside each town 5000 times: p = 0.0234
+which measure,slope_pct: AUC all hotels / inside the same town,0.731 / 0.617,269,hotels with 10+ reviews; mention = at least 2% of its reviews
+which measure,relief_m: AUC all hotels / inside the same town,0.747 / 0.605,269,hotels with 10+ reviews; mention = at least 2% of its reviews
+which measure,altitude_m: AUC all hotels / inside the same town,0.722 / 0.571,269,hotels with 10+ reviews; mention = at least 2% of its reviews
+which measure,abs_climb: AUC all hotels / inside the same town,0.616 / 0.393,175,hotels with 10+ reviews; mention = at least 2% of its reviews
+knee-pain top 5,without the hill check: hotels on a steep hillside (%),13.2,684,
+knee-pain top 5,without the hill check: median slope (%),3.5,684,
+knee-pain top 5,without the hill check: their reviews mentioning hills / steps (per 100),0.64,6589,198 shown hotels with reviews
+knee-pain top 5,without the hill check: hotels shown / marked NOT CONFIRMED,684 / 15,684,
+knee-pain top 5,with the hill check: hotels on a steep hillside (%),0.0,684,
+knee-pain top 5,with the hill check: median slope (%),3.1,684,
+knee-pain top 5,with the hill check: their reviews mentioning hills / steps (per 100),0.32,6200,185 shown hotels with reviews
+knee-pain top 5,with the hill check: hotels shown / marked NOT CONFIRMED,684 / 108,684,

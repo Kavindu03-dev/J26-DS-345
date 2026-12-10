@@ -1,0 +1,4 @@
+model,type and settings,training hotels,own test: typical error %,own test: within 30 %,own test: R2,cross-validation typical error %,test hotels,folder
+"September model (15 towns, 843 hotels)","Gradient boosting {'learning_rate': 0.03, 'max_leaf_nodes': 31, 'min_samples_leaf': 20, 'max_iter': 1300}",843,26.145,55.933,0.75,28.96,September test (15 towns),../models
+"v5 gradient boosting (46 towns, 1,660 hotels)","Gradient boosting {'learning_rate': 0.03, 'max_leaf_nodes': 31, 'min_samples_leaf': 20, 'max_iter': 1300}",1660,29.877,50.108,0.667,29.519,v5 test (46 towns),../models_v5
+NEW: LightGBM (this notebook),"LightGBM {'learning_rate': 0.03, 'num_leaves': 15, 'min_child_samples': 20, 'colsample_bytree': 0.15, 'subsample': 0.8, 'reg_lambda': 1.0, 'n_estimators': 3500}",1660,27.084892906379054,54.48367313111222,0.7063322282502222,28.69441107523172,v5 test (46 towns),../models_v5_lgbm

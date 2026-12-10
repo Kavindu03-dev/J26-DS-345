@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getPhotos, oneAtATime } from "../api.js";
-import { feature, niceDate, rs } from "../format.js";
+import { feature, niceDate, REG_TONE, rs } from "../format.js";
 import { Check } from "./Bits.jsx";
 import PriceGauge, { verdict } from "./PriceGauge.jsx";
 import MoneySplit from "./MoneySplit.jsx";
@@ -16,7 +16,10 @@ export default function HotelCard({ h, request, asked }) {
 
   const musts = Object.entries(h.must_check).map(([m, s]) => {
     let label = m === "budget" ? `Under ${rs(budget)}` : feature(m);
-    if (m === "near_hospital" && h.nearest_hospital.km != null) label += ` (${h.nearest_hospital.km} km)`;
+    const hosp = h.nearest_hospital;
+    if (m === "near_hospital" && hosp.minutes_by_car != null) label += ` (${Math.round(hosp.minutes_by_car)} min by car)`;
+    else if (m === "near_hospital" && hosp.km != null) label += ` (${hosp.km} km)`;
+    if (m === "flat_ground" && h.hills && h.hills.slope_pct != null) label += ` (slope ${Math.round(h.hills.slope_pct)}%)`;
     if (s === "not sure") label += ": not confirmed";
     const why = m === "budget" ? `${rs(p.price_per_night_lkr)} a night` : (h.feature_checks[m] || {}).why;
     return <Check key={m} label={label} status={s} why={why} must />;
@@ -44,6 +47,10 @@ export default function HotelCard({ h, request, asked }) {
             <div className="badges">
               {h.found_live && <span className="badge live">Found live on Booking.com{h.found_live.date ? `, ${niceDate(h.found_live.date)}` : ""}</span>}
               {!h.musts_confirmed && <span className="badge unsure">A must-have is not confirmed</span>}
+              {h.registration && h.registration.status !== "not_checked" && (
+                <span className={`badge reg-${REG_TONE[h.registration.status]}`} title={h.registration.sentence}>
+                  {h.registration.label}</span>
+              )}
             </div>
           </div>
           <div className="price">
@@ -59,6 +66,8 @@ export default function HotelCard({ h, request, asked }) {
             {wishes.length > 0 && <div><div className="row-label">Wishes</div><div className="checks">{wishes}</div></div>}
           </div>
         )}
+
+        {h.registered_nearby && <p className="reg-nearby">{h.registered_nearby.sentence}</p>}
 
         <PriceGauge p={p} v={v} />
 
@@ -117,20 +126,59 @@ function PriceAndBooking({ h, p, request }) {
   );
 }
 
+// What the "quality" part of the score is based on: Component 1 (trusted reviews) or the Booking.com rating.
+function Opinion({ q }) {
+  if (!q || q.rating == null) return null;
+  let how = "Booking.com rating (no Component 1 reviews used)";
+  if (q.source === "component_1_dummy") how = "made up until Component 1 is ready";
+  else if (q.source === "component_1") {
+    how = `Component 1: ${q.trusted_reviews} trusted reviews` +
+      (q.suspicious_reviews_left_out ? `, ${q.suspicious_reviews_left_out} left out as suspicious` : "") +
+      (q.booking_com_rating != null ? ` (Booking.com: ${q.booking_com_rating}/10)` : "");
+  }
+  return <div><dt>Guests' opinion</dt><dd>{q.rating}/10 <span className="muted">{how}</span></dd></div>;
+}
+
 function WhyHotel({ h }) {
-  const c1 = h.review_scores_c1 || {};
-  const dummy = String(c1.source || "").includes("DUMMY");
   return (
     <div className="why-hotel">
       <p>{h.explanation}</p>
       <dl>
-        <div><dt>Nearest hospital</dt><dd>{h.nearest_hospital.name || "unknown"} ({h.nearest_hospital.km ?? "?"} km, straight line)</dd></div>
-        {c1.overall_trust_score != null && (
-          <div><dt>Review score</dt><dd>{c1.overall_trust_score}/10{dummy ? " (made up until Component 1 is ready)" : ""}</dd></div>
-        )}
+        <Hospital hosp={h.nearest_hospital} />
+        <Hills hills={h.hills} />
+        <Opinion q={h.quality} />
         <div><dt>Free cancellation</dt><dd>{h.free_cancellation.advice}</dd></div>
+        {h.registration && h.registration.status !== "not_checked" && (
+          <div><dt>SLTDA register</dt><dd>{h.registration.sentence}</dd></div>
+        )}
       </dl>
     </div>
+  );
+}
+
+// Gap 5: how steep the ground is around the hotel and how high it is (src/c2/hills.py; 30 m height map)
+const GROUND = { gentle: "gentle", "some slope": "some slope", steep: "steep hillside" };
+function Hills({ hills }) {
+  if (!hills || hills.slope_pct == null) return null;
+  const up = hills.altitude_m != null && hills.altitude_m >= 100 ? `; ${hills.altitude_m.toLocaleString("en-US")} m above sea level` : "";
+  return <div><dt>Ground</dt><dd>{GROUND[hills.steepness] || hills.steepness} (slope about {Math.round(hills.slope_pct)}%{up})</dd></div>;
+}
+
+// Gap 5: the nearest hospital WITH AN EMERGENCY UNIT by road (src/c2/hospitals.py); else the old straight line
+function Hospital({ hosp }) {
+  if (hosp.minutes_by_car == null) {
+    return <div><dt>Nearest hospital</dt><dd>{hosp.name || "unknown"} ({hosp.km ?? "?"} km, straight line)</dd></div>;
+  }
+  const road = hosp.how && hosp.how.startsWith("by road");
+  const any = hosp.nearest_any_hospital || {};
+  return (
+    <>
+      <div><dt>Emergency unit</dt><dd>{hosp.name}: about {Math.round(hosp.minutes_by_car)} min by car
+        {road ? ` (${hosp.km} km by road, no traffic)` : " (estimated from the straight line)"}</dd></div>
+      {any.name && any.name !== hosp.name && (
+        <div><dt>Closest hospital</dt><dd>{any.name} ({any.km_straight} km, straight line) - may have no emergency unit</dd></div>
+      )}
+    </>
   );
 }
 

@@ -9,7 +9,8 @@ would explain the real price, not the fair price. The 3 cross-validation models 
 so this script makes them again, exactly as the notebook did (same rows, same 3 groups of hotels, same settings,
 same seed), and checks they give the same fair prices as <prefix>_predictions.csv.
 
-Works for both data versions (settings.DATA_VERSIONS):
+Works for the november and september data versions (settings.DATA_VERSIONS); the weekly exports bring their own
+(pipeline/c2_export.py in hotel-price-weekly saves booking_weekly_cv_models.joblib):
     november   model_training_booking_v5_lightgbm.ipynb -> models_v5_lgbm/booking_v5_lgbm_cv_models.joblib (LightGBM)
     september  model_training_booking.ipynb             -> models/booking_cv_models.joblib (gradient boosting)
 
@@ -79,6 +80,10 @@ def build(data_dir=None, version=None, log=print):
     data_dir = Path(data_dir or settings.data_dir())
     lay = settings.layout(data_dir, version)
     clean, models, prefix = lay["clean"], lay["models"], lay["prefix"]
+    if lay["version"] == "weekly":
+        log(f"Nothing to do: each weekly export already has its cross-validation models ({prefix}_cv_models.joblib, "
+            "made by pipeline/c2_export.py in hotel-price-weekly).")
+        return None
     info = json.loads((models / f"{prefix}_best_model_info.json").read_text(encoding="utf-8"))
     model_name = info.get("model", "Gradient boosting")
     features, cat = info["features"], info["categorical_features"]

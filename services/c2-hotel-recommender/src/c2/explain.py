@@ -45,7 +45,8 @@ def group_of(c):
         return "Beach"
     if "breakfast" in c or "meal" in c or c == "dinner_included" or c.startswith("offers_"):
         return "Breakfast and meals"
-    if c in ("lead_time_days", "checkin_month", "checkin_weekday", "stay_has_weekend_night", "is_event_date"):
+    if c in ("lead_time_days", "checkin_month", "checkin_weekday", "stay_has_weekend_night", "is_event_date",
+             "event_name"):
         return "Your dates"
     if c in ("num_adults", "num_children", "guests_total", "has_children"):
         return "Your group"

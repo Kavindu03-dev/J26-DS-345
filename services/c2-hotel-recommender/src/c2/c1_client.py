@@ -2,17 +2,20 @@
 Component 1 (trusted review scores) for each hotel, in the format of contracts/c1_aspect_scores.json.
 
 Three ways to get them (environment variable C1_MODE):
-    dummy  (default)  MADE-UP scores, until Component 1 is ready. Every answer says source = "DUMMY".
-    file              Component 1's scores saved in a JSON file (C1_FILE). Easiest first step with your friend:
-                      a list of objects in the contract format, or {hotel_id: object}.
-    http              ask Component 1's service: GET {C1_URL}/hotels/{hotel_id}/aspect-scores
+    file   (default when Component 1's export is in the team repo) Component 1's export for C2: its
+           data/c2_hotels.json ({booking_hotel_id: record}, made by its 05_export_c2_inputs.py). C1_FILE = another file
+           (a list of objects in the contract format, or {hotel_id: object}).
+    http   ask Component 1's service: GET {C1_URL}/c2/hotels/{booking_hotel_id} (404 = no C1 reviews for that hotel)
+    dummy  MADE-UP scores (the default when there is no export, and in the tests). Every answer says "DUMMY".
 
-To switch to the real Component 1 later, nothing else in the code changes:
-    $env:C1_MODE="file"; $env:C1_FILE="D:\\Research\\c1_aspect_scores.json"      (PowerShell)
-    or  $env:C1_MODE="http"; $env:C1_URL="http://localhost:8001"
+    $env:C1_MODE="http"; $env:C1_URL="http://localhost:8001"      (PowerShell; when Component 1 runs as a service)
 
-Hotel ids: Component 2 uses the Booking.com id (booking_hotel_id, e.g. "cinnamon-red-colombo").
-Component 1 must use the same id, or give a mapping.
+Hotel ids: Component 2 uses the Booking.com id (booking_hotel_id, e.g. "cinnamon-red-colombo"); Component 1's export
+uses the same id. A hotel Component 1 has no reviews for gets None: it is ranked on its Booking.com rating.
+
+What C2 takes from Component 1 (1 Dec 2026): which reviews are trusted (Component 1's concept) and what they say -
+the aspect scores (c1_quality: the "quality" part of the score), the verified facts (features.review_evidence: a
+listed feature confirmed or contradicted), the counts of trusted / suspicious reviews (the explanation).
 
 Export the dummy file (to show your friend the exact format):
     python -m src.c2.c1_client --export dummy_c1_aspect_scores.json
@@ -22,6 +25,7 @@ import json
 import math
 import random
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from . import settings
@@ -134,29 +138,57 @@ class FileC1:
             items = [json.loads(line) for line in text.splitlines() if line.strip()]
         self.by_id = {str(x["hotel_id"]): x for x in items}
         self.source = f"Component 1 file ({path})"
+        self.count = len(self.by_id)
 
     def get(self, hotel_id):
         return self.by_id.get(str(hotel_id))
 
 
 class HttpC1:
-    """Asks Component 1's service. If it does not answer, the hotel is ranked without C1 (Booking.com rating)."""
+    """Asks Component 1's service for its C2 record by Booking.com id: GET {url}/c2/hotels/{booking_hotel_id}.
+    404 = Component 1 has no reviews for that hotel. If the service does not answer at all, every hotel is ranked
+    without C1 (Booking.com rating) and it is not asked again in this run (no long wait per hotel)."""
 
     def __init__(self, url, timeout=3):
         self.url, self.timeout = url.rstrip("/"), timeout
         self.source = f"Component 1 service ({self.url})"
         self.cache = {}
+        self.down = False
+        self.count = None
 
     def get(self, hotel_id):
         if hotel_id in self.cache:
             return self.cache[hotel_id]
+        if self.down:
+            return None
         try:
-            with urllib.request.urlopen(f"{self.url}/hotels/{hotel_id}/aspect-scores", timeout=self.timeout) as r:
+            with urllib.request.urlopen(f"{self.url}/c2/hotels/{urllib.parse.quote(str(hotel_id))}",
+                                        timeout=self.timeout) as r:
                 result = json.loads(r.read().decode("utf-8"))
-        except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+        except urllib.error.HTTPError:                 # 404: no Component 1 reviews for this hotel
+            result = None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            self.down, result = True, None
+            self.source = f"Component 1 service ({self.url}) - NOT REACHABLE, ranked without it"
+        except ValueError:
             result = None
         self.cache[hotel_id] = result
         return result
+
+
+def c1_quality(c1):
+    """Guests' opinion of the hotel on the Booking.com 10-point scale, from Component 1's six aspect scores (its
+    trusted reviews), or None (no C1 record, no aspect scores, or fewer than C1_QUALITY_MIN_TRUSTED trusted reviews).
+    See settings.C1_QUALITY_SCALE for why the aspect scores and not the trust score or time_decay_rating."""
+    if not c1:
+        return None
+    vals = [_num(v) for v in (c1.get("aspect_scores") or {}).values()]
+    vals = [v for v in vals if v is not None]
+    trusted = _num(c1.get("trusted_reviews"))
+    if not vals or (trusted is not None and trusted < settings.C1_QUALITY_MIN_TRUSTED):
+        return None
+    a, b = settings.C1_QUALITY_SCALE
+    return round(_clip(a * sum(vals) / len(vals) + b, 1, 10), 1)
 
 
 def make_c1(hotels):

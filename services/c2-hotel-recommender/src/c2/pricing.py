@@ -112,18 +112,23 @@ def pick_stay(hotel_stays, rooms, check_in, approx_from_main=False):
     return best, {r: by_date[best][r] for r in need}
 
 
-def date_features(check_in, nights, today):
-    """The date columns of the price model for the tourist's own dates."""
+def date_features(check_in, nights, today, events=None):
+    """The date columns of the price model for the tourist's own dates.
+    events: the weekly model's event calendar (data.events, events.py) - then event_name and is_event_date are the
+    weekly model's own; without it, is_event_date = any night in settings.EVENT_WINDOWS (November / September)."""
     nights = nights or 2
     stay_nights = [check_in + timedelta(days=i) for i in range(nights)]
 
     def in_event(d):
         return any(d.month == m and lo <= d.day <= hi for m, lo, hi in settings.EVENT_WINDOWS)
 
-    return {"lead_time_days": max((check_in - today).days, 0), "checkin_month": check_in.month,
-            "checkin_weekday": check_in.weekday(),
-            "stay_has_weekend_night": int(any(d.weekday() in (4, 5) for d in stay_nights)),
-            "is_event_date": int(any(in_event(d) for d in stay_nights))}
+    out = {"lead_time_days": max((check_in - today).days, 0), "checkin_month": check_in.month,
+           "checkin_weekday": check_in.weekday(),
+           "stay_has_weekend_night": int(any(d.weekday() in (4, 5) for d in stay_nights)),
+           "is_event_date": int(any(in_event(d) for d in stay_nights))}
+    if events is not None and events.loaded:
+        out.update(events.columns(check_in))
+    return out
 
 
 # ---------------- the price model (what-if) ----------------
@@ -223,25 +228,104 @@ def booking_links(data, hotel_id, check_in, nights, adults, children, n_rooms):
     return links
 
 
-# ---------------- free cancellation (Gap 6, first version) ----------------
-def cancellation_advice(check_in, today, dates_fixed, town, offer_free_cancellation):
+# ---------------- free cancellation (Gap 6) ----------------
+CHEAP_EXTRA_PCT = 2          # free cancellation costing this much or less: always take it
+USUAL_EXTRA_PCT = (8, 15)    # below 8% = cheap, 15% or more = expensive, compared with other hotels (median 11.1%)
+
+
+def _flag(x):
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return None
+    return int(x)
+
+
+def _rs100(x):
+    return f"Rs {int(round(x / 100.0) * 100):,}"
+
+
+def cancellation_advice(check_in, today, dates_fixed, town, offer_free_cancellation, price_per_night=None,
+                        cost=None, risk=None):
+    """Should the tourist pay more for free cancellation? Reasons to keep the booking flexible (1 point each): the
+    trip is more than a month away, floods / landslides / storms hit the hotel's district in that month often enough
+    to be worth the extra (settings.CANCEL_SHARE x chance > the extra cost), the tourist's dates may change; 2+ = yes.
+    risk = DisasterRisk.for_month() for the hotel's district and check-in month (DesInventar records 2000-2025);
+    without it the rough rainy months of the town's area are used (and without a cost: "high" = 1 year in 4).
+    cost = CancellationCosts.for_hotel(): what free cancellation costs at this hotel (measured on its room tables,
+    else its town's or the country's median), which rates it offers, and when free cancellation usually ends."""
     points, reasons = 0, []
     if check_in and (check_in - today).days > 30:
         points += 1
         reasons.append("the trip is more than a month away")
     area = settings.TOWN_AREA.get(town)
-    if check_in and area and check_in.month in settings.RAINY_MONTHS[area]:
+    if risk is not None:                               # the district's own flood / landslide record
+        extra = cost["extra_pct"] / 100 if cost is not None else None
+        worth = (settings.CANCEL_SHARE * risk["share"] > max(extra, 0)) if extra is not None else risk["high"]
+        if check_in and worth:
+            points += 1
+            reasons.append(risk["sentence"])
+    elif check_in and area and check_in.month in settings.RAINY_MONTHS[area]:
         points += 1
         reasons.append(f"it can be rainy in {town} in {check_in.strftime('%B')}")
     if dates_fixed is False:
         points += 1
         reasons.append("your dates may change")
-    pay_more = points >= 2
-    advice = ("Pay a little more for free cancellation" if pay_more else
-              "The cheaper price without free cancellation is fine")
-    text = advice + (" (" + ", ".join(reasons) + ")." if reasons else ".")
-    if offer_free_cancellation is not None and not (isinstance(offer_free_cancellation, float)
-                                                    and math.isnan(offer_free_cancellation)):
-        text += (" The price shown has free cancellation." if int(offer_free_cancellation) == 1
-                 else " The price shown has no free cancellation.")
-    return {"recommend_free_cancellation": pay_more, "points": points, "advice": text}
+    flexible = points >= 2
+    why = " (" + ", ".join(reasons) + ")" if reasons else ""
+    shown = _flag(offer_free_cancellation)
+    out = {"recommend_free_cancellation": flexible, "points": points, "reasons": reasons, "disaster_risk": risk}
+
+    if cost is None:                                      # first version: no prices
+        text = ("Pay a little more for free cancellation" if flexible else
+                "The cheaper price without free cancellation is fine") + (why or "") + "."
+    else:
+        pct = cost["extra_pct"]
+        extra = None
+        if price_per_night:                             # the shown price -> the other rate of the same room
+            extra = price_per_night * pct / (100 + pct) if shown != 0 else price_per_night * pct / 100
+        out.update({"offers": cost["offers"], "extra_pct": pct,
+                    "extra_per_night_lkr": int(round(extra)) if extra is not None else None,
+                    "basis": cost["basis"], "deadline_days": cost["deadline_days"]})
+        money = (f"about {_rs100(abs(extra))} a night ({abs(pct):.0f}%)" if extra is not None
+                 else f"about {abs(pct):.0f}%")
+        more = (f"about {_rs100(abs(extra))} more a night ({abs(pct):.0f}%)" if extra is not None
+                else f"about {abs(pct):.0f}% more")
+        level = ("cheap" if pct < USUAL_EXTRA_PCT[0] else "expensive" if pct >= USUAL_EXTRA_PCT[1] else "usual")
+        compare = {"cheap": "cheap compared with other hotels", "usual": "about the usual extra",
+                   "expensive": "more than most hotels charge"}[level]
+        if cost["offers"] == "free cancellation only":
+            out["recommend_free_cancellation"] = True
+            text = ("On the dates we checked, every rate at this hotel came with free cancellation, so you should not "
+                    "need to pay extra for it.")
+        elif cost["offers"] == "non-refundable only":
+            text = ("This hotel showed only non-refundable rates" + (
+                f" - if your plans may change{why}, choose a hotel with free cancellation." if flexible
+                else ". That is fine if your plans are fixed."))
+        elif pct <= CHEAP_EXTRA_PCT:
+            out["recommend_free_cancellation"] = True
+            text = ("Take free cancellation: here it is even cheaper than the non-refundable rate." if pct < 0
+                    else f"Take free cancellation: here it costs almost nothing ({money}).")
+        elif flexible:
+            text = f"Pay {more} for free cancellation{why}. That is {compare} ({cost['basis']})."
+        else:
+            start = (f"Only one reason to keep the booking flexible{why}, so" if reasons
+                     else "Nothing suggests your plans will change, so")
+            text = f"{start} the non-refundable rate is fine: it saves {money}, {compare} ({cost['basis']})."
+        if out["recommend_free_cancellation"] and cost["offers"] != "non-refundable only" and cost["deadline_days"] is not None:
+            days = cost["deadline_days"]
+            until = "until the day you arrive" if days <= 0 else f"until {days} day{'' if days == 1 else 's'} before check-in"
+            where = "here" if cost.get("deadline_basis") == "this hotel" else "at most hotels"
+            last = check_in - timedelta(days=max(days, 0)) if check_in else None
+            if last is not None and last < today:          # too late: the free days are already over for this stay
+                out["recommend_free_cancellation"] = False
+                text += (f" But free cancellation usually ends {days} days before check-in {where}, so for your dates "
+                         "it has probably ended already - check the rate's terms before you book.")
+            else:
+                if last is not None and days > 0:
+                    until += f" (about {last.day} {last.strftime('%b')} for your stay)"
+                text += f" Free cancellation usually lasts {until} {where}."
+            out["free_until"] = last.isoformat() if last is not None else None
+    if shown is not None:
+        text += (" The price shown has free cancellation." if shown == 1 else
+                 " The price shown has no free cancellation.")
+    out["advice"] = text
+    return out

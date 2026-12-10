@@ -51,6 +51,9 @@ def contract_hotel(h):
             "your_expected_price_lkr": p["your_expected_price_lkr"],
             "price_vs_fair_pct": p["price_vs_fair_pct"],
             "price_vs_your_fair_pct": p["price_vs_your_fair_pct"],
+            "festive_charges": p.get("festive_charges"),             # Christmas / New Year charges (fine print)
+            "price_with_festive_per_night_lkr": p.get("price_with_festive_per_night_lkr"),
+            "price_vs_your_fair_with_festive_pct": p.get("price_vs_your_fair_with_festive_pct"),
             "good_value": p.get("good_value"),
             "price_limits": p.get("price_limits"),   # this town's Good deal / Looks high limits (price_margins.csv)
             "what_if": p["what_if"],
@@ -65,11 +68,15 @@ def contract_hotel(h):
         "town": h["town"], "latitude": h["latitude"], "longitude": h["longitude"], "km_from_town": h["km_from_town"],
         "nights": h["nights"], "total_hotel_cost_lkr": h["total_hotel_cost_lkr"],
         "budget_left_lkr": h["budget_left_lkr"], "booking_url": h["booking_url"], "links": h["links"],
-        "nearest_hospital": h["nearest_hospital"], "musts_confirmed": h["musts_confirmed"],
+        "nearest_hospital": h["nearest_hospital"], "hills": h.get("hills"), "musts_confirmed": h["musts_confirmed"],
         "must_check": h["must_check"], "feature_checks": h["feature_checks"],
         "free_cancellation": h["free_cancellation"], "score_parts": h["score_parts"],
         "found_live": h.get("found_live"), "photos": h.get("photos", []),
+        "registration": h.get("registration"),             # SLTDA register: valid / not_renewed / possible / not_found
+        "registered_nearby": h.get("registered_nearby"),   # best registered hotel within 3 km (if this one isn't)
         "review_scores_c1": h["c1"],
+        "quality": h.get("quality"),                     # guests' opinion: Component 1 (trusted reviews) or Booking.com
+        "review_collection": h.get("review_collection"),   # no Component 1 reviews yet: Component 1 is collecting them
     }
 
 
@@ -90,7 +97,12 @@ def to_contract(result, town_index=0):
 
 
 def to_c3(request, result, health_consent=False):
-    """Output 2: what Component 3 needs to plan the days (output-format.md)."""
+    """Output 2: what Component 3 needs to plan the days (output-format.md).
+
+    `tourist_trip_details` is the tourist's own trip as it came in (towns, dates, people, total budget), passed on
+    unchanged: C2 does not plan the trip, Component 3 does (renamed from `trip` on 7 Dec 2026 to make that clear).
+    C2 adds only `recommended_hotels`.
+    """
     trip = copy.deepcopy(request.get("trip", {}))
     hotels = []
     for r in result["results"]:
@@ -104,12 +116,13 @@ def to_c3(request, result, health_consent=False):
                 else "suitable",
                 "book_on": h["price"]["best_platform"], "booking_url": h["booking_url"],
                 "nearest_hospital_km": h["nearest_hospital"]["km"],
+                "nearest_hospital_minutes": h["nearest_hospital"].get("minutes_by_car"),   # emergency unit, by car
                 "photo_url": (h.get("photos") or [{}])[0].get("photo_url"),
             })
     health = {"consent_given": bool(health_consent)}
     if health_consent:
         health["needs"] = list(request.get("health", []))     # categories only, never the sentence
-    return {"trip": trip, "interests": request.get("interests", []), "health": health,
+    return {"tourist_trip_details": trip, "interests": request.get("interests", []), "health": health,
             "recommended_hotels": hotels}
 
 

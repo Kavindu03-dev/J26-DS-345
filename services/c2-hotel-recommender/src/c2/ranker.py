@@ -11,16 +11,24 @@ Order of the steps (research-gaps.md):
 
 Must-haves are never broken: a hotel that fails one is removed. A hotel where a must-have is only
 "not sure" (no information) is shown only after all confirmed hotels, and marked.
+
+Every hotel also says whether it is in the SLTDA register (registration.py). "registered" can be a must-have or a
+wish: only a valid licence counts as yes; a hotel not confirmed is never removed, only shown after the confirmed ones.
+A hotel that is not confirmed gets the cheapest registered hotel within settings.REGISTERED_NEARBY_KM that meets the
+same must-haves ("registered_nearby"), so the tourist sees what choosing a registered hotel costs.
 """
 from datetime import date
+from pathlib import Path
 from urllib.parse import urlencode
 
 import numpy as np
 
 from . import settings
-from .c1_client import make_c1
+from .c1_client import c1_quality, make_c1
 from .data import get_data
 from .features import NICE_NAME, check_features
+from .hills import health_musts, hill_info
+from .hospitals import hospital_info
 from .geo import km
 from .explain import few_reviews_caution, nice_date, review_count
 from .pricing import (FEATURE_TO_FACILITY, NOT_THERE_MESSAGES, WHAT_IF_MESSAGES, PriceModel, booking_links,
@@ -102,7 +110,7 @@ def price_hotels(data, cand, rooms, check_in, nights, today, not_needed, checks)
             continue
         main = rows[rooms[0]]
         rid = main["row_id"]
-        your_dates = date_features(check_in, nights, today) if check_in else {}
+        your_dates = date_features(check_in, nights, today, getattr(data, "events", None)) if check_in else {}
         # the fair price at your dates: asked to the model that never saw this hotel (it made its fair price)
         model.ask((hid, "seen"), rid, unseen=True)
         model.ask((hid, "yours"), rid, your_dates, unseen=True)
@@ -154,9 +162,17 @@ def price_hotels(data, cand, rooms, check_in, nights, today, not_needed, checks)
         vs_your_fair = 100 * (booking_seen / your_fair_seen - 1) if (your_fair_seen and booking_seen) else None
         # this town's limits (price_margins.csv): the dearest / cheapest 1 in 10 prices against the fair price
         limits = data.limits.for_town(hotel_town(data, hid))
-        overpriced = vs_your_fair is not None and vs_your_fair > limits["looks_high_above_pct"]
-        good_value = vs_your_fair is not None and not overpriced and vs_your_fair <= -limits["good_deal_below_pct"]
         price_yours = offers[best_site] * factor
+        # Christmas / New Year: compulsory charges the hotel adds (its fine print; festive.py) are part of the true
+        # cost, so the label compares the price WITH them to the fair price
+        fest = data.festive.for_stay(hid, check_in, nights, rooms, main.get("meal_plan")) \
+            if (check_in and getattr(data, "festive", None) is not None and data.festive.loaded) else None
+        added_night = (fest["added_lkr"] / max(int(nights or 1), 1)) if (fest and fest["added_lkr"]) else 0.0
+        vs_true = vs_your_fair
+        if added_night and your_fair_seen and booking_seen:
+            vs_true = 100 * ((booking_seen * factor + added_night) / (your_fair_seen * factor) - 1)
+        overpriced = vs_true is not None and vs_true > limits["looks_high_above_pct"]
+        good_value = vs_true is not None and not overpriced and vs_true <= -limits["good_deal_below_pct"]
         out[hid] = {
             "seen_checkin": when,
             "rooms": [{"adults": a, "children": c} for a, c in rows],
@@ -168,6 +184,10 @@ def price_hotels(data, cand, rooms, check_in, nights, today, not_needed, checks)
             "your_expected_price_lkr": int(round(fair_seen * cut * factor, -1)) if fair_seen else None,
             "price_vs_fair_pct": round(vs_fair, 1) if vs_fair is not None else None,
             "price_vs_your_fair_pct": round(vs_your_fair, 1) if vs_your_fair is not None else None,
+            # with the compulsory Christmas / New Year charges of your stay (None when there are none)
+            "festive_charges": fest,
+            "price_with_festive_per_night_lkr": int(round(price_yours + added_night, -1)) if added_night else None,
+            "price_vs_your_fair_with_festive_pct": round(vs_true, 1) if (added_night and vs_true is not None) else None,
             "price_status": "Potentially Overpriced" if overpriced else "Within Expected Price Range",
             "good_value": good_value,
             "price_limits": limits,                                    # this town's Good deal / Looks high limits
@@ -273,10 +293,11 @@ def score_hotel(h, check, price, c1, wishes, interests, far_town=False):
                 status = "yes"
             got[k] = settings.MATCH_VALUE[status]
         parts["wishes"] = sum(w[k] * got[k] for k in w) / sum(w.values())
-    trust = _num((c1 or {}).get("overall_trust_score"))
+    opinion = c1_quality(c1)                # Component 1: aspect scores from trusted reviews, 10-point scale
     rating = _num(h.get("page_rating"))
-    parts["quality"] = (trust / 10) if trust is not None else (rating / 10 if rating is not None else 0.6)
-    pct = price.get("price_vs_your_fair_pct")
+    parts["quality"] = (opinion / 10) if opinion is not None else (rating / 10 if rating is not None else 0.6)
+    pct = price.get("price_vs_your_fair_with_festive_pct")
+    pct = pct if pct is not None else price.get("price_vs_your_fair_pct")
     # 0.5 = fair price. The price model's typical error is about 26%, and a very big "saving" is more often a
     # smaller room or a data error, so the bonus stops at 30% below the fair price (0.75); 60% above -> 0
     parts["value"] = float(0.5 - np.clip(pct, -30, 60) / 120) if pct is not None else 0.5
@@ -291,6 +312,51 @@ def score_hotel(h, check, price, c1, wishes, interests, far_town=False):
     return round(total, 3), {k: round(v, 3) for k, v in parts.items()}
 
 
+def quality_info(h, c1, c1_source):
+    """What the "quality" part of the score is based on (for the answer and the hotel card)."""
+    opinion, rating = c1_quality(c1), _num(h.get("page_rating"))
+    dummy = "DUMMY" in str(c1_source)
+    info = {"rating": opinion if opinion is not None else rating,
+            "source": ("component_1_dummy" if dummy else "component_1") if opinion is not None
+            else ("booking_com" if rating is not None else None),
+            "booking_com_rating": rating,
+            "trusted_reviews": (c1 or {}).get("trusted_reviews"),
+            "suspicious_reviews_left_out": (c1 or {}).get("suspicious_reviews")}
+    return info
+
+
+def few_trusted_words(c1):
+    """Why Component 1's opinion is not used: too few trusted reviews (" (Component 1 has only 4 trusted reviews for
+    it)"). With none trusted, say what happened to the reviews (9 Dec 2026: "only 0 trusted reviews" read oddly)."""
+    n, sus = int(_num(c1.get("trusted_reviews")) or 0), int(_num(c1.get("suspicious_reviews")) or 0)
+    if n == 0 and sus == 1:
+        return " (Component 1 left out its only review as suspicious)"
+    if n == 0 and sus > 1:
+        return f" (Component 1 left out all {sus} of its reviews as suspicious)"
+    if n == 0:
+        return " (Component 1 has no trusted reviews for it yet)"
+    return f" (Component 1 has only {n} trusted review{'' if n == 1 else 's'} for it)"
+
+
+def quality_sentence(h, c1, c1_source):
+    q = quality_info(h, c1, c1_source)
+    if q["source"] == "component_1_dummy":
+        return f"Guests' opinion {q['rating']:.1f}/10 [DUMMY review score]."
+    if q["source"] == "component_1":
+        n, sus = q["trusted_reviews"], q["suspicious_reviews_left_out"]
+        counts = (f" from {n:.0f} trusted reviews" + (f"; {sus:.0f} left out as suspicious" if sus else "")
+                  if n is not None else "")
+        return f"Guests' opinion {q['rating']:.1f}/10 (Component 1{counts})."
+    why = ""
+    if c1 and c1.get("trusted_reviews") is not None and "DUMMY" not in str(c1_source):
+        why = few_trusted_words(c1)
+    elif not c1 and "DUMMY" not in str(c1_source):
+        why = " (no Component 1 reviews for this hotel yet)"
+    if q["source"] == "booking_com":
+        return f"Booking.com rating {q['rating']:.1f}/10{why}."
+    return f"No guest rating yet{why}."
+
+
 # ---------------- step 4: explanation ----------------
 def explain(h, check, price, must, must_status, wishes, c1, c1_source, budget_max, check_in):
     s = []
@@ -298,7 +364,12 @@ def explain(h, check, price, must, must_status, wishes, c1, c1_source, budget_ma
         ok = []
         for m in must:
             if m == "budget":
-                ok.append(f"under your {_rs(budget_max)} a night (about Rs {price['price_per_night_lkr']:,})")
+                if price.get("price_with_festive_per_night_lkr"):
+                    ok.append(f"under your {_rs(budget_max)} a night (about Rs "
+                              f"{price['price_with_festive_per_night_lkr']:,} with the compulsory Christmas / New "
+                              "Year charges)")
+                else:
+                    ok.append(f"under your {_rs(budget_max)} a night (about Rs {price['price_per_night_lkr']:,})")
             elif must_status[m] == "yes":
                 ok.append(NICE_NAME[m] + (f" ({check[m]['why']})" if m == "near_hospital" else ""))
         unsure = [NICE_NAME[m] for m in must if must_status.get(m) == "not sure"]
@@ -316,12 +387,7 @@ def explain(h, check, price, must, must_status, wishes, c1, c1_source, budget_ma
         s.append("Missing " + "; ".join(bad) + ".")
     if unsure:
         s.append("Not sure about " + ", ".join(unsure) + ".")
-    trust = _num((c1 or {}).get("overall_trust_score"))
-    dummy = " [DUMMY review score]" if c1 and "DUMMY" in str(c1_source) else ""
-    if trust is not None:
-        s.append(f"Trusted review score {trust:.1f}/10{dummy}.")
-    elif _num(h.get("page_rating")) is not None:
-        s.append(f"Booking.com rating {h['page_rating']:.1f}/10.")
+    s.append(quality_sentence(h, c1, c1_source))
     if price.get("expected_price_lkr"):
         pct = price["price_vs_your_fair_pct"]
         for_you = " for you" if price["what_if"] else ""
@@ -332,7 +398,13 @@ def explain(h, check, price, must, must_status, wishes, c1, c1_source, budget_ma
                      "above the fair price." if lim["place"] else "")
         low_note = (f" In {lim['place']}, the cheapest 1 in 10 prices are {lim['good_deal_below_pct']:.0f}% or more "
                     "below the fair price." if lim["place"] else "")
-        if price["price_status"] == "Potentially Overpriced" and general is not None and \
+        festive_pct = price.get("price_vs_your_fair_with_festive_pct")
+        if festive_pct is not None and price["price_status"] == "Potentially Overpriced" and pct is not None and \
+                pct <= lim["looks_high_above_pct"]:
+            s.append(f"Overpriced once the compulsory Christmas / New Year charges are added: about {festive_pct:.0f}% "
+                     f"above the fair price{for_you} (the room alone: {pct:+.0f}%; fair price about "
+                     f"{_rs(price['your_expected_price_lkr'])} a night).{high_note}")
+        elif price["price_status"] == "Potentially Overpriced" and general is not None and \
                 general <= lim["looks_high_above_pct"]:
             s.append(f"Overpriced for you: the price is fair for most guests ({general:+.0f}%), but about "
                      f"{pct:.0f}% above the fair price for you once we remove what you don't need "
@@ -340,6 +412,9 @@ def explain(h, check, price, must, must_status, wishes, c1, c1_source, budget_ma
         elif price["price_status"] == "Potentially Overpriced":
             s.append(f"Potentially overpriced: about {pct:.0f}% above the fair price{for_you} "
                      f"(about {_rs(price['your_expected_price_lkr'])} a night).{high_note}")
+        elif price.get("good_value") and festive_pct is not None:
+            s.append(f"Good value even with the compulsory Christmas / New Year charges: about {-festive_pct:.0f}% "
+                     f"below the fair price{for_you} (about {_rs(price['your_expected_price_lkr'])} a night).{low_note}")
         elif price.get("good_value"):
             s.append(f"Good value: about {-pct:.0f}% below the fair price{for_you} "
                      f"(about {_rs(price['your_expected_price_lkr'])} a night)" +
@@ -358,6 +433,72 @@ def explain(h, check, price, must, must_status, wishes, c1, c1_source, budget_ma
                      f"model expects about {abs(change):.0f}% {'more' if change > 0 else 'less'}.")
     s.append(price["where_to_book_advice"])
     return " ".join(s)
+
+
+# ---------------- floods / landslides / storms in the hotel's district (free-cancellation advice) ----------------
+def _disaster_risk(data, h, town, check_in):
+    """The hotel's district record for the check-in month, or None (no dates, district unknown, no table)."""
+    risk = getattr(data, "disaster_risk", None)
+    if risk is None or not risk.loaded or not check_in:
+        return None
+    district = risk.district_of(h.get("district"), h.get("town") or town)
+    return risk.for_month(district, check_in.month)
+
+
+# ---------------- SLTDA registration ----------------
+def _verdict(price):
+    """Overpriced or not (the price check's own two answers)."""
+    return "potentially overpriced" if price["price_status"] == "Potentially Overpriced" else "not overpriced"
+
+
+def registered_nearby(item, pool, top_k_ids, registration):
+    """The cheapest hotel within REGISTERED_NEARBY_KM that is registered (valid licence) and meets every must-have
+    (a "Potentially Overpriced" one only if there is no other); None if there is none.
+    `pool` = the town's hotels that meet the must-haves (scored, priced).
+    Why the cheapest (experiments/registration_check.py, November data, 763 hotels): the best-scored registered
+    hotel cost a median 62% more a night, the cheapest 30% more, with a page rating only 0.3 points lower."""
+    h = item["h"]
+    lat, lon = _num(h.get("latitude")), _num(h.get("longitude"))
+    if lat is None or lon is None:
+        return None
+    found = []
+    for other in pool:
+        if other is item or other["check"]["registered"]["status"] != "yes" or \
+                not all(v == "yes" for v in other["must_status"].values()):
+            continue
+        olat, olon = _num(other["h"].get("latitude")), _num(other["h"].get("longitude"))
+        if olat is None or olon is None:
+            continue
+        d = float(km(lat, lon, olat, olon))
+        if d <= settings.REGISTERED_NEARBY_KM:
+            found.append((other, d))
+    if not found:
+        return None
+    fair = [f for f in found if f[0]["price"]["price_status"] != "Potentially Overpriced"] or found
+    other, d = min(fair, key=lambda f: (f[0]["price"]["price_per_night_lkr"], f[1]))
+    p, mine = other["price"], item["price"]["price_per_night_lkr"]
+    diff = p["price_per_night_lkr"] - mine
+    rank = top_k_ids.index(other["hotel_id"]) + 1 if other["hotel_id"] in top_k_ids else None
+    sentence = (f"Registered option nearby: {other['h'].get('hotel_name')}" + (f" (number {rank} in this list)" if rank
+                                                                                else "")
+                + f", {d:.1f} km away, about {_rs(p['price_per_night_lkr'])} a night ("
+                + (f"{_rs(abs(diff))} {'more' if diff > 0 else 'less'}" if abs(diff) >= 50 else "about the same")
+                + f") - {_verdict(p)}.")
+    return {"hotel_id": other["hotel_id"], "name": other["h"].get("hotel_name"), "km_away": round(d, 1),
+            "rank_in_list": rank, "price_per_night_lkr": p["price_per_night_lkr"], "extra_per_night_lkr": diff,
+            "price_status": p["price_status"], "good_value": p.get("good_value"),
+            "price_vs_your_fair_pct": p.get("price_vs_your_fair_pct"),
+            "registration_number": registration.for_hotel(other["hotel_id"])["registration_number"],
+            "sentence": sentence}
+
+
+def registration_sentences(data, reg, nearby):
+    """What the explanation says about the SLTDA register (nothing if no registration file is loaded).
+    No price warning: in the November data "Potentially Overpriced" is no more common at registered hotels than at
+    the others (9.0% vs 10.1%), so being registered or not says nothing about the price verdict."""
+    if not data.registration.loaded:
+        return ""
+    return " " + " ".join([reg["sentence"]] + ([nearby["sentence"]] if nearby else []))
 
 
 # ---------------- live Booking.com search: needed? ----------------
@@ -393,6 +534,36 @@ def live_sentence(data, hotel_id, price, check_in):
             ("; the price is for your exact dates." if exact else "."))
 
 
+def ask_c1_for_reviews(data, results, c1):
+    """Recommended hotels without a Component 1 record: Component 1 collects and checks their reviews in the
+    background, for the next request (src/c2/live/reviews.py). The answer says so for each of these hotels
+    ("review_collection" + one sentence). Also adds the export's new hotels to Component 1's hotel list, once.
+    Only when C2 reads Component 1's own export file (the file the live update changes)."""
+    if getattr(c1, "by_id", None) is None or getattr(data, "live_dir", None) is None:
+        return
+    from .live.reviews import HOTEL_COLUMNS, answer_for, get_collector
+    collector = get_collector(data.live_dir)
+    if collector is None:
+        return
+    if getattr(data, "clean_dir", None) is not None:
+        collector.sync_hotels(Path(data.clean_dir) / "hotels_booking.csv")
+    missing = [h for r in results for h in r["ranked_hotels"] if h.get("c1") is None]
+    asked, ask = set(), []
+    for h in sorted(missing, key=lambda x: x["rank"]):          # the best-ranked hotels first (all towns)
+        hid = h["hotel_id"]
+        if hid in asked or hid not in data.hotels.index:
+            continue
+        asked.add(hid)
+        row = data.hotels.loc[hid]
+        ask.append((hid, {c: ("" if row[c] != row[c] else row[c]) for c in HOTEL_COLUMNS if c in row.index}))
+    states = collector.ask(ask)
+    for h in missing:
+        answer = answer_for(states.get(h["hotel_id"]))
+        h["review_collection"] = answer
+        if answer:
+            h["explanation"] = h["explanation"] + " " + answer["sentence"]
+
+
 # ---------------- the whole pipeline ----------------
 def recommend(request, top_k=5, today=None, data=None, c1=None):
     """request = the NLP output (Output 1 format). Returns the ranked hotels for every stay_in town."""
@@ -403,6 +574,9 @@ def recommend(request, top_k=5, today=None, data=None, c1=None):
     check_in = date.fromisoformat(trip["check_in"]) if trip.get("check_in") else None
     nights = trip.get("nights")
     must = [m for m in hotel.get("must", []) if m == "budget" or m in NICE_NAME]
+    hill_must = "flat_ground" not in must
+    must = health_musts(request.get("health"), must, getattr(data, "hills_loaded", False))   # Gap 5: steep hills
+    hill_must = hill_must and "flat_ground" in must
     wishes = {k: v for k, v in (hotel.get("wishes") or {}).items() if k in NICE_NAME and k not in must}
     not_needed = [f for f in request.get("not_needed", []) if f in WHAT_IF_MESSAGES]
     for f in not_needed:                                    # "don't need breakfast" wins over a breakfast wish
@@ -417,6 +591,9 @@ def recommend(request, top_k=5, today=None, data=None, c1=None):
     results = []
     for town in towns:
         notes = list(room_notes)
+        if hill_must:
+            notes.append("Because of walking difficulty, age or a wheelchair, hotels on a steep hillside are left out "
+                         f"(ground slope {settings.STEEP_MIN_SLOPE_PCT:g}% or more around the hotel).")
         cand, note = find_hotels(data, town, top_k)
         if note:
             notes.append(note)
@@ -424,6 +601,8 @@ def recommend(request, top_k=5, today=None, data=None, c1=None):
             notes.append("No dates given: typical prices are shown.")
         c1_cache = {hid: c1.get(hid) for hid in cand.index}
         checks = {hid: check_features(cand.loc[hid], c1_cache[hid]) for hid in cand.index}
+        for hid in cand.index:                      # the SLTDA register: yes only with a valid licence
+            checks[hid]["registered"] = data.registration.check(hid, today)
         prices = price_hotels(data, cand, rooms, check_in, nights, today, not_needed, checks)
 
         removed = {"no reliable price for your group": int(len(cand) - len(prices))}
@@ -432,8 +611,9 @@ def recommend(request, top_k=5, today=None, data=None, c1=None):
             h, check = cand.loc[hid], checks[hid]
             must_status = {}
             for m in must:
-                if m == "budget":
-                    must_status[m] = "yes" if (budget_max and price["price_per_night_lkr"] <= budget_max) else "no"
+                if m == "budget":                   # with the compulsory Christmas / New Year charges, if any
+                    night = price.get("price_with_festive_per_night_lkr") or price["price_per_night_lkr"]
+                    must_status[m] = "yes" if (budget_max and night <= budget_max) else "no"
                 else:
                     must_status[m] = check[m]["status"]
             failed = [m for m in must if must_status[m] == "no"]
@@ -448,7 +628,14 @@ def recommend(request, top_k=5, today=None, data=None, c1=None):
             (unsure if any(v == "not sure" for v in must_status.values()) else confirmed).append(item)
         confirmed.sort(key=lambda x: -x["score"])
         unsure.sort(key=lambda x: -x["score"])
-        live_needed, live_why = live_search_needed(data, town, cand, confirmed, top_k)
+        # a live search cannot find registered hotels (new hotels are not in the SLTDA check), so hotels that miss
+        # only the "registered" must-have count as found here
+        only_register = [it for it in unsure if all(v != "not sure" or m == "registered"
+                                                    for m, v in it["must_status"].items())]
+        live_needed, live_why = live_search_needed(data, town, cand, confirmed + only_register, top_k)
+        if "registered" in must:
+            notes.append(f"Registered with SLTDA (licence valid) and meeting your other must-haves: {len(confirmed)} "
+                         f"hotel{'' if len(confirmed) == 1 else 's'} here.")
         chosen = confirmed[:top_k]
         if len(chosen) < top_k and unsure:
             chosen += unsure[:top_k - len(chosen)]
@@ -456,9 +643,15 @@ def recommend(request, top_k=5, today=None, data=None, c1=None):
                          "NOT CONFIRMED).")
 
         ranked = []
+        chosen_ids = [it["hotel_id"] for it in chosen]
         for rank, it in enumerate(chosen, 1):
             h, price, check = it["h"], it["price"], it["check"]
+            reg = data.registration.for_hotel(it["hotel_id"], today)
+            nearby = registered_nearby(it, confirmed + unsure, chosen_ids, data.registration) \
+                if (data.registration.loaded and reg["status"] != "valid") else None
             total = price["price_per_night_lkr"] * nights if nights else None
+            if total is not None and price.get("festive_charges"):
+                total += price["festive_charges"]["added_lkr"]           # compulsory gala dinners etc.
             budget_total = trip.get("budget_total_lkr")
             links = booking_links(data, it["hotel_id"], check_in, nights, adults, children, len(rooms))
             ranked.append({
@@ -469,24 +662,33 @@ def recommend(request, top_k=5, today=None, data=None, c1=None):
                 "musts_confirmed": all(v == "yes" for v in it["must_status"].values()),
                 "must_check": it["must_status"],
                 "feature_checks": {k: v for k, v in check.items() if k in must or k in wishes},
-                "nearest_hospital": {"name": h.get("nearest_hospital"), "km": _num(h.get("nearest_hospital_km"))},
+                "nearest_hospital": hospital_info(h),           # emergency unit, by road (hospitals.py)
+                "hills": hill_info(h),                          # height and steepness (hills.py)
                 "price": price, "nights": nights, "total_hotel_cost_lkr": total,
                 "budget_left_lkr": (budget_total - total) if (budget_total and total) else None,
                 "booking_url": links.get(price["best_platform"]) or next(iter(links.values()), None),
                 "links": links,
-                "free_cancellation": cancellation_advice(check_in, today, trip.get("dates_fixed"), town,
-                                                         price["free_cancellation"]),
+                "free_cancellation": cancellation_advice(          # Gap 6: the extra in rupees, from room tables
+                    check_in, today, trip.get("dates_fixed"), town, price["free_cancellation"],
+                    price["price_per_night_lkr"], data.cancel_costs.for_hotel(it["hotel_id"], h.get("town") or town),
+                    _disaster_risk(data, h, town, check_in)),
                 "c1": it["c1"],
+                "quality": quality_info(h, it["c1"], c1.source),   # what the "quality" part of the score is based on
                 "found_live": found_live(data, it["hotel_id"]),
                 "photos": data.photos.get(it["hotel_id"], [])[:settings.PHOTOS_PER_HOTEL],
+                "registration": reg,                    # the SLTDA register (registration.py)
+                "registered_nearby": nearby,            # only for a hotel that is not confirmed in it
                 "explanation": explain(h, check, price, must, it["must_status"], wishes, it["c1"], c1.source,
-                                       budget_max, check_in) + live_sentence(data, it["hotel_id"], price, check_in),
+                                       budget_max, check_in) + registration_sentences(data, reg, nearby)
+                + "".join(" " + t for t in ((price.get("festive_charges") or {}).get("sentences") or []))
+                + live_sentence(data, it["hotel_id"], price, check_in),
             })
         results.append({"town": town, "hotels_considered": int(len(cand)), "removed": removed,
                         "with_price": len(prices), "meet_all_musts": len(confirmed),
                         "musts_not_sure": len(unsure),
                         "live_search": {"needed": live_needed, "reason": live_why},
                         "ranked_hotels": ranked, "notes": notes})
+    ask_c1_for_reviews(data, results, c1)
     return {"results": results, "c1_source": c1.source, "data_notes": data.notes,
             "price_model_used": data.model is not None,
             "prices_collected": getattr(data, "prices_collected", settings.PRICES_COLLECTED),

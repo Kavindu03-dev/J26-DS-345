@@ -1,13 +1,14 @@
 """
-Demo from the command line: a tourist's sentence -> understood request -> ranked hotels -> output for Component 3.
+Demo from the command line: the tourist's requirements (a JSON file) -> ranked hotels -> output for Component 3.
 
-    python recommend.py "We are a family of 4, Kandy from 26 to 29 December, under Rs 20,000 a night, pool please"
-    python recommend.py                          (type sentences one after another; empty line = stop)
-    python recommend.py --request my_request.json  (skip the NLP: a request in Output 1 format)
-    python recommend.py --json "..."             (print the full JSON answer)
-    python recommend.py --live "..."             (search Booking.com live when our data is not enough)
+    python recommend.py experiments/example_request.json          the internal request format (Output 1)
+    python recommend.py my_request.json                            or the team contract JSON (POST /recommendations,
+                                                                   what Component 4 sends: "destination", ...)
+    python recommend.py my_request.json --json                     print the full JSON answer
+    python recommend.py my_request.json --live                     search Booking.com live when our data is not enough
 
-Needs Ollama running with hotel-nlp-v2 (only for sentences), and the data folders (see README.md).
+Understanding the tourist's own sentence is Component 4's part; C2 starts from the JSON.
+Needs the data folders (see README.md).
 """
 import argparse
 import json
@@ -16,7 +17,7 @@ import time
 
 from src.c2 import settings
 from src.c2.data import get_data
-from src.c2.output import plain, to_c3, to_contract
+from src.c2.output import contract_request_to_internal, plain, to_c3, to_contract
 from src.c2.ranker import recommend
 
 try:
@@ -26,7 +27,7 @@ except Exception:
 
 
 def show(request, result, consent):
-    print("\n--- what the system understood (Output 1) ---")
+    print("\n--- the request (Output 1) ---")
     for part in ("trip", "hotel"):
         for k, v in request[part].items():
             print(f"  {k:18} {json.dumps(v, ensure_ascii=False)}")
@@ -60,15 +61,26 @@ def show(request, result, consent):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("sentence", nargs="?")
-    ap.add_argument("--request", help="JSON file in Output 1 format (no NLP)")
-    ap.add_argument("--top", type=int, default=3)
+    ap.add_argument("request", help="JSON file: the team contract (with \"destination\") or Output 1 (with \"trip\")")
+    ap.add_argument("--top", type=int, default=None, help="hotels per town (default: top_k in the file, else 3)")
     ap.add_argument("--today", default=None)
     ap.add_argument("--consent", action="store_true", help="tourist agreed to share health needs with C3")
     ap.add_argument("--json", action="store_true", help="print the full JSON answer")
-    ap.add_argument("--fixed-rates", action="store_true")
     ap.add_argument("--live", action="store_true", help="search Booking.com live when our data is not enough")
     args = ap.parse_args()
+
+    with open(args.request, encoding="utf-8") as f:
+        given = json.load(f)
+    if "destination" in given:                     # team contract -> Output 1 (checked like POST /recommendations)
+        from src.c2.schemas import RecommendationRequest
+        body = RecommendationRequest(**given)
+        request = contract_request_to_internal(body.model_dump())
+        args.top = args.top or body.top_k
+        args.today = args.today or body.today
+        args.consent = args.consent or body.health_consent
+    else:
+        request = given
+    args.top = args.top or 3
 
     t = time.time()
     get_data()
@@ -85,38 +97,13 @@ def main():
                     print(report["message"], f"({report.get('seconds', '?')} s)")
             result = recommend(request, top_k=args.top, today=args.today)
         if args.json:
-            print(json.dumps(plain({"understood_request": request, "towns": [
+            print(json.dumps(plain({"request": request, "towns": [
                 to_contract(result, i) for i in range(len(result["results"]))],
                 "for_c3": to_c3(request, result, args.consent)}), indent=1, ensure_ascii=False))
         else:
             show(request, result, args.consent)
 
-    if args.request:
-        with open(args.request, encoding="utf-8") as f:
-            run(json.load(f))
-        return
-
-    from src.nlp.understand import understand
-
-    def one(sentence):
-        request, notes, seconds, rate_info = understand(sentence, settings.nlp_model(), settings.ollama_url(),
-                                                        today=args.today, live=not args.fixed_rates)
-        print(f"(understood in {seconds} s; rules: {notes or 'no changes'})")
-        if any("converted" in n for n in notes):
-            print(f"(exchange rates: {rate_info}; {settings.RATES_ATTRIBUTION})")
-        run(request)
-
-    if args.sentence:
-        one(args.sentence)
-        return
-    while True:
-        try:
-            s = input("\nTourist: ").strip()
-        except EOFError:
-            break
-        if not s:
-            break
-        one(s)
+    run(request)
 
 
 if __name__ == "__main__":

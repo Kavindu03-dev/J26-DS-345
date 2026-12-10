@@ -1,7 +1,12 @@
 """
 Loads the hotel data once and keeps it in memory.
 
-Two data versions (settings.DATA_VERSIONS; C2_DATA_VERSION chooses, default = november when its files are there):
+Three data versions (settings.DATA_VERSIONS; C2_DATA_VERSION chooses, default = weekly when an export of the weekly
+model is there, else november when its files are there):
+    weekly     <clean> = output_clean_weekly/<day>, <models> = models_weekly/<day>, <prefix> = booking_weekly
+               every price collected by the daily cloud runs + the weekly model (models/current of hotel-price-weekly,
+               kept only when better), made by `python pipeline/c2_export.py` there; the newest complete export is used
+               (model_table.csv.gz, event_calendar.csv, export_info.json; live hotels in output_clean_weekly/live/)
     november   <clean> = output_clean_v5, <models> = models_v5_lgbm, <prefix> = booking_v5_lgbm
                46 towns, 2,238 Booking.com hotels (Booking.com only), LightGBM price model
     september  <clean> = output_clean,    <models> = models,         <prefix> = booking
@@ -20,9 +25,18 @@ Files (made by the preprocessing, model and where-to-book notebooks), inside <C2
     <models>/<prefix>_cv_models.joblib      the 3 cross-validation models (optional, for SHAP on training hotels;
                                             made by python -m src.c2.unseen_models)
     <C2_EXTRA_DIR>/sl_hospitals_osm.csv     hospitals from OpenStreetMap
+    <C2_EXTRA_DIR>/sl_hospitals_levels.csv  the same hospitals with a level (emergency unit or not) and
+    <C2_EXTRA_DIR>/hotel_hospital_access.csv  each hotel's nearest emergency unit by road (optional; hospitals.py)
+    <C2_EXTRA_DIR>/hotel_hills.csv          height and steepness around each hotel (optional; hills.py)
     <C2_EXTRA_DIR>/sl_places_osm.csv        towns and villages from OpenStreetMap
     <C2_EXTRA_DIR>/hotel_urls.csv           the hotel's page on each site (Booking.com pages not in it are made
                                             from the hotel id: booking.com/hotel/lk/<id>.html)
+    <clean>/hotel_sltda_match_<date>.csv    is each hotel in the SLTDA register? (notebooks/sltda_matching.ipynb;
+                                            optional, see registration.py)
+    booking_room_rates.csv(.gz)             Booking.com room tables: what free cancellation costs at each hotel
+                                            (optional, see cancellation.py and settings.room_rates_file)
+    src/c2/reference/disaster_risk_district_month.csv   floods / landslides / storms by district and month
+                                            (DesInventar; see disaster_risk.py)
     <clean>/live/*.csv                      hotels and prices found by the LIVE Booking.com search, and every
                                             hotel's photos (added over time; see live/search.py). Photos saved
                                             for the other data version are used too.
@@ -36,8 +50,15 @@ import numpy as np
 import pandas as pd
 
 from . import settings
+from .cancellation import CancellationCosts
+from .disaster_risk import DisasterRisk
+from .events import EventCalendar
+from .festive import FestiveCharges
 from .geo import TownFinder, km, nearest_hospitals
+from .hills import hill_measures
+from .hospitals import hospital_access
 from .margins import PriceLimits
+from .registration import Registration
 
 # Hotel columns the code uses. Missing ones are filled, so a smaller test file also works.
 HOTEL_NUMBER_COLS = [
@@ -83,34 +104,51 @@ def guests_text(adults, children):
 
 
 def _read(path, **kw):
-    if not Path(path).exists():
-        return None
+    """A CSV file, or its .gz copy (the weekly exports keep model_table.csv as model_table.csv.gz); None if neither."""
+    path = Path(path)
+    if not path.exists():
+        path = path.with_name(path.name + ".gz")
+        if not path.exists():
+            return None
     return pd.read_csv(path, encoding="utf-8-sig", low_memory=False, **kw)
 
 
 class HotelData:
     def __init__(self, data_dir=None, extra_dir=None, load_model=True, model_from=None, version=None,
-                 margins_file=None):
+                 margins_file=None, registration_file=None, room_rates_file=None, disaster_risk_file=None):
         self.data_dir = Path(data_dir or settings.data_dir())
         self.extra_dir = Path(extra_dir or settings.extra_dir())
         self.notes = []
         lay = settings.layout(self.data_dir, version or (model_from.version if model_from is not None else None))
         self.version, self.prefix = lay["version"], lay["prefix"]
         self.version_label, self.prices_collected = lay["label"], lay["prices_collected"]
+        self.export, self.export_info = lay.get("export"), lay.get("export_info") or {}
         clean, models = lay["clean"], lay["models"]
         self.clean_dir, self.models_dir = clean, models
+        if self.version == "weekly":
+            self.notes.append(lay["label"] + ".")
         # Good deal / Looks high limits per town (price_margins.csv; without it the fixed 30% rule)
         self.limits = PriceLimits(margins_file or settings.price_margins_file(models))
         self.notes.append(self.limits.note)
-        self.live_dir = clean / "live"
+        # SLTDA registration of every hotel (hotel_sltda_match_<date>.csv; without it "SLTDA: not checked")
+        self.registration = Registration(registration_file or settings.sltda_match_file(clean))
+        self.notes.append(self.registration.note)
+        self.live_dir = lay["live"]
         live = lambda name, **kw: _read(self.live_dir / name, **kw)
 
         hotels = _read(clean / "hotels_booking.csv")
         stays = _read(clean / "model_table.csv")
         if hotels is None or stays is None:
             raise DataMissing(f"Hotel data not found in {clean}. Set C2_DATA_DIR to the hotel_preprocessing folder "
-                              "(the one with output_clean_v5/ + models_v5_lgbm/, or output_clean/ + models/), or "
-                              "C2_DATA_VERSION=september / november.")
+                              "(the one with output_clean_weekly/ + models_weekly/, output_clean_v5/ + models_v5_lgbm/, "
+                              "or output_clean/ + models/), or C2_DATA_VERSION=weekly / november / september. "
+                              "weekly needs an export first: python pipeline/c2_export.py in hotel-price-weekly.")
+        # Christmas / New Year charges the price leaves out (the hotels' fine print; festive.py)
+        self.festive = FestiveCharges(settings.gala_charges_file(clean))
+        self.notes.append(self.festive.note)
+        # the event of each date, as the weekly model learned it (weekly exports only; see events.py)
+        calendar = clean / "event_calendar.csv"
+        self.events = EventCalendar(calendar) if calendar.exists() else None
         # the towns of the price model and their centres (november; september uses the middle of each town's hotels)
         self.centres = _read(clean / "town_centres.csv")
         if self.centres is not None:
@@ -131,6 +169,9 @@ class HotelData:
         if words is not None and words_live is not None and len(words_live):
             words_live = words_live[~words_live.booking_hotel_id.isin(words.booking_hotel_id)]
             words = pd.concat([words, words_live[[c for c in words.columns if c in words_live]]], ignore_index=True)
+        if words is not None:                    # 0 / 1 facts: float32 is exact and needs half the memory
+            nums = [c for c in words.columns if c != "booking_hotel_id" and pd.api.types.is_numeric_dtype(words[c])]
+            words[nums] = words[nums].astype("float32")
         self.words = words
         if words is not None:
             keep = ["booking_hotel_id"] + [c for c in FAC_COLS_USED if c in words]
@@ -145,7 +186,25 @@ class HotelData:
         if self.hospitals is None:
             self.notes.append("sl_hospitals_osm.csv not found: hospital distances are unknown.")
         hotels = hotels.join(nearest_hospitals(hotels, self.hospitals))
+        er, er_note = hospital_access(hotels, self.extra_dir)          # emergency unit, by road (hospitals.py)
+        hotels = hotels.join(er)
+        self.notes.append(er_note)
+        hills, hills_note, self.hills_loaded = hill_measures(hotels, self.extra_dir)     # steep hills (hills.py)
+        hotels = hotels.join(hills)
+        self.notes.append(hills_note)
         self.hotels = hotels
+        # what free cancellation costs at each hotel (Booking.com room tables; without them the country median)
+        town_col = "town" if "town" in hotels else "destination_cluster"
+        self.cancel_costs = CancellationCosts(room_rates_file or settings.room_rates_file(self.data_dir),
+                                              hotels[town_col].to_dict())
+        self.notes.append(self.cancel_costs.note)
+        # floods / landslides / storms by district and month (DesInventar); a town's district = most of its hotels'
+        town_district = {}
+        if "district" in hotels:
+            d = hotels[[town_col, "district"]].dropna()
+            town_district = d.groupby(town_col).district.agg(lambda x: x.value_counts().index[0]).to_dict()
+        self.disaster_risk = DisasterRisk(disaster_risk_file or settings.disaster_risk_file(), town_district)
+        self.notes.append(self.disaster_risk.note)
 
         places = _read(self.extra_dir / "sl_places_osm.csv")
         self.towns = TownFinder(places, hotels, self.centres)
@@ -212,6 +271,8 @@ class HotelData:
         self.live_rows = None
         if prices_live is not None and len(prices_live):
             prices_live = prices_live[prices_live.is_sold_out.fillna(0) == 0]
+            # a hotel found live earlier and collected by the daily runs since then: its collected prices are used
+            prices_live = prices_live[~prices_live.booking_hotel_id.isin(set(b.booking_hotel_id))]
             self.live_rows = prices_live
             sl = prices_live[[c for c in STAY_COLS + LIVE_STAY_EXTRA if c in prices_live]].copy()
             sl["guests"] = [guests_text(a, c) for a, c in zip(sl.num_adults, sl.num_children)]
@@ -244,7 +305,7 @@ class HotelData:
 
         # ---- photos (filled by the live search and the photo step; the other data version's photos too) ----
         self.photos = {}
-        other_live = [settings.layout(self.data_dir, v)["clean"] / "live" for v in settings.DATA_VERSIONS if v != self.version]
+        other_live = [settings.layout(self.data_dir, v)["live"] for v in settings.DATA_VERSIONS if v != self.version]
         for d in other_live + [self.live_dir]:       # this version's photos last, so they win
             photos = _read(d / "hotel_photos.csv", dtype={"booking_hotel_id": str})
             if photos is None:

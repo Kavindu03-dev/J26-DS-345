@@ -90,8 +90,9 @@ def _event(d):
 
 
 def price_row(card, *, hotel, words, checkin, checkout, adults, children, scraped_at, destination_clean,
-              room_list_raw, row_id):
-    """One priced stay with every model column (cell 12, 15, 18 and 32 of preprocessing.ipynb, for one card)."""
+              room_list_raw, row_id, events=None):
+    """One priced stay with every model column (cell 12, 15, 18 and 32 of preprocessing.ipynb, for one card).
+    events: the weekly model's event calendar (events.py) - then event_name / is_event_date are the weekly model's."""
     nights = (checkout - checkin).days
     r = {"row_id": row_id, "source_ota": "booking", "hotel_id_on_source": hotel["booking_hotel_id"],
          "booking_hotel_id": hotel["booking_hotel_id"], "hotel_name": hotel["hotel_name"],
@@ -137,6 +138,8 @@ def price_row(card, *, hotel, words, checkin, checkout, adults, children, scrape
     r["stay_has_weekend_night"] = int(any(d.weekday() in (4, 5) for d in stay))
     r["guests_total"], r["has_children"] = adults + children, int(children > 0)
     r["is_event_date"] = int(any(_event(d) for d in stay))
+    if events is not None and events.loaded:
+        r.update(events.columns(checkin))
     price = r["price_incl_tax_lkr_night"]
     r["log_price_incl_tax"] = float(np.log(price)) if price == price and price > 0 else np.nan
     r["is_sold_out"] = int(not (price == price and price > 0))

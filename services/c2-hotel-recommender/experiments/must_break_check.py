@@ -1,8 +1,9 @@
 """
-Gap 1 proof (first version): how often do the top hotels break the tourist's must-haves?
+Must-have proof (first version): how often do the top hotels break the tourist's must-haves?
 
-For every test request that has must-haves (the 46 NLP test sentences, using their correct understood
-request), the top 5 hotels of three methods are checked:
+For every test request that has must-haves (experiments/test_requests.jsonl: 46 tourist requests as JSON - the
+correct structured requests of the test sentences used before the sentence understanding moved to Component 4;
+"about" is the tourist's own words, for reading only), the top 5 hotels of three methods are checked:
     A. plain search      hotels in the town, sorted by Booking.com rating (like "top rated" on a booking site)
     B. price filter      A + only hotels under the per-night budget (like the price filter on a booking site)
     C. our system        must-haves checked one by one (listing + Component 1 reviews + hospital distance)
@@ -27,22 +28,18 @@ from src.c2.data import get_data                            # noqa: E402
 from src.c2.features import check_features                  # noqa: E402
 from src.c2.pricing import room_plan                        # noqa: E402
 from src.c2.ranker import find_hotels, price_hotels, recommend   # noqa: E402
-from src.nlp.run_stage1 import finalize_gold                # noqa: E402
-from src.nlp.understand import find_not_needed              # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 TOP = 5
 
 
 def load_requests():
+    """(id, today, request) for the 46 test requests (internal request format, as the ranker uses it)."""
     out = []
-    for name in ("test_sentences.jsonl", "hard_tests.jsonl"):
-        for line in (HERE / name).read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                r = json.loads(line)
-                g = finalize_gold(r["gold"])
-                g["not_needed"] = find_not_needed(r["sentence"])
-                out.append((r["id"], r.get("today", "2026-10-19"), g))
+    for line in (HERE / "test_requests.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            out.append((r["id"], r["today"], r["request"]))
     return out
 
 

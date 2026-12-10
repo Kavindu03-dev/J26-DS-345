@@ -1,0 +1,386 @@
+{
+  "day": "2026-11-29",
+  "check_of_the_model_in_use": {
+    "learned_up_to": "2026-11-26",
+    "unseen_hotels": {
+      "rows": 5533,
+      "typical_error_pct": 29.27,
+      "within_20_pct": 36.5,
+      "within_30_pct": 51.1,
+      "mae_lkr": 13177,
+      "r2": 0.682
+    },
+    "known_hotels": {
+      "rows": 20725,
+      "typical_error_pct": 11.92,
+      "within_20_pct": 70.2,
+      "within_30_pct": 83.7,
+      "mae_lkr": 7083,
+      "r2": 0.903
+    },
+    "unseen_hotels_detail": {
+      "by_lead_time": {
+        "same day": {
+          "rows": 1135,
+          "typical_error_pct": 28.42,
+          "within_20_pct": 38.1,
+          "within_30_pct": 52.9,
+          "mae_lkr": 10669,
+          "r2": 0.669
+        },
+        "1-13 days": {
+          "rows": 725,
+          "typical_error_pct": 28.01,
+          "within_20_pct": 38.5,
+          "within_30_pct": 53.5,
+          "mae_lkr": 12379,
+          "r2": 0.689
+        },
+        "2-6 weeks": {
+          "rows": 2261,
+          "typical_error_pct": 30.63,
+          "within_20_pct": 34.8,
+          "within_30_pct": 48.8,
+          "mae_lkr": 14159,
+          "r2": 0.672
+        },
+        "6-13 weeks": {
+          "rows": 708,
+          "typical_error_pct": 29.8,
+          "within_20_pct": 36.6,
+          "within_30_pct": 50.1,
+          "mae_lkr": 14238,
+          "r2": 0.694
+        },
+        "13+ weeks": {
+          "rows": 704,
+          "typical_error_pct": 27.35,
+          "within_20_pct": 37.1,
+          "within_30_pct": 54.4,
+          "mae_lkr": 13817,
+          "r2": 0.694
+        }
+      },
+      "by_guests": {
+        "1 adults + 0 children": {
+          "rows": 1160,
+          "typical_error_pct": 28.98,
+          "within_20_pct": 36.4,
+          "within_30_pct": 51.5,
+          "mae_lkr": 10804,
+          "r2": 0.667
+        },
+        "2 adults + 0 children": {
+          "rows": 1742,
+          "typical_error_pct": 29.48,
+          "within_20_pct": 36.1,
+          "within_30_pct": 50.7,
+          "mae_lkr": 11245,
+          "r2": 0.668
+        },
+        "2 adults + 1 children": {
+          "rows": 1086,
+          "typical_error_pct": 29.96,
+          "within_20_pct": 35.6,
+          "within_30_pct": 50.0,
+          "mae_lkr": 14868,
+          "r2": 0.664
+        },
+        "2 adults + 2 children": {
+          "rows": 1545,
+          "typical_error_pct": 28.42,
+          "within_20_pct": 37.6,
+          "within_30_pct": 52.2,
+          "mae_lkr": 15946,
+          "r2": 0.668
+        }
+      },
+      "by_event": {
+        "Christmas": {
+          "rows": 753,
+          "typical_error_pct": 28.75,
+          "within_20_pct": 37.5,
+          "within_30_pct": 51.7,
+          "mae_lkr": 15046,
+          "r2": 0.715
+        },
+        "New Year's Eve": {
+          "rows": 761,
+          "typical_error_pct": 33.13,
+          "within_20_pct": 31.3,
+          "within_30_pct": 44.9,
+          "mae_lkr": 14433,
+          "r2": 0.608
+        },
+        "none": {
+          "rows": 4019,
+          "typical_error_pct": 28.66,
+          "within_20_pct": 37.3,
+          "within_30_pct": 52.2,
+          "mae_lkr": 12589,
+          "r2": 0.689
+        }
+      },
+      "by_province": {
+        "Central": {
+          "rows": 866,
+          "typical_error_pct": 28.48,
+          "within_20_pct": 39.8,
+          "within_30_pct": 52.1,
+          "mae_lkr": 10962,
+          "r2": 0.745
+        },
+        "Eastern": {
+          "rows": 477,
+          "typical_error_pct": 29.29,
+          "within_20_pct": 35.2,
+          "within_30_pct": 50.7,
+          "mae_lkr": 6696,
+          "r2": 0.553
+        },
+        "North Central": {
+          "rows": 505,
+          "typical_error_pct": 26.0,
+          "within_20_pct": 38.0,
+          "within_30_pct": 57.8,
+          "mae_lkr": 6287,
+          "r2": 0.544
+        },
+        "North Western": {
+          "rows": 341,
+          "typical_error_pct": 30.43,
+          "within_20_pct": 30.5,
+          "within_30_pct": 49.6,
+          "mae_lkr": 12866,
+          "r2": 0.73
+        },
+        "Northern": {
+          "rows": 34,
+          "typical_error_pct": 38.92,
+          "within_20_pct": 26.5,
+          "within_30_pct": 44.1,
+          "mae_lkr": 5996,
+          "r2": 0.294
+        },
+        "Sabaragamuwa": {
+          "rows": 221,
+          "typical_error_pct": 56.98,
+          "within_20_pct": 17.2,
+          "within_30_pct": 22.6,
+          "mae_lkr": 19477,
+          "r2": 0.323
+        },
+        "Southern": {
+          "rows": 1360,
+          "typical_error_pct": 25.84,
+          "within_20_pct": 40.0,
+          "within_30_pct": 56.0,
+          "mae_lkr": 15892,
+          "r2": 0.726
+        },
+        "Uva": {
+          "rows": 567,
+          "typical_error_pct": 30.04,
+          "within_20_pct": 38.8,
+          "within_30_pct": 49.9,
+          "mae_lkr": 18212,
+          "r2": 0.678
+        },
+        "Western": {
+          "rows": 1162,
+          "typical_error_pct": 31.14,
+          "within_20_pct": 34.3,
+          "within_30_pct": 48.6,
+          "mae_lkr": 13949,
+          "r2": 0.601
+        }
+      }
+    },
+    "known_hotels_detail": {
+      "by_lead_time": {
+        "same day": {
+          "rows": 4367,
+          "typical_error_pct": 12.39,
+          "within_20_pct": 69.8,
+          "within_30_pct": 84.0,
+          "mae_lkr": 5790,
+          "r2": 0.911
+        },
+        "1-13 days": {
+          "rows": 2778,
+          "typical_error_pct": 11.23,
+          "within_20_pct": 72.5,
+          "within_30_pct": 85.6,
+          "mae_lkr": 5797,
+          "r2": 0.916
+        },
+        "2-6 weeks": {
+          "rows": 8200,
+          "typical_error_pct": 12.71,
+          "within_20_pct": 67.2,
+          "within_30_pct": 80.9,
+          "mae_lkr": 8516,
+          "r2": 0.879
+        },
+        "6-13 weeks": {
+          "rows": 2713,
+          "typical_error_pct": 11.52,
+          "within_20_pct": 71.3,
+          "within_30_pct": 85.0,
+          "mae_lkr": 6910,
+          "r2": 0.925
+        },
+        "13+ weeks": {
+          "rows": 2667,
+          "typical_error_pct": 10.06,
+          "within_20_pct": 76.2,
+          "within_30_pct": 88.4,
+          "mae_lkr": 6309,
+          "r2": 0.931
+        }
+      },
+      "by_guests": {
+        "1 adults + 0 children": {
+          "rows": 4195,
+          "typical_error_pct": 11.96,
+          "within_20_pct": 69.4,
+          "within_30_pct": 82.4,
+          "mae_lkr": 5801,
+          "r2": 0.892
+        },
+        "2 adults + 0 children": {
+          "rows": 6518,
+          "typical_error_pct": 12.0,
+          "within_20_pct": 69.2,
+          "within_30_pct": 83.1,
+          "mae_lkr": 5954,
+          "r2": 0.901
+        },
+        "2 adults + 1 children": {
+          "rows": 4083,
+          "typical_error_pct": 12.77,
+          "within_20_pct": 67.9,
+          "within_30_pct": 83.4,
+          "mae_lkr": 8193,
+          "r2": 0.894
+        },
+        "2 adults + 2 children": {
+          "rows": 5929,
+          "typical_error_pct": 11.39,
+          "within_20_pct": 73.3,
+          "within_30_pct": 85.4,
+          "mae_lkr": 8467,
+          "r2": 0.904
+        }
+      },
+      "by_event": {
+        "Christmas": {
+          "rows": 2713,
+          "typical_error_pct": 13.14,
+          "within_20_pct": 67.0,
+          "within_30_pct": 81.3,
+          "mae_lkr": 8074,
+          "r2": 0.904
+        },
+        "New Year's Eve": {
+          "rows": 2730,
+          "typical_error_pct": 13.92,
+          "within_20_pct": 61.5,
+          "within_30_pct": 75.2,
+          "mae_lkr": 11060,
+          "r2": 0.813
+        },
+        "none": {
+          "rows": 15282,
+          "typical_error_pct": 11.43,
+          "within_20_pct": 72.3,
+          "within_30_pct": 85.6,
+          "mae_lkr": 6197,
+          "r2": 0.92
+        }
+      },
+      "by_province": {
+        "Central": {
+          "rows": 3191,
+          "typical_error_pct": 11.73,
+          "within_20_pct": 70.4,
+          "within_30_pct": 84.2,
+          "mae_lkr": 6361,
+          "r2": 0.92
+        },
+        "Eastern": {
+          "rows": 1498,
+          "typical_error_pct": 9.57,
+          "within_20_pct": 80.3,
+          "within_30_pct": 89.5,
+          "mae_lkr": 3052,
+          "r2": 0.916
+        },
+        "North Central": {
+          "rows": 1610,
+          "typical_error_pct": 9.27,
+          "within_20_pct": 83.8,
+          "within_30_pct": 92.4,
+          "mae_lkr": 2255,
+          "r2": 0.949
+        },
+        "North Western": {
+          "rows": 1057,
+          "typical_error_pct": 8.84,
+          "within_20_pct": 79.1,
+          "within_30_pct": 90.1,
+          "mae_lkr": 4762,
+          "r2": 0.936
+        },
+        "Northern": {
+          "rows": 186,
+          "typical_error_pct": 12.16,
+          "within_20_pct": 77.4,
+          "within_30_pct": 89.8,
+          "mae_lkr": 2928,
+          "r2": 0.912
+        },
+        "Sabaragamuwa": {
+          "rows": 1690,
+          "typical_error_pct": 10.21,
+          "within_20_pct": 71.7,
+          "within_30_pct": 82.6,
+          "mae_lkr": 5648,
+          "r2": 0.894
+        },
+        "Southern": {
+          "rows": 5945,
+          "typical_error_pct": 13.99,
+          "within_20_pct": 65.7,
+          "within_30_pct": 82.2,
+          "mae_lkr": 10294,
+          "r2": 0.903
+        },
+        "Uva": {
+          "rows": 1668,
+          "typical_error_pct": 11.95,
+          "within_20_pct": 71.8,
+          "within_30_pct": 86.5,
+          "mae_lkr": 6678,
+          "r2": 0.937
+        },
+        "Western": {
+          "rows": 3880,
+          "typical_error_pct": 13.55,
+          "within_20_pct": 63.1,
+          "within_30_pct": 76.8,
+          "mae_lkr": 7948,
+          "r2": 0.774
+        }
+      }
+    }
+  },
+  "new_model_on_the_same_rows": {
+    "rows": 5533,
+    "typical_error_pct": 28.08,
+    "within_20_pct": 37.5,
+    "within_30_pct": 52.8,
+    "mae_lkr": 12549,
+    "r2": 0.722
+  }
+}

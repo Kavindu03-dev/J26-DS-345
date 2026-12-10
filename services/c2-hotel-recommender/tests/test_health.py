@@ -16,9 +16,8 @@ def test_home_opens_the_hotel_finder():
     response = client.get("/", follow_redirects=False)
     assert response.status_code in (302, 307)
     built = (APP_DIR / "index.html").exists()
-    assert response.headers["location"] == ("/app" if built else "/chat")
-    page = client.get("/chat")
-    assert page.status_code == 200 and "Hotel finder" in page.text
+    assert response.headers["location"] == ("/app" if built else "/docs")
+    assert client.get("/chat").status_code == 404              # the old sentence chat page is gone
     if built:
         page = client.get("/app")
         assert page.status_code == 200 and '<div id="root">' in page.text

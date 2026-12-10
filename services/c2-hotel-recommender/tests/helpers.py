@@ -132,3 +132,31 @@ def make_files_november(root):
                    "hotels_used": 3, "within_km": 1.0} for t, p, k, lat, lng in CENTRES]).to_csv(
         clean5 / "town_centres.csv", index=False)
     return data, extra
+
+
+# ---------------- the SLTDA register check (hotel_sltda_match_<date>.csv) ----------------
+#           id          status                               register name         class               stars grade number                 km
+SLTDA = [("k-cheap", "not found in register", None, None, None, None, None, None),
+         ("k-pool", "registered - licence valid", "KANDY POOL HOTEL", "Classified Hotels", None, "B",
+          "SLTDA/SQA/CH/101", 0.05),
+         ("k-closed", "possible match - check", "KANDY CLOSE VILLA", "Bungalows", None, None, None, 0.9),
+         ("k-far", "registered - licence not renewed", "HILL TOP", "Guest Houses", None, "A", "SLTDA/SQA/GH/7", 0.1),
+         ("k-lux", "registered - licence valid", "KANDY LUXURY", "Star Class Hotels", 5.0, None, "SLTDA/SQA/HC/9",
+          0.02),
+         ("k-nowifi", "not found in register", None, None, None, None, None, None),
+         ("g-beach", "registered - licence valid", "GALLE BEACH HOTEL", "Star Class Hotels", 4.0, None,
+          "SLTDA/SQA/HC/55", 0.03)]
+# g-town is not in the file -> "not checked"
+
+
+def make_sltda_file(folder):
+    rows = []
+    for hid, status, name, cat, stars, grade, number, km_apart in SLTDA:
+        valid = status == "registered - licence valid"
+        rows.append({"booking_hotel_id": hid, "sltda_status": status, "sltda_name": name, "sltda_category": cat,
+                     "sltda_stars": stars, "sltda_grade": grade, "registration_number": number,
+                     "licence_valid_till": "2030-12-31" if valid else ("2025-12-31" if number else None),
+                     "licence_valid": valid, "km_apart": km_apart, "register_date": "2026-11-29"})
+    path = folder / "hotel_sltda_match_2026-11-29.csv"
+    pd.DataFrame(rows).to_csv(path, index=False)
+    return path

@@ -21,7 +21,7 @@ export function Waiting({ text, started }) {
 export function ErrorBox({ error }) {
   const detail = error?.detail || "Something went wrong.";
   let what = "The search did not work.";
-  if (error?.status === 503 && /NLP|Ollama/.test(detail)) what = "The language model is not running. Start Ollama (with hotel-nlp-v2), then send again.";
+  if (error?.status === 422) what = "The request JSON has a problem.";
   else if (error?.status === 503) what = "The hotel data was not found. Check C2_DATA_DIR, then restart the service.";
   else if (error?.status === 0) what = "The service is not reachable.";
   return (

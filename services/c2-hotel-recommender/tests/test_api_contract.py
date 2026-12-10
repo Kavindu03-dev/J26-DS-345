@@ -56,35 +56,55 @@ def test_hotel_details(data):
     assert client.get("/hotels/unknown-id").status_code == 404
 
 
-def test_from_text_without_ollama_gives_clear_error(data, monkeypatch):
-    monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:9")      # nothing listens there
-    r = client.post("/recommendations/from-text", json={"text": "Hotel in Kandy for 2 nights from 5 December"})
-    assert r.status_code == 503
-    assert "Ollama" in r.json()["detail"]
+def test_no_sentence_endpoint():
+    """Understanding the tourist's sentence is Component 4's part: C2 only takes the requirements as JSON."""
+    assert client.post("/recommendations/from-text", json={"text": "Hotel in Kandy"}).status_code in (404, 405)
+    paths = client.get("/openapi.json").json()["paths"]
+    assert "/recommendations/from-text" not in paths
 
 
-def test_from_text_flow_with_a_fake_nlp(data, monkeypatch):
-    """The sentence path without Ollama: the NLP step is replaced by a fixed answer."""
-    from src.nlp import understand as nlp
-    from tests.helpers import make_request
-
-    fake = make_request(bmax=10000, health=["heart"], must=["near_hospital"])
-    fake["not_needed"] = []
-    monkeypatch.setattr(nlp, "understand", lambda *a, **k: (fake, ["check_out calculated"], 1.0, "fixed"))
-    r = client.post("/recommendations/from-text", json={"text": "anything", "health_consent": False})
+def test_health_and_budget_from_the_json(data):
+    """What the sentence part used to work out now comes in the JSON itself."""
+    body = {"destination": "Kandy", "check_in": "2026-12-05", "check_out": "2026-12-07", "adults": 2,
+            "budget_lkr": {"max": 10000}, "health": ["heart"], "health_consent": False, "top_k": 5,
+            "today": "2026-10-19"}
+    r = client.post("/recommendations", json=body)
     assert r.status_code == 200, r.text
-    body = r.json()
-    assert body["understood_request"]["hotel"]["budget_max_lkr"] == 10000
-    assert body["ranked_hotels"] and body["towns"][0]["town"] == "Kandy"
-    assert body["for_c3"]["health"] == {"consent_given": False}
-    for h in body["ranked_hotels"]:
+    answer = r.json()
+    assert answer["ranked_hotels"] and answer["town"] == "Kandy"
+    assert answer["for_c3"]["health"] == {"consent_given": False}
+    for h in answer["ranked_hotels"]:
         assert h["price"]["price_per_night_lkr"] <= 10000
+        assert "near_hospital" in h["must_check"]          # heart -> "near a hospital" is a must-have
+
+
+def test_live_search_takes_the_same_json(data, monkeypatch):
+    """The page sends the request JSON (team contract) to the live search too; the service turns it into Output 1."""
+    from src.c2.live import search as S
+    seen = {}
+
+    def fake_live(request, town, today=None):
+        seen.update(request=request, town=town)
+        return {"status": "ok", "message": "0 new hotels (test)", "new_hotels": [], "seconds": 0}
+
+    monkeypatch.setattr(S, "run_live_search", fake_live)
+    monkeypatch.setenv("C2_LIVE", "1")
+    body = {"request": {"destination": "Kandy", "check_in": "2026-12-05", "check_out": "2026-12-07", "adults": 2,
+                        "budget_lkr": {"max": 10000}, "health": ["heart"]},
+            "town": "Kandy", "top_k": 5, "today": "2026-10-19"}
+    r = client.post("/recommendations/live", json=body)
+    assert r.status_code == 200, r.text
+    assert seen["town"] == "Kandy" and seen["request"]["trip"]["stay_in"] == ["Kandy"]
+    assert seen["request"]["hotel"]["must"][:1] == ["budget"] and "near_hospital" in seen["request"]["hotel"]["must"]
+    assert r.json()["town"]["town"] == "Kandy"
+    bad = dict(body, request={"destination": "Kandy", "check_in": "5 Dec"})
+    assert client.post("/recommendations/live", json=bad).status_code == 422
 
 
 def test_bad_requests_get_a_hint(data):
     r = client.post("/recommendations", json={"text": "Hotel in Kandy for 2 nights"})
     assert r.status_code == 422
-    assert "from-text" in r.json()["hint"]
+    assert "destination" in r.json()["hint"]
     r = client.post("/recommendations", json={"destination": "Kandy", "check_in": "string"})
     assert r.status_code == 422
     r = client.post("/recommendations", json={"destination": "Kandy", "check_in": "2026-12-07",
@@ -98,4 +118,4 @@ def test_docs_examples_work(data):
     example = schema["RecommendationRequest"]["examples"][0]
     r = client.post("/recommendations", json=example)
     assert r.status_code == 200, r.text
-    assert schema["TextRequest"]["examples"][0]["text"]
+    assert "TextRequest" not in schema

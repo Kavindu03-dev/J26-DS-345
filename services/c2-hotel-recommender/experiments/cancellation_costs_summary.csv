@@ -1,0 +1,27 @@
+part,measure,value,n,note
+room tables,rates with a price,21741.0,2227,booking_room_rates.csv.gz
+room tables,same-room pairs (free cancellation vs non-refundable),728.0,274,n = hotels
+room tables,"extra for free cancellation, 10th percentile (%)",-4.2,728,
+room tables,"extra for free cancellation, 25th percentile (%)",5.3,728,
+room tables,"extra for free cancellation, 50th percentile (%)",11.1,728,
+room tables,"extra for free cancellation, 75th percentile (%)",11.1,728,
+room tables,"extra for free cancellation, 90th percentile (%)",17.6,728,
+room tables,"extra for free cancellation, median (Rs per night)",2208.0,728,
+room tables,pairs where it costs 2% or less (%),17.2,728,
+room tables,pairs where it is even cheaper (%),11.0,728,
+room tables,pairs where it costs 15% or more (%),15.1,728,
+room tables,hotels showing only free-cancellation rates (%),82.4,2179,
+room tables,hotels showing both kinds of rate (%),14.2,2179,
+room tables,hotels showing only non-refundable rates (%),3.4,2179,
+room tables,"free cancellation ends this many days before check-in, 25th percentile",0.0,18832,
+room tables,"free cancellation ends this many days before check-in, 50th percentile",2.0,18832,
+room tables,"free cancellation ends this many days before check-in, 75th percentile",7.0,18832,
+room tables,"free cancellation ends this many days before check-in, 90th percentile",14.0,18832,
+top-5 answers,hotels: free cancellation only (%),77.6,1567,unknown = hotel not in the room tables (its town's or the country's typical extra is used)
+top-5 answers,hotels: both (%),17.0,1567,unknown = hotel not in the room tables (its town's or the country's typical extra is used)
+top-5 answers,hotels: non-refundable only (%),3.2,1567,unknown = hotel not in the room tables (its town's or the country's typical extra is used)
+top-5 answers,hotels: unknown (%),2.2,1567,unknown = hotel not in the room tables (its town's or the country's typical extra is used)
+top-5 answers,where it costs extra: median extra (Rs per night),1110.0,301,
+top-5 answers,where it costs extra: measured at the hotel itself (%),85.4,301,
+top-5 answers,advice: take free cancellation (%),80.7,1567,
+top-5 answers,free cancellation probably over for the tourist's dates (%),1.1,1567,

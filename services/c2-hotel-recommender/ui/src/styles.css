@@ -87,6 +87,24 @@ button, select, textarea, input { font: inherit; color: inherit; }
 .ask textarea::placeholder { color: var(--ink-soft); opacity: .8; }
 .ask textarea:focus-visible { outline: none; }
 .ask:focus-within { box-shadow: 0 0 0 3px var(--gem-line); }
+/* the request as JSON (Component 4's format) */
+.ask textarea.json, .hero.compact .ask textarea.json { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13px; font-weight: 400; line-height: 1.45; min-height: 260px; max-height: 420px; resize: vertical;
+  white-space: pre; overflow: auto; tab-size: 2; }
+.hero.compact .ask textarea.json { min-height: 170px; }
+.json-form .go { align-self: flex-end; padding: 14px 24px; }
+.ask textarea.json[aria-invalid="true"] { box-shadow: inset 3px 0 0 #E4572E; }
+.json-problem { margin: 10px 0 0; padding: 8px 12px; border-radius: var(--r-s); background: #FFF1EC; color: #8A2A0E;
+  font-weight: 700; font-size: var(--s-1); }
+.lede code, .fields-help code { font-family: ui-monospace, Consolas, monospace; font-size: .92em;
+  background: rgba(255,255,255,.12); padding: 1px 5px; border-radius: 4px; }
+.fields-help { margin-top: 14px; font-size: var(--s-1); color: var(--band-soft); }
+.fields-help summary { cursor: pointer; color: #FFFFFF; font-weight: 700; }
+.fields-help dl { margin: 10px 0 0; display: grid; gap: 6px; }
+.fields-help dl > div { display: grid; grid-template-columns: 230px 1fr; gap: 12px; }
+.fields-help dt { margin: 0; color: #FFFFFF; }
+.fields-help dd { margin: 0; }
+.search-label { font-family: var(--display); font-size: var(--s1); font-weight: 700; margin: 0 0 12px; }
 .go { border: 0; border-radius: var(--r-m); padding: 0 24px; background: var(--primary); color: var(--primary-ink);
       font-weight: 700; cursor: pointer; white-space: nowrap; }
 .go:disabled { opacity: .55; cursor: default; }
@@ -198,6 +216,9 @@ details.raw pre { background: var(--surface); border: 1px solid var(--line); bor
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .badge { font-size: var(--s-1); padding: 1px 10px; border-radius: 999px; background: var(--tint); color: var(--primary); font-weight: 700; }
 .badge.unsure { background: var(--unsure-soft); color: var(--unsure); }
+.badge.reg-ok { background: var(--good-soft); color: var(--good); }
+.badge.reg-warn { background: var(--warn-soft); color: var(--warn); }
+.reg-nearby { font-size: var(--s-1); background: var(--good-soft); padding: 8px 12px; border-radius: var(--r-s); margin: 10px 0 0; }
 .price { text-align: right; }
 .price .n { font-family: var(--display); font-weight: 700; font-size: var(--s3); line-height: 1; letter-spacing: -0.02em; }
 .price .n small { font-family: var(--text); font-size: var(--s-1); font-weight: 400; color: var(--ink-soft); letter-spacing: 0; }
@@ -305,6 +326,7 @@ details.raw pre { background: var(--surface); border: 1px solid var(--line); bor
   .hero h1 { font-size: var(--s3); margin-top: 22px; }
   .ask { flex-direction: column; }
   .ask textarea { min-height: 96px; }
+  .fields-help dl > div { grid-template-columns: 1fr; gap: 2px; }
   .go { padding: 12px; }
   .ticket { grid-template-columns: 1fr; }
   .stub { border-right: 0; border-bottom: 2px dashed var(--line); }

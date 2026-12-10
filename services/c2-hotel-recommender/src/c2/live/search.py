@@ -144,7 +144,7 @@ def _predict(data, rows):
         if c not in X:
             X[c] = np.nan
     X = X[data.features].copy()
-    cats = ("destination_clean", "star_band", "chain_group")
+    cats = ("destination_clean", "star_band", "chain_group", "event_name")     # event_name: the weekly model
     for c in data.features:
         X[c] = X[c].astype(object) if c in cats else pd.to_numeric(X[c], errors="coerce")
     return list(np.exp(data.model.predict(X)))
@@ -193,7 +193,8 @@ def other_sites(data, name, model_town, combo, check_in, live_row, today):
         rows = rows.assign(gap=[_season_gap(date.fromisoformat(d), check_in) for d in rows.checkin_date])
         best = rows.sort_values(["gap", "price_incl_tax_lkr_night"]).iloc[0]
         seen = date.fromisoformat(best.checkin_date)
-        at_seen = dict(live_row, **date_features(seen, live_row.get("nights") or 2, today))
+        at_seen = dict(live_row, **date_features(seen, live_row.get("nights") or 2, today,
+                                                 getattr(data, "events", None)))
         fair_yours, fair_seen = _predict(data, [live_row, at_seen])
         factor = fair_yours / fair_seen if fair_yours == fair_yours and fair_seen else 1.0
         out[site] = {"price": float(best.price_incl_tax_lkr_night) * factor, "hotel_id": hid, "name": other_name,
@@ -354,7 +355,8 @@ def _finish(report, data, started, visits, ci=None, co=None, combo=None, cluster
         w = words_row(hid, name, details, word_cols)
         mtown = h.get("town") or _model_town(data, h["latitude"], h["longitude"], cluster)
         r = price_row(card, hotel=h, words=w, checkin=ci, checkout=co, adults=combo[0], children=combo[1],
-                      scraped_at=scraped, destination_clean=mtown, room_list_raw=facts["room_types_raw"], row_id=next_id)
+                      scraped_at=scraped, destination_clean=mtown, room_list_raw=facts["room_types_raw"], row_id=next_id,
+                      events=getattr(data, "events", None))
         next_id += 1
         fair = _predict(data, [r])[0]
         r["fair_price_lkr"] = fair

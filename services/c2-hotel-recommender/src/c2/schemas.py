@@ -8,7 +8,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 ACCESS_WORDS = {"wheelchair": "wheelchair_access", "wheelchair_access": "wheelchair_access",
                 "wheelchair_accessible": "wheelchair_access", "low_steps": "low_steps", "no_stairs": "low_steps",
                 "lift": "low_steps", "elevator": "low_steps", "ground_floor": "low_steps",
-                "near_hospital": "near_hospital", "hospital": "near_hospital"}
+                "near_hospital": "near_hospital", "hospital": "near_hospital",
+                "flat_ground": "flat_ground", "no_hills": "flat_ground", "no_steep_hills": "flat_ground",
+                "flat": "flat_ground"}
 INTEREST_WORDS_MAP = {"beach": "beach", "nature": "nature", "waterfall": "nature", "wildlife": "wildlife",
                       "safari": "wildlife", "culture": "culture", "history": "culture", "heritage": "culture",
                       "temple": "religious", "religious": "religious", "surf": "surfing", "hiking": "hiking",
@@ -74,22 +76,9 @@ class RecommendationRequest(BaseModel):
         return self
 
 
-class TextRequest(BaseModel):
-    """POST /recommendations/from-text: the tourist's own sentence."""
-    model_config = ConfigDict(json_schema_extra={"examples": [{
-        "text": "Hotel in Kandy for 2 nights from 5 December, under Rs 15,000, pool please",
-        "top_k": 3, "health_consent": False}]})
-    text: str = Field(..., min_length=3, max_length=2000)
-    top_k: int = Field(5, ge=1, le=50)
-    health_consent: bool = False
-    today: Optional[str] = None
-    live_rates: bool = True
-
-    _today = field_validator("today")(_check_date)
-
-
 class LiveRequest(BaseModel):
-    """POST /recommendations/live: search Booking.com for one town of an understood request (Output 1)."""
+    """POST /recommendations/live: search Booking.com for one town. request = the same JSON as POST /recommendations
+    (or the internal request format, Output 1)."""
     request: dict
     town: str
     top_k: int = Field(5, ge=1, le=50)

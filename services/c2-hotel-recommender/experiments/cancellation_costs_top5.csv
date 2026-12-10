@@ -1,0 +1,1568 @@
+request,hotel_id,offers,extra_pct,extra_rs,basis,pay,too_late,points
+town:Ahangama:2026-12-20:any,gedara-boutique-and-retreats,non-refundable only,11.1,7382,typical for Ahangama,False,False,0
+town:Ahangama:2026-12-20:any,pearl-surf-resort-ahangama,free cancellation only,11.1,1412,typical for Ahangama,True,False,0
+town:Ahangama:2026-12-20:any,uyana-pure-indulgence,free cancellation only,11.1,6748,typical for Ahangama,True,False,0
+town:Ahangama:2026-12-20:any,crystal-oceanic-ahangama-ahangama,free cancellation only,11.1,2496,typical for Ahangama,True,False,0
+town:Ahangama:2026-12-20:any,panta-rei-resort,free cancellation only,11.1,3237,typical for Ahangama,True,False,0
+town:Ahangama:2026-12-20:median,pearl-surf-resort-ahangama,free cancellation only,11.1,1412,typical for Ahangama,True,False,0
+town:Ahangama:2026-12-20:median,crystal-oceanic-ahangama-ahangama,free cancellation only,11.1,2496,typical for Ahangama,True,False,0
+town:Ahangama:2026-12-20:median,panta-rei-resort,free cancellation only,11.1,3237,typical for Ahangama,True,False,0
+town:Ahangama:2026-12-20:median,the-coastal-village-cabanas,free cancellation only,11.1,1678,typical for Ahangama,True,False,0
+town:Ahangama:2026-12-20:median,teya-beach-and-restaurant,non-refundable only,11.1,2228,typical for Ahangama,False,False,0
+town:Ahangama:2027-01-20:any,pearl-surf-resort-ahangama,free cancellation only,11.1,1492,typical for Ahangama,True,False,1
+town:Ahangama:2027-01-20:any,uyana-pure-indulgence,free cancellation only,11.1,7193,typical for Ahangama,True,False,1
+town:Ahangama:2027-01-20:any,crystal-oceanic-ahangama-ahangama,free cancellation only,11.1,2230,typical for Ahangama,True,False,1
+town:Ahangama:2027-01-20:any,gedara-boutique-and-retreats,non-refundable only,11.1,10291,typical for Ahangama,False,False,1
+town:Ahangama:2027-01-20:any,the-coastal-village-cabanas,free cancellation only,11.1,1742,typical for Ahangama,True,False,1
+town:Ahangama:2027-01-20:median,pearl-surf-resort-ahangama,free cancellation only,11.1,1492,typical for Ahangama,True,False,1
+town:Ahangama:2027-01-20:median,crystal-oceanic-ahangama-ahangama,free cancellation only,11.1,2230,typical for Ahangama,True,False,1
+town:Ahangama:2027-01-20:median,the-coastal-village-cabanas,free cancellation only,11.1,1742,typical for Ahangama,True,False,1
+town:Ahangama:2027-01-20:median,teya-beach-and-restaurant,non-refundable only,11.1,2302,typical for Ahangama,False,False,1
+town:Ahangama:2027-01-20:median,kelly-ahangama,free cancellation only,11.1,1982,typical for Ahangama,True,False,1
+town:Ahangama:2027-03-10:any,uyana-pure-indulgence,free cancellation only,11.1,6528,typical for Ahangama,True,False,1
+town:Ahangama:2027-03-10:any,pearl-surf-resort-ahangama,free cancellation only,11.1,1490,typical for Ahangama,True,False,1
+town:Ahangama:2027-03-10:any,crystal-oceanic-ahangama-ahangama,free cancellation only,11.1,1890,typical for Ahangama,True,False,1
+town:Ahangama:2027-03-10:any,gedara-boutique-and-retreats,non-refundable only,11.1,10158,typical for Ahangama,False,False,1
+town:Ahangama:2027-03-10:any,the-south-beach-ahangama,free cancellation only,11.1,5163,typical in Sri Lanka,True,False,1
+town:Ahangama:2027-03-10:median,pearl-surf-resort-ahangama,free cancellation only,11.1,1490,typical for Ahangama,True,False,1
+town:Ahangama:2027-03-10:median,crystal-oceanic-ahangama-ahangama,free cancellation only,11.1,1890,typical for Ahangama,True,False,1
+town:Ahangama:2027-03-10:median,teya-beach-and-restaurant,non-refundable only,11.1,2425,typical for Ahangama,False,False,1
+town:Ahangama:2027-03-10:median,kelly-ahangama,free cancellation only,11.1,1982,typical for Ahangama,True,False,1
+town:Ahangama:2027-03-10:median,ceagull-ahangama,free cancellation only,11.1,2867,typical for Ahangama,True,False,1
+town:Anuradhapura:2026-12-20:any,golden-gate-ceylon,both,11.1,876,measured at this hotel,False,False,1
+town:Anuradhapura:2026-12-20:any,senowin-holiday-resort,free cancellation only,11.1,736,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2026-12-20:any,cloud-nine-villa-anuradhapura,both,11.1,1168,measured at this hotel,False,False,1
+town:Anuradhapura:2026-12-20:any,lake-wave,free cancellation only,11.1,652,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2026-12-20:any,heritance-anuradhapura,free cancellation only,11.1,1170,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2026-12-20:median,golden-gate-ceylon,both,11.1,876,measured at this hotel,False,False,1
+town:Anuradhapura:2026-12-20:median,senowin-holiday-resort,free cancellation only,11.1,736,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2026-12-20:median,cloud-nine-villa-anuradhapura,both,11.1,1168,measured at this hotel,False,False,1
+town:Anuradhapura:2026-12-20:median,lake-wave,free cancellation only,11.1,652,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2026-12-20:median,heritance-anuradhapura,free cancellation only,11.1,1170,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-01-20:any,golden-gate-ceylon,both,11.1,935,measured at this hotel,False,False,1
+town:Anuradhapura:2027-01-20:any,senowin-holiday-resort,free cancellation only,11.1,834,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-01-20:any,cloud-nine-villa-anuradhapura,both,11.1,1353,measured at this hotel,False,False,1
+town:Anuradhapura:2027-01-20:any,lake-wave,free cancellation only,11.1,749,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-01-20:any,heritance-anuradhapura,free cancellation only,11.1,1258,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-01-20:median,golden-gate-ceylon,both,11.1,935,measured at this hotel,False,False,1
+town:Anuradhapura:2027-01-20:median,senowin-holiday-resort,free cancellation only,11.1,834,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-01-20:median,cloud-nine-villa-anuradhapura,both,11.1,1353,measured at this hotel,False,False,1
+town:Anuradhapura:2027-01-20:median,lake-wave,free cancellation only,11.1,749,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-01-20:median,heritance-anuradhapura,free cancellation only,11.1,1258,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-03-10:any,golden-gate-ceylon,both,11.1,926,measured at this hotel,False,False,1
+town:Anuradhapura:2027-03-10:any,senowin-holiday-resort,free cancellation only,11.1,833,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-03-10:any,cloud-nine-villa-anuradhapura,both,11.1,1348,measured at this hotel,False,False,1
+town:Anuradhapura:2027-03-10:any,lake-wave,free cancellation only,11.1,754,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-03-10:any,heritance-anuradhapura,free cancellation only,11.1,1246,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-03-10:median,golden-gate-ceylon,both,11.1,926,measured at this hotel,False,False,1
+town:Anuradhapura:2027-03-10:median,senowin-holiday-resort,free cancellation only,11.1,833,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-03-10:median,cloud-nine-villa-anuradhapura,both,11.1,1348,measured at this hotel,False,False,1
+town:Anuradhapura:2027-03-10:median,lake-wave,free cancellation only,11.1,754,typical for Anuradhapura,True,False,1
+town:Anuradhapura:2027-03-10:median,heritance-anuradhapura,free cancellation only,11.1,1246,typical for Anuradhapura,True,False,1
+town:Arugam Bay:2026-12-20:any,paradise-sand-surf-camp,free cancellation only,11.1,653,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2026-12-20:any,bay-dreams-beach-amp-restaurant,non-refundable only,11.1,1845,typical for Arugam Bay,False,False,1
+town:Arugam Bay:2026-12-20:any,the-spice-trail,free cancellation only,11.1,1728,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2026-12-20:any,oval-bay-resort,free cancellation only,11.1,1010,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2026-12-20:any,sunrise-cabanas-arugam-bay,free cancellation only,11.1,864,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2026-12-20:median,paradise-sand-surf-camp,free cancellation only,11.1,653,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2026-12-20:median,bay-dreams-beach-amp-restaurant,non-refundable only,11.1,1845,typical for Arugam Bay,False,False,1
+town:Arugam Bay:2026-12-20:median,the-spice-trail,free cancellation only,11.1,1728,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2026-12-20:median,oval-bay-resort,free cancellation only,11.1,1010,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2026-12-20:median,sunrise-cabanas-arugam-bay,free cancellation only,11.1,864,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2027-01-20:any,paradise-sand-surf-camp,free cancellation only,11.1,741,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:any,bay-dreams-beach-amp-restaurant,non-refundable only,11.1,1844,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:any,the-spice-trail,free cancellation only,11.1,1810,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:any,oval-bay-resort,free cancellation only,11.1,1085,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:any,relax-beach-arugambay,free cancellation only,11.1,842,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:median,paradise-sand-surf-camp,free cancellation only,11.1,741,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:median,bay-dreams-beach-amp-restaurant,non-refundable only,11.1,1844,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:median,the-spice-trail,free cancellation only,11.1,1810,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:median,oval-bay-resort,free cancellation only,11.1,1085,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-01-20:median,relax-beach-arugambay,free cancellation only,11.1,842,typical for Arugam Bay,True,False,2
+town:Arugam Bay:2027-03-10:any,paradise-sand-surf-camp,free cancellation only,11.1,751,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2027-03-10:any,bay-dreams-beach-amp-restaurant,non-refundable only,11.1,1825,typical for Arugam Bay,False,False,1
+town:Arugam Bay:2027-03-10:any,the-spice-trail,free cancellation only,11.1,1859,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2027-03-10:any,oval-bay-resort,free cancellation only,11.1,1103,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2027-03-10:any,garden-beach-pottuvil,unknown,11.1,1119,typical for Arugam Bay,False,False,1
+town:Arugam Bay:2027-03-10:median,paradise-sand-surf-camp,free cancellation only,11.1,751,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2027-03-10:median,bay-dreams-beach-amp-restaurant,non-refundable only,11.1,1825,typical for Arugam Bay,False,False,1
+town:Arugam Bay:2027-03-10:median,the-spice-trail,free cancellation only,11.1,1859,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2027-03-10:median,oval-bay-resort,free cancellation only,11.1,1103,typical for Arugam Bay,True,False,1
+town:Arugam Bay:2027-03-10:median,garden-beach-pottuvil,unknown,11.1,1119,typical for Arugam Bay,False,False,1
+town:Badulla:2026-12-20:any,berghause-bungalow,unknown,11.1,1424,typical for Ella,False,False,1
+town:Badulla:2026-12-20:any,aaranya-homestay-badulla,free cancellation only,11.1,507,typical in Sri Lanka,True,False,1
+town:Badulla:2026-12-20:any,new-uduwara-guest,free cancellation only,11.1,369,typical in Sri Lanka,True,False,1
+town:Badulla:2026-12-20:any,kits-mountaion,free cancellation only,11.1,888,typical in Sri Lanka,True,False,1
+town:Badulla:2026-12-20:any,heritage-grand,free cancellation only,11.1,1286,typical in Sri Lanka,True,False,1
+town:Badulla:2026-12-20:median,berghause-bungalow,unknown,11.1,1424,typical for Ella,False,False,1
+town:Badulla:2026-12-20:median,aaranya-homestay-badulla,free cancellation only,11.1,507,typical in Sri Lanka,True,False,1
+town:Badulla:2026-12-20:median,new-uduwara-guest,free cancellation only,11.1,369,typical in Sri Lanka,True,False,1
+town:Badulla:2026-12-20:median,kits-mountaion,free cancellation only,11.1,888,typical in Sri Lanka,True,False,1
+town:Badulla:2026-12-20:median,heritage-grand,free cancellation only,11.1,1286,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:any,berghause-bungalow,unknown,11.1,1474,typical for Ella,False,False,1
+town:Badulla:2027-01-20:any,aaranya-homestay-badulla,free cancellation only,11.1,663,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:any,new-uduwara-guest,free cancellation only,11.1,379,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:any,kits-mountaion,free cancellation only,11.1,939,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:any,heritage-grand,free cancellation only,11.1,1329,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:median,aaranya-homestay-badulla,free cancellation only,11.1,663,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:median,new-uduwara-guest,free cancellation only,11.1,379,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:median,kits-mountaion,free cancellation only,11.1,939,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:median,heritage-grand,free cancellation only,11.1,1329,typical in Sri Lanka,True,False,1
+town:Badulla:2027-01-20:median,happy-mood-badulla,free cancellation only,11.1,781,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:any,berghause-bungalow,unknown,11.1,1483,typical for Ella,False,False,1
+town:Badulla:2027-03-10:any,aaranya-homestay-badulla,free cancellation only,11.1,662,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:any,new-uduwara-guest,free cancellation only,11.1,388,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:any,kits-mountaion,free cancellation only,11.1,944,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:any,crown-regency-badulla,free cancellation only,11.1,1635,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:median,aaranya-homestay-badulla,free cancellation only,11.1,662,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:median,new-uduwara-guest,free cancellation only,11.1,388,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:median,kits-mountaion,free cancellation only,11.1,944,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:median,heritage-grand,free cancellation only,11.1,1339,typical in Sri Lanka,True,False,1
+town:Badulla:2027-03-10:median,araliya-badulla2,free cancellation only,11.1,1467,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:any,ella-claython-hills,free cancellation only,11.1,1610,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:any,mf-holiday-bungalow,free cancellation only,11.1,1027,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:any,johns-place-bandarawela,free cancellation only,11.1,1128,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:any,villa-perpetua,free cancellation only,11.1,1931,typical in Sri Lanka,False,True,1
+town:Bandarawela:2026-12-20:any,kanvinra,free cancellation only,11.1,1254,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:median,mf-holiday-bungalow,free cancellation only,11.1,1027,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:median,johns-place-bandarawela,free cancellation only,11.1,1128,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:median,lucky-star-view-inn,free cancellation only,11.1,637,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:median,sapphire-rail-ridge-ella,free cancellation only,11.1,442,typical in Sri Lanka,True,False,1
+town:Bandarawela:2026-12-20:median,queen-of-nature-palace,free cancellation only,11.1,777,typical for Ella,True,False,1
+town:Bandarawela:2027-01-20:any,johns-place-bandarawela,free cancellation only,11.1,1178,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-01-20:any,mf-holiday-bungalow,free cancellation only,11.1,1095,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-01-20:any,villa-perpetua,free cancellation only,11.1,2004,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-01-20:any,kanvinra,free cancellation only,11.1,1346,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-01-20:any,lucky-star-view-inn,free cancellation only,11.1,673,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-01-20:median,johns-place-bandarawela,free cancellation only,11.1,1178,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-01-20:median,mf-holiday-bungalow,free cancellation only,11.1,1095,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-01-20:median,lucky-star-view-inn,free cancellation only,11.1,673,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-01-20:median,queen-of-nature-palace,free cancellation only,11.1,870,typical for Ella,True,False,1
+town:Bandarawela:2027-01-20:median,lion-inn-bandarawela8,free cancellation only,11.1,858,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:any,mf-holiday-bungalow,free cancellation only,11.1,1095,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:any,johns-place-bandarawela,free cancellation only,11.1,1198,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:any,villa-perpetua,free cancellation only,11.1,2005,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:any,kanvinra,free cancellation only,11.1,1340,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:any,lucky-star-view-inn,free cancellation only,11.1,666,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:median,mf-holiday-bungalow,free cancellation only,11.1,1095,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:median,johns-place-bandarawela,free cancellation only,11.1,1198,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:median,lucky-star-view-inn,free cancellation only,11.1,666,typical in Sri Lanka,True,False,1
+town:Bandarawela:2027-03-10:median,queen-of-nature-palace,free cancellation only,11.1,877,typical for Ella,True,False,1
+town:Bandarawela:2027-03-10:median,lion-inn-bandarawela8,free cancellation only,11.1,875,typical in Sri Lanka,True,False,1
+town:Batticaloa:2026-12-20:any,new-batti-relax-point,free cancellation only,11.1,421,typical in Sri Lanka,True,False,1
+town:Batticaloa:2026-12-20:any,naval-beach-villa-batticaloa,free cancellation only,11.1,371,typical in Sri Lanka,True,False,1
+town:Batticaloa:2026-12-20:any,sea-view-resort-kallady,both,9.1,652,measured at this hotel,False,False,1
+town:Batticaloa:2026-12-20:any,lagoon-breeze-resort,free cancellation only,11.1,447,typical in Sri Lanka,True,False,1
+town:Batticaloa:2026-12-20:any,batti-lagoon,both,1.0,88,measured at this hotel,True,False,1
+town:Batticaloa:2026-12-20:median,new-batti-relax-point,free cancellation only,11.1,421,typical in Sri Lanka,True,False,1
+town:Batticaloa:2026-12-20:median,naval-beach-villa-batticaloa,free cancellation only,11.1,371,typical in Sri Lanka,True,False,1
+town:Batticaloa:2026-12-20:median,sea-view-resort-kallady,both,9.1,652,measured at this hotel,False,False,1
+town:Batticaloa:2026-12-20:median,lagoon-breeze-resort,free cancellation only,11.1,447,typical in Sri Lanka,True,False,1
+town:Batticaloa:2026-12-20:median,batti-lagoon,both,1.0,88,measured at this hotel,True,False,1
+town:Batticaloa:2027-01-20:any,sea-view-resort-kallady,both,9.1,732,measured at this hotel,True,False,2
+town:Batticaloa:2027-01-20:any,new-batti-relax-point,free cancellation only,11.1,454,typical in Sri Lanka,True,False,2
+town:Batticaloa:2027-01-20:any,naval-beach-villa-batticaloa,free cancellation only,11.1,419,typical in Sri Lanka,True,False,2
+town:Batticaloa:2027-01-20:any,lagoon-breeze-resort,free cancellation only,11.1,540,typical in Sri Lanka,True,False,2
+town:Batticaloa:2027-01-20:any,batti-lagoon,both,1.0,92,measured at this hotel,True,False,2
+town:Batticaloa:2027-01-20:median,sea-view-resort-kallady,both,9.1,732,measured at this hotel,True,False,2
+town:Batticaloa:2027-01-20:median,new-batti-relax-point,free cancellation only,11.1,454,typical in Sri Lanka,True,False,2
+town:Batticaloa:2027-01-20:median,naval-beach-villa-batticaloa,free cancellation only,11.1,419,typical in Sri Lanka,True,False,2
+town:Batticaloa:2027-01-20:median,lagoon-breeze-resort,free cancellation only,11.1,540,typical in Sri Lanka,True,False,2
+town:Batticaloa:2027-01-20:median,batti-lagoon,both,1.0,92,measured at this hotel,True,False,2
+town:Batticaloa:2027-03-10:any,sea-view-resort-kallady,both,9.1,762,measured at this hotel,False,False,1
+town:Batticaloa:2027-03-10:any,new-batti-relax-point,free cancellation only,11.1,457,typical in Sri Lanka,True,False,1
+town:Batticaloa:2027-03-10:any,naval-beach-villa-batticaloa,free cancellation only,11.1,420,typical in Sri Lanka,True,False,1
+town:Batticaloa:2027-03-10:any,lagoon-breeze-resort,free cancellation only,11.1,544,typical in Sri Lanka,True,False,1
+town:Batticaloa:2027-03-10:any,batti-lagoon,both,1.0,92,measured at this hotel,True,False,1
+town:Batticaloa:2027-03-10:median,sea-view-resort-kallady,both,9.1,762,measured at this hotel,False,False,1
+town:Batticaloa:2027-03-10:median,new-batti-relax-point,free cancellation only,11.1,457,typical in Sri Lanka,True,False,1
+town:Batticaloa:2027-03-10:median,naval-beach-villa-batticaloa,free cancellation only,11.1,420,typical in Sri Lanka,True,False,1
+town:Batticaloa:2027-03-10:median,lagoon-breeze-resort,free cancellation only,11.1,544,typical in Sri Lanka,True,False,1
+town:Batticaloa:2027-03-10:median,batti-lagoon,both,1.0,92,measured at this hotel,True,False,1
+town:Bentota:2026-12-20:any,malu-banna,both,-23.9,-6278,measured at this hotel,False,True,0
+town:Bentota:2026-12-20:any,amberhouse,free cancellation only,11.1,2902,typical for Bentota,True,False,0
+town:Bentota:2026-12-20:any,rendezvous-bentota,free cancellation only,11.1,1312,typical for Bentota,True,False,0
+town:Bentota:2026-12-20:any,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1176,typical for Bentota,True,False,0
+town:Bentota:2026-12-20:any,southern-blue-sapphire,free cancellation only,11.1,3842,typical for Bentota,True,False,0
+town:Bentota:2026-12-20:median,malu-banna,both,-23.9,-6278,measured at this hotel,False,True,0
+town:Bentota:2026-12-20:median,amberhouse,free cancellation only,11.1,2902,typical for Bentota,True,False,0
+town:Bentota:2026-12-20:median,rendezvous-bentota,free cancellation only,11.1,1312,typical for Bentota,True,False,0
+town:Bentota:2026-12-20:median,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1176,typical for Bentota,True,False,0
+town:Bentota:2026-12-20:median,southern-blue-sapphire,free cancellation only,11.1,3842,typical for Bentota,True,False,0
+town:Bentota:2027-01-20:any,malu-banna,both,-23.9,-6570,measured at this hotel,False,True,1
+town:Bentota:2027-01-20:any,amberhouse,free cancellation only,11.1,3417,typical for Bentota,True,False,1
+town:Bentota:2027-01-20:any,rendezvous-bentota,free cancellation only,11.1,1463,typical for Bentota,True,False,1
+town:Bentota:2027-01-20:any,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1212,typical for Bentota,True,False,1
+town:Bentota:2027-01-20:any,southern-blue-sapphire,free cancellation only,11.1,4131,typical for Bentota,True,False,1
+town:Bentota:2027-01-20:median,malu-banna,both,-23.9,-6570,measured at this hotel,False,True,1
+town:Bentota:2027-01-20:median,amberhouse,free cancellation only,11.1,3417,typical for Bentota,True,False,1
+town:Bentota:2027-01-20:median,rendezvous-bentota,free cancellation only,11.1,1463,typical for Bentota,True,False,1
+town:Bentota:2027-01-20:median,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1212,typical for Bentota,True,False,1
+town:Bentota:2027-01-20:median,southern-blue-sapphire,free cancellation only,11.1,4131,typical for Bentota,True,False,1
+town:Bentota:2027-03-10:any,lagoon-bentota-resort,non-refundable only,11.1,2605,typical for Bentota,False,False,1
+town:Bentota:2027-03-10:any,amberhouse,free cancellation only,11.1,2834,typical for Bentota,True,False,1
+town:Bentota:2027-03-10:any,malu-banna,both,-23.9,-9262,measured at this hotel,True,False,1
+town:Bentota:2027-03-10:any,rendezvous-bentota,free cancellation only,11.1,1451,typical for Bentota,True,False,1
+town:Bentota:2027-03-10:any,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1208,typical for Bentota,True,False,1
+town:Bentota:2027-03-10:median,lagoon-bentota-resort,non-refundable only,11.1,2605,typical for Bentota,False,False,1
+town:Bentota:2027-03-10:median,amberhouse,free cancellation only,11.1,2834,typical for Bentota,True,False,1
+town:Bentota:2027-03-10:median,malu-banna,both,-23.9,-9262,measured at this hotel,True,False,1
+town:Bentota:2027-03-10:median,rendezvous-bentota,free cancellation only,11.1,1451,typical for Bentota,True,False,1
+town:Bentota:2027-03-10:median,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1208,typical for Bentota,True,False,1
+town:Beruwala:2026-12-20:any,arena,both,-22.1,-5699,measured at this hotel,True,False,0
+town:Beruwala:2026-12-20:any,malu-banna,both,-23.9,-6278,measured at this hotel,False,True,0
+town:Beruwala:2026-12-20:any,white-elephant-villa-beruwala,free cancellation only,11.1,1452,typical in Sri Lanka,True,False,0
+town:Beruwala:2026-12-20:any,amberhouse,free cancellation only,11.1,2902,typical for Bentota,True,False,0
+town:Beruwala:2026-12-20:any,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1176,typical for Bentota,True,False,0
+town:Beruwala:2026-12-20:median,arena,both,-22.1,-5699,measured at this hotel,True,False,0
+town:Beruwala:2026-12-20:median,malu-banna,both,-23.9,-6278,measured at this hotel,False,True,0
+town:Beruwala:2026-12-20:median,white-elephant-villa-beruwala,free cancellation only,11.1,1452,typical in Sri Lanka,True,False,0
+town:Beruwala:2026-12-20:median,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1176,typical for Bentota,True,False,0
+town:Beruwala:2026-12-20:median,anveela,free cancellation only,11.1,1763,typical in Sri Lanka,True,False,0
+town:Beruwala:2027-01-20:any,arena,both,-22.1,-4987,measured at this hotel,True,False,1
+town:Beruwala:2027-01-20:any,malu-banna,both,-23.9,-6570,measured at this hotel,False,True,1
+town:Beruwala:2027-01-20:any,white-elephant-villa-beruwala,free cancellation only,11.1,1610,typical in Sri Lanka,True,False,1
+town:Beruwala:2027-01-20:any,amberhouse,free cancellation only,11.1,3417,typical for Bentota,True,False,1
+town:Beruwala:2027-01-20:any,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1212,typical for Bentota,True,False,1
+town:Beruwala:2027-01-20:median,arena,both,-22.1,-4987,measured at this hotel,True,False,1
+town:Beruwala:2027-01-20:median,malu-banna,both,-23.9,-6570,measured at this hotel,False,True,1
+town:Beruwala:2027-01-20:median,white-elephant-villa-beruwala,free cancellation only,11.1,1610,typical in Sri Lanka,True,False,1
+town:Beruwala:2027-01-20:median,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1212,typical for Bentota,True,False,1
+town:Beruwala:2027-01-20:median,residence-jasmin,both,11.1,1095,measured at this hotel,False,False,1
+town:Beruwala:2027-03-10:any,arena,both,-22.1,-4644,measured at this hotel,True,False,1
+town:Beruwala:2027-03-10:any,lagoon-bentota-resort,non-refundable only,11.1,2605,typical for Bentota,False,False,1
+town:Beruwala:2027-03-10:any,white-elephant-villa-beruwala,free cancellation only,11.1,1613,typical in Sri Lanka,True,False,1
+town:Beruwala:2027-03-10:any,amberhouse,free cancellation only,11.1,2834,typical for Bentota,True,False,1
+town:Beruwala:2027-03-10:any,malu-banna,both,-23.9,-9262,measured at this hotel,True,False,1
+town:Beruwala:2027-03-10:median,arena,both,-22.1,-4644,measured at this hotel,True,False,1
+town:Beruwala:2027-03-10:median,lagoon-bentota-resort,non-refundable only,11.1,2605,typical for Bentota,False,False,1
+town:Beruwala:2027-03-10:median,white-elephant-villa-beruwala,free cancellation only,11.1,1613,typical in Sri Lanka,True,False,1
+town:Beruwala:2027-03-10:median,heda-retreat,free cancellation only,11.1,1864,typical in Sri Lanka,True,False,1
+town:Beruwala:2027-03-10:median,abhimani-bungalows-aluthgama2,free cancellation only,11.1,1208,typical for Bentota,True,False,1
+town:Chilaw:2026-12-20:any,calypso-sunset-iranawila,both,11.0,2847,measured at this hotel,False,False,1
+town:Chilaw:2026-12-20:any,coco-village-chilaw-chilaw1,both,11.1,1404,measured at this hotel,False,False,1
+town:Chilaw:2026-12-20:any,spice-of-ceylon,both,0.0,0,measured at this hotel,True,False,1
+town:Chilaw:2026-12-20:any,solomonbeachhotel,free cancellation only,11.1,1497,typical for Chilaw,True,False,1
+town:Chilaw:2026-12-20:any,athina-amp-restaurant,free cancellation only,11.1,956,typical for Chilaw,True,False,1
+town:Chilaw:2026-12-20:median,coco-village-chilaw-chilaw1,both,11.1,1404,measured at this hotel,False,False,1
+town:Chilaw:2026-12-20:median,spice-of-ceylon,both,0.0,0,measured at this hotel,True,False,1
+town:Chilaw:2026-12-20:median,solomonbeachhotel,free cancellation only,11.1,1497,typical for Chilaw,True,False,1
+town:Chilaw:2026-12-20:median,athina-amp-restaurant,free cancellation only,11.1,956,typical for Chilaw,True,False,1
+town:Chilaw:2026-12-20:median,neem-tree-boutique-resort,free cancellation only,11.1,1495,typical for Chilaw,True,False,1
+town:Chilaw:2027-01-20:any,calypso-sunset-iranawila,both,11.0,3172,measured at this hotel,False,False,1
+town:Chilaw:2027-01-20:any,coco-village-chilaw-chilaw1,both,11.1,1498,measured at this hotel,False,False,1
+town:Chilaw:2027-01-20:any,solomonbeachhotel,free cancellation only,11.1,1673,typical for Chilaw,True,False,1
+town:Chilaw:2027-01-20:any,spice-of-ceylon,both,0.0,0,measured at this hotel,True,False,1
+town:Chilaw:2027-01-20:any,athina-amp-restaurant,free cancellation only,11.1,1043,typical for Chilaw,True,False,1
+town:Chilaw:2027-01-20:median,coco-village-chilaw-chilaw1,both,11.1,1498,measured at this hotel,False,False,1
+town:Chilaw:2027-01-20:median,solomonbeachhotel,free cancellation only,11.1,1673,typical for Chilaw,True,False,1
+town:Chilaw:2027-01-20:median,spice-of-ceylon,both,0.0,0,measured at this hotel,True,False,1
+town:Chilaw:2027-01-20:median,athina-amp-restaurant,free cancellation only,11.1,1043,typical for Chilaw,True,False,1
+town:Chilaw:2027-01-20:median,neem-tree-boutique-resort,free cancellation only,11.1,1725,typical for Chilaw,True,False,1
+town:Chilaw:2027-03-10:any,calypso-sunset-iranawila,both,11.0,3156,measured at this hotel,False,False,1
+town:Chilaw:2027-03-10:any,coco-village-chilaw-chilaw1,both,11.1,1464,measured at this hotel,False,False,1
+town:Chilaw:2027-03-10:any,solomonbeachhotel,free cancellation only,11.1,1664,typical for Chilaw,True,False,1
+town:Chilaw:2027-03-10:any,athina-amp-restaurant,free cancellation only,11.1,1025,typical for Chilaw,True,False,1
+town:Chilaw:2027-03-10:any,spice-of-ceylon,both,0.0,0,measured at this hotel,True,False,1
+town:Chilaw:2027-03-10:median,coco-village-chilaw-chilaw1,both,11.1,1464,measured at this hotel,False,False,1
+town:Chilaw:2027-03-10:median,solomonbeachhotel,free cancellation only,11.1,1664,typical for Chilaw,True,False,1
+town:Chilaw:2027-03-10:median,athina-amp-restaurant,free cancellation only,11.1,1025,typical for Chilaw,True,False,1
+town:Chilaw:2027-03-10:median,spice-of-ceylon,both,0.0,0,measured at this hotel,True,False,1
+town:Chilaw:2027-03-10:median,neem-tree-boutique-resort,free cancellation only,11.1,1764,typical for Chilaw,True,False,1
+town:Colombo:2026-12-20:any,marino-beach-colombo,free cancellation only,11.1,3326,typical for Colombo,True,False,0
+town:Colombo:2026-12-20:any,vivid-colombo,both,22.2,2027,measured at this hotel,False,False,0
+town:Colombo:2026-12-20:any,hilton-colombo,both,25.0,9820,measured at this hotel,False,False,0
+town:Colombo:2026-12-20:any,seilan,both,11.1,2036,measured at this hotel,False,False,0
+town:Colombo:2026-12-20:any,cinnamon-red-colombo,free cancellation only,11.1,2828,typical for Colombo,True,False,0
+town:Colombo:2026-12-20:median,marino-beach-colombo,free cancellation only,11.1,3326,typical for Colombo,True,False,0
+town:Colombo:2026-12-20:median,vivid-colombo,both,22.2,2027,measured at this hotel,False,False,0
+town:Colombo:2026-12-20:median,seilan,both,11.1,2036,measured at this hotel,False,False,0
+town:Colombo:2026-12-20:median,cinnamon-red-colombo,free cancellation only,11.1,2828,typical for Colombo,True,False,0
+town:Colombo:2026-12-20:median,cinnamon-lakeside,free cancellation only,11.1,3268,typical for Colombo,True,False,0
+town:Colombo:2027-01-20:any,marino-beach-colombo,free cancellation only,11.1,4170,typical for Colombo,True,False,1
+town:Colombo:2027-01-20:any,hilton-colombo,both,25.0,10008,measured at this hotel,False,False,1
+town:Colombo:2027-01-20:any,vivid-colombo,both,22.2,2571,measured at this hotel,False,False,1
+town:Colombo:2027-01-20:any,seilan,both,11.1,2069,measured at this hotel,False,False,1
+town:Colombo:2027-01-20:any,cinnamon-red-colombo,free cancellation only,11.1,2670,typical for Colombo,True,False,1
+town:Colombo:2027-01-20:median,vivid-colombo,both,22.2,2571,measured at this hotel,False,False,1
+town:Colombo:2027-01-20:median,seilan,both,11.1,2069,measured at this hotel,False,False,1
+town:Colombo:2027-01-20:median,cinnamon-red-colombo,free cancellation only,11.1,2670,typical for Colombo,True,False,1
+town:Colombo:2027-01-20:median,pullman-colombo-city-centre,both,15.9,5471,measured at this hotel,False,False,1
+town:Colombo:2027-01-20:median,zylan-luxury-villa,both,11.1,3738,measured at this hotel,False,False,1
+town:Colombo:2027-03-10:any,marino-beach-colombo,free cancellation only,11.1,3585,typical for Colombo,True,False,1
+town:Colombo:2027-03-10:any,mk-colombo,unknown,17.6,2588,typical for Mount Lavinia,False,False,1
+town:Colombo:2027-03-10:any,hilton-colombo,both,25.0,9290,measured at this hotel,False,False,1
+town:Colombo:2027-03-10:any,vivid-colombo,both,22.2,2571,measured at this hotel,False,False,1
+town:Colombo:2027-03-10:any,seilan,both,11.1,2054,measured at this hotel,False,False,1
+town:Colombo:2027-03-10:median,marino-beach-colombo,free cancellation only,11.1,3585,typical for Colombo,True,False,1
+town:Colombo:2027-03-10:median,mk-colombo,unknown,17.6,2588,typical for Mount Lavinia,False,False,1
+town:Colombo:2027-03-10:median,vivid-colombo,both,22.2,2571,measured at this hotel,False,False,1
+town:Colombo:2027-03-10:median,seilan,both,11.1,2054,measured at this hotel,False,False,1
+town:Colombo:2027-03-10:median,cinnamon-red-colombo,free cancellation only,11.1,2941,typical for Colombo,True,False,1
+town:Dambulla:2026-12-20:any,sayare-inn,free cancellation only,11.1,485,typical for Dambulla,True,False,1
+town:Dambulla:2026-12-20:any,eden-grand,both,10.0,1224,measured at this hotel,False,False,1
+town:Dambulla:2026-12-20:any,villa-one66,free cancellation only,11.1,506,typical for Dambulla,True,False,1
+town:Dambulla:2026-12-20:any,summerset,both,11.1,955,measured at this hotel,False,False,1
+town:Dambulla:2026-12-20:any,tropical-life-resort-and-spa,free cancellation only,11.1,3652,typical for Dambulla,True,False,1
+town:Dambulla:2026-12-20:median,sayare-inn,free cancellation only,11.1,485,typical for Dambulla,True,False,1
+town:Dambulla:2026-12-20:median,eden-grand,both,10.0,1224,measured at this hotel,False,False,1
+town:Dambulla:2026-12-20:median,villa-one66,free cancellation only,11.1,506,typical for Dambulla,True,False,1
+town:Dambulla:2026-12-20:median,summerset,both,11.1,955,measured at this hotel,False,False,1
+town:Dambulla:2026-12-20:median,coffee-house-dambulla,free cancellation only,11.1,1109,typical for Dambulla,True,False,1
+town:Dambulla:2027-01-20:any,sayare-inn,free cancellation only,11.1,535,typical for Dambulla,True,False,1
+town:Dambulla:2027-01-20:any,eden-grand,both,10.0,1289,measured at this hotel,False,False,1
+town:Dambulla:2027-01-20:any,villa-one66,free cancellation only,11.1,541,typical for Dambulla,True,False,1
+town:Dambulla:2027-01-20:any,summerset,both,11.1,1008,measured at this hotel,False,False,1
+town:Dambulla:2027-01-20:any,tropical-life-resort-and-spa,free cancellation only,11.1,3848,typical for Dambulla,True,False,1
+town:Dambulla:2027-01-20:median,sayare-inn,free cancellation only,11.1,535,typical for Dambulla,True,False,1
+town:Dambulla:2027-01-20:median,eden-grand,both,10.0,1289,measured at this hotel,False,False,1
+town:Dambulla:2027-01-20:median,villa-one66,free cancellation only,11.1,541,typical for Dambulla,True,False,1
+town:Dambulla:2027-01-20:median,summerset,both,11.1,1008,measured at this hotel,False,False,1
+town:Dambulla:2027-01-20:median,coffee-house-dambulla,free cancellation only,11.1,1079,typical for Dambulla,True,False,1
+town:Dambulla:2027-03-10:any,sayare-inn,free cancellation only,11.1,538,typical for Dambulla,True,False,1
+town:Dambulla:2027-03-10:any,eden-grand,both,10.0,1260,measured at this hotel,False,False,1
+town:Dambulla:2027-03-10:any,villa-one66,free cancellation only,11.1,544,typical for Dambulla,True,False,1
+town:Dambulla:2027-03-10:any,summerset,both,11.1,1006,measured at this hotel,False,False,1
+town:Dambulla:2027-03-10:any,coffee-house-dambulla,free cancellation only,11.1,1101,typical for Dambulla,True,False,1
+town:Dambulla:2027-03-10:median,sayare-inn,free cancellation only,11.1,538,typical for Dambulla,True,False,1
+town:Dambulla:2027-03-10:median,eden-grand,both,10.0,1260,measured at this hotel,False,False,1
+town:Dambulla:2027-03-10:median,villa-one66,free cancellation only,11.1,544,typical for Dambulla,True,False,1
+town:Dambulla:2027-03-10:median,summerset,both,11.1,1006,measured at this hotel,False,False,1
+town:Dambulla:2027-03-10:median,coffee-house-dambulla,free cancellation only,11.1,1101,typical for Dambulla,True,False,1
+town:Ella:2026-12-20:any,berghause-bungalow,unknown,11.1,1424,typical for Ella,False,False,1
+town:Ella:2026-12-20:any,nine-arch-holiday-resort,free cancellation only,11.1,1108,typical for Ella,True,False,1
+town:Ella:2026-12-20:any,new-uduwara-guest,free cancellation only,11.1,369,typical in Sri Lanka,True,False,1
+town:Ella:2026-12-20:any,hostal-tree-house,free cancellation only,11.1,556,typical for Ella,True,False,1
+town:Ella:2026-12-20:any,kithal-ella-station-resort,free cancellation only,11.1,1032,typical for Ella,True,False,1
+town:Ella:2026-12-20:median,berghause-bungalow,unknown,11.1,1424,typical for Ella,False,False,1
+town:Ella:2026-12-20:median,nine-arch-holiday-resort,free cancellation only,11.1,1108,typical for Ella,True,False,1
+town:Ella:2026-12-20:median,new-uduwara-guest,free cancellation only,11.1,369,typical in Sri Lanka,True,False,1
+town:Ella:2026-12-20:median,hostal-tree-house,free cancellation only,11.1,556,typical for Ella,True,False,1
+town:Ella:2026-12-20:median,kithal-ella-station-resort,free cancellation only,11.1,1032,typical for Ella,True,False,1
+town:Ella:2027-01-20:any,berghause-bungalow,unknown,11.1,1474,typical for Ella,False,False,1
+town:Ella:2027-01-20:any,zephyra-ella,free cancellation only,11.1,1502,typical for Ella,True,False,1
+town:Ella:2027-01-20:any,nine-arch-holiday-resort,free cancellation only,11.1,1066,typical for Ella,True,False,1
+town:Ella:2027-01-20:any,new-uduwara-guest,free cancellation only,11.1,379,typical in Sri Lanka,True,False,1
+town:Ella:2027-01-20:any,hostal-tree-house,free cancellation only,11.1,617,typical for Ella,True,False,1
+town:Ella:2027-01-20:median,berghause-bungalow,unknown,11.1,1474,typical for Ella,False,False,1
+town:Ella:2027-01-20:median,zephyra-ella,free cancellation only,11.1,1502,typical for Ella,True,False,1
+town:Ella:2027-01-20:median,nine-arch-holiday-resort,free cancellation only,11.1,1066,typical for Ella,True,False,1
+town:Ella:2027-01-20:median,new-uduwara-guest,free cancellation only,11.1,379,typical in Sri Lanka,True,False,1
+town:Ella:2027-01-20:median,hostal-tree-house,free cancellation only,11.1,617,typical for Ella,True,False,1
+town:Ella:2027-03-10:any,berghause-bungalow,unknown,11.1,1483,typical for Ella,False,False,1
+town:Ella:2027-03-10:any,zephyra-ella,free cancellation only,11.1,1400,typical for Ella,True,False,1
+town:Ella:2027-03-10:any,nine-arch-holiday-resort,free cancellation only,11.1,1066,typical for Ella,True,False,1
+town:Ella:2027-03-10:any,new-uduwara-guest,free cancellation only,11.1,388,typical in Sri Lanka,True,False,1
+town:Ella:2027-03-10:any,hostal-tree-house,free cancellation only,11.1,622,typical for Ella,True,False,1
+town:Ella:2027-03-10:median,berghause-bungalow,unknown,11.1,1483,typical for Ella,False,False,1
+town:Ella:2027-03-10:median,zephyra-ella,free cancellation only,11.1,1400,typical for Ella,True,False,1
+town:Ella:2027-03-10:median,nine-arch-holiday-resort,free cancellation only,11.1,1066,typical for Ella,True,False,1
+town:Ella:2027-03-10:median,new-uduwara-guest,free cancellation only,11.1,388,typical in Sri Lanka,True,False,1
+town:Ella:2027-03-10:median,hostal-tree-house,free cancellation only,11.1,622,typical for Ella,True,False,1
+town:Galle:2026-12-20:any,ginganga-lodge,free cancellation only,11.1,4343,typical for Galle,True,False,0
+town:Galle:2026-12-20:any,olinda-galle,free cancellation only,11.1,3356,typical for Galle,True,False,0
+town:Galle:2026-12-20:any,fairway-sunset,free cancellation only,11.1,4422,typical for Unawatuna,True,False,0
+town:Galle:2026-12-20:any,ceylon-olive,free cancellation only,11.1,5859,typical for Galle,True,False,0
+town:Galle:2026-12-20:any,yara-galle-frot-galle,free cancellation only,11.1,4502,typical for Galle,True,False,0
+town:Galle:2026-12-20:median,ginganga-lodge,free cancellation only,11.1,4343,typical for Galle,True,False,0
+town:Galle:2026-12-20:median,olinda-galle,free cancellation only,11.1,3356,typical for Galle,True,False,0
+town:Galle:2026-12-20:median,fairway-sunset,free cancellation only,11.1,4422,typical for Unawatuna,True,False,0
+town:Galle:2026-12-20:median,yara-galle-frot-galle,free cancellation only,11.1,4502,typical for Galle,True,False,0
+town:Galle:2026-12-20:median,ging-view-villa,free cancellation only,11.1,1142,typical for Galle,True,False,0
+town:Galle:2027-01-20:any,ginganga-lodge,free cancellation only,11.1,4298,typical for Galle,True,False,1
+town:Galle:2027-01-20:any,olinda-galle,free cancellation only,11.1,3366,typical for Galle,True,False,1
+town:Galle:2027-01-20:any,ceylon-olive,free cancellation only,11.1,6942,typical for Galle,True,False,1
+town:Galle:2027-01-20:any,yara-galle-frot-galle,free cancellation only,11.1,4675,typical for Galle,True,False,1
+town:Galle:2027-01-20:any,ging-view-villa,free cancellation only,11.1,1361,typical for Galle,True,False,1
+town:Galle:2027-01-20:median,ginganga-lodge,free cancellation only,11.1,4298,typical for Galle,True,False,1
+town:Galle:2027-01-20:median,olinda-galle,free cancellation only,11.1,3366,typical for Galle,True,False,1
+town:Galle:2027-01-20:median,yara-galle-frot-galle,free cancellation only,11.1,4675,typical for Galle,True,False,1
+town:Galle:2027-01-20:median,ging-view-villa,free cancellation only,11.1,1361,typical for Galle,True,False,1
+town:Galle:2027-01-20:median,arken-lanka,free cancellation only,11.1,592,typical for Galle,True,False,1
+town:Galle:2027-03-10:any,ginganga-lodge,free cancellation only,11.1,4240,typical for Galle,True,False,1
+town:Galle:2027-03-10:any,olinda-galle,free cancellation only,11.1,3324,typical for Galle,True,False,1
+town:Galle:2027-03-10:any,ceylon-olive,free cancellation only,11.1,4356,typical for Galle,True,False,1
+town:Galle:2027-03-10:any,yara-galle-frot-galle,free cancellation only,11.1,4808,typical for Galle,True,False,1
+town:Galle:2027-03-10:any,ging-view-villa,free cancellation only,11.1,1127,typical for Galle,True,False,1
+town:Galle:2027-03-10:median,ginganga-lodge,free cancellation only,11.1,4240,typical for Galle,True,False,1
+town:Galle:2027-03-10:median,olinda-galle,free cancellation only,11.1,3324,typical for Galle,True,False,1
+town:Galle:2027-03-10:median,ceylon-olive,free cancellation only,11.1,4356,typical for Galle,True,False,1
+town:Galle:2027-03-10:median,yara-galle-frot-galle,free cancellation only,11.1,4808,typical for Galle,True,False,1
+town:Galle:2027-03-10:median,ging-view-villa,free cancellation only,11.1,1127,typical for Galle,True,False,1
+town:Habarana:2026-12-20:any,bts-resort,free cancellation only,11.1,1177,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:any,sky-forest,free cancellation only,11.1,844,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:any,a4-by-gabaa,free cancellation only,11.1,1486,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:any,cinnamon-eye,free cancellation only,11.1,408,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:any,the-ima-reserve-habarana,free cancellation only,11.1,1741,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:median,bts-resort,free cancellation only,11.1,1177,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:median,sky-forest,free cancellation only,11.1,844,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:median,a4-by-gabaa,free cancellation only,11.1,1486,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:median,cinnamon-eye,free cancellation only,11.1,408,typical in Sri Lanka,True,False,1
+town:Habarana:2026-12-20:median,the-ima-reserve-habarana,free cancellation only,11.1,1741,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:any,bts-resort,free cancellation only,11.1,1220,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:any,sky-forest,free cancellation only,11.1,894,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:any,the-ima-reserve-habarana,free cancellation only,11.1,1826,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:any,a4-by-gabaa,free cancellation only,11.1,1530,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:any,cinnamon-eye,free cancellation only,11.1,453,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:median,bts-resort,free cancellation only,11.1,1220,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:median,sky-forest,free cancellation only,11.1,894,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:median,the-ima-reserve-habarana,free cancellation only,11.1,1826,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:median,a4-by-gabaa,free cancellation only,11.1,1530,typical in Sri Lanka,True,False,1
+town:Habarana:2027-01-20:median,cinnamon-eye,free cancellation only,11.1,453,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:any,bts-resort,free cancellation only,11.1,1222,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:any,sky-forest,free cancellation only,11.1,896,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:any,a4-by-gabaa,free cancellation only,11.1,1519,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:any,cinnamon-eye,free cancellation only,11.1,444,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:any,the-ima-reserve-habarana,free cancellation only,11.1,1835,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:median,bts-resort,free cancellation only,11.1,1222,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:median,sky-forest,free cancellation only,11.1,896,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:median,a4-by-gabaa,free cancellation only,11.1,1519,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:median,cinnamon-eye,free cancellation only,11.1,444,typical in Sri Lanka,True,False,1
+town:Habarana:2027-03-10:median,the-ima-reserve-habarana,free cancellation only,11.1,1835,typical in Sri Lanka,True,False,1
+town:Hambantota:2026-12-20:any,samren-rest,both,11.1,626,measured at this hotel,False,False,1
+town:Hambantota:2026-12-20:any,seaface-rest-villa-hambantota,both,11.1,523,measured at this hotel,False,False,1
+town:Hambantota:2026-12-20:any,rest-house-hambantota-hambantota1,free cancellation only,11.1,2415,typical in Sri Lanka,True,False,1
+town:Hambantota:2026-12-20:any,sanasuma-hambantota1,free cancellation only,11.1,295,typical in Sri Lanka,True,False,1
+town:Hambantota:2026-12-20:any,sanasuma-eco-resort,free cancellation only,11.1,320,typical in Sri Lanka,True,False,1
+town:Hambantota:2026-12-20:median,samren-rest,both,11.1,626,measured at this hotel,False,False,1
+town:Hambantota:2026-12-20:median,seaface-rest-villa-hambantota,both,11.1,523,measured at this hotel,False,False,1
+town:Hambantota:2026-12-20:median,sanasuma-hambantota1,free cancellation only,11.1,295,typical in Sri Lanka,True,False,1
+town:Hambantota:2026-12-20:median,sanasuma-eco-resort,free cancellation only,11.1,320,typical in Sri Lanka,True,False,1
+town:Hambantota:2026-12-20:median,jade-green-hambantota,free cancellation only,11.1,1834,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-01-20:any,rest-house-hambantota-hambantota1,free cancellation only,11.1,2337,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-01-20:any,seaface-rest-villa-hambantota,both,11.1,587,measured at this hotel,False,False,1
+town:Hambantota:2027-01-20:any,sanasuma-hambantota1,free cancellation only,11.1,313,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-01-20:any,sanasuma-eco-resort,free cancellation only,11.1,346,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-01-20:any,jade-green-hambantota,free cancellation only,11.1,1757,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-01-20:median,seaface-rest-villa-hambantota,both,11.1,587,measured at this hotel,False,False,1
+town:Hambantota:2027-01-20:median,sanasuma-hambantota1,free cancellation only,11.1,313,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-01-20:median,sanasuma-eco-resort,free cancellation only,11.1,346,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-01-20:median,jade-green-hambantota,free cancellation only,11.1,1757,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-01-20:median,samren-rest,both,11.1,841,measured at this hotel,False,False,1
+town:Hambantota:2027-03-10:any,rest-house-hambantota-hambantota1,free cancellation only,11.1,2398,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-03-10:any,seaface-rest-villa-hambantota,both,11.1,589,measured at this hotel,False,False,1
+town:Hambantota:2027-03-10:any,sanasuma-hambantota1,free cancellation only,11.1,317,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-03-10:any,sanasuma-eco-resort,free cancellation only,11.1,346,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-03-10:any,jade-green-hambantota,free cancellation only,11.1,1769,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-03-10:median,seaface-rest-villa-hambantota,both,11.1,589,measured at this hotel,False,False,1
+town:Hambantota:2027-03-10:median,sanasuma-hambantota1,free cancellation only,11.1,317,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-03-10:median,sanasuma-eco-resort,free cancellation only,11.1,346,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-03-10:median,jade-green-hambantota,free cancellation only,11.1,1769,typical in Sri Lanka,True,False,1
+town:Hambantota:2027-03-10:median,samren-rest,both,11.1,834,measured at this hotel,False,False,1
+town:Haputale:2026-12-20:any,vantage-hills-haputale,free cancellation only,11.1,1863,typical in Sri Lanka,True,False,1
+town:Haputale:2026-12-20:any,nature-hub-econ-lodging,free cancellation only,11.1,431,typical in Sri Lanka,True,False,1
+town:Haputale:2026-12-20:any,the-mist-holiday-bungalow,free cancellation only,11.1,422,typical in Sri Lanka,True,False,1
+town:Haputale:2026-12-20:any,mountain-paradise-bliss-guest-house,free cancellation only,11.1,1047,typical in Sri Lanka,True,False,1
+town:Haputale:2026-12-20:any,the-capoe-house,free cancellation only,11.1,13008,typical in Sri Lanka,False,True,1
+town:Haputale:2026-12-20:median,vantage-hills-haputale,free cancellation only,11.1,1863,typical in Sri Lanka,True,False,1
+town:Haputale:2026-12-20:median,nature-hub-econ-lodging,free cancellation only,11.1,431,typical in Sri Lanka,True,False,1
+town:Haputale:2026-12-20:median,the-mist-holiday-bungalow,free cancellation only,11.1,422,typical in Sri Lanka,True,False,1
+town:Haputale:2026-12-20:median,mountain-paradise-bliss-guest-house,free cancellation only,11.1,1047,typical in Sri Lanka,True,False,1
+town:Haputale:2026-12-20:median,diyaluma-view-cotage,free cancellation only,11.1,1356,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:any,vantage-hills-haputale,free cancellation only,11.1,2212,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:any,nature-hub-econ-lodging,free cancellation only,11.1,462,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:any,mountain-paradise-bliss-guest-house,free cancellation only,11.1,1134,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:any,the-capoe-house,free cancellation only,11.1,10932,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:any,diyaluma-view-cotage,free cancellation only,11.1,1474,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:median,vantage-hills-haputale,free cancellation only,11.1,2212,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:median,nature-hub-econ-lodging,free cancellation only,11.1,462,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:median,mountain-paradise-bliss-guest-house,free cancellation only,11.1,1134,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:median,diyaluma-view-cotage,free cancellation only,11.1,1474,typical in Sri Lanka,True,False,1
+town:Haputale:2027-01-20:median,the-mist-holiday-bungalow,free cancellation only,11.1,720,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:any,diyaluma-view-cotage,free cancellation only,11.1,1271,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:any,vantage-hills-haputale,free cancellation only,11.1,2118,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:any,nature-hub-econ-lodging,free cancellation only,11.1,460,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:any,the-capoe-house,free cancellation only,11.1,10578,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:any,mountain-paradise-bliss-guest-house,free cancellation only,11.1,1153,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:median,diyaluma-view-cotage,free cancellation only,11.1,1271,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:median,vantage-hills-haputale,free cancellation only,11.1,2118,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:median,nature-hub-econ-lodging,free cancellation only,11.1,460,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:median,mountain-paradise-bliss-guest-house,free cancellation only,11.1,1153,typical in Sri Lanka,True,False,1
+town:Haputale:2027-03-10:median,the-mist-holiday-bungalow,free cancellation only,11.1,702,typical in Sri Lanka,True,False,1
+town:Hatton:2026-12-20:any,wooton-peak-resort,both,11.1,1343,measured at this hotel,False,False,1
+town:Hatton:2026-12-20:any,triniton-holiday-villas,free cancellation only,11.1,885,typical in Sri Lanka,True,False,1
+town:Hatton:2026-12-20:any,ayos-hill-adamspeak,free cancellation only,11.1,394,typical in Sri Lanka,True,False,1
+town:Hatton:2026-12-20:any,almost-heaven,free cancellation only,11.1,2463,typical in Sri Lanka,True,False,1
+town:Hatton:2026-12-20:any,adams-peak-grand,both,11.1,783,measured at this hotel,False,False,1
+town:Hatton:2026-12-20:median,wooton-peak-resort,both,11.1,1343,measured at this hotel,False,False,1
+town:Hatton:2026-12-20:median,triniton-holiday-villas,free cancellation only,11.1,885,typical in Sri Lanka,True,False,1
+town:Hatton:2026-12-20:median,ayos-hill-adamspeak,free cancellation only,11.1,394,typical in Sri Lanka,True,False,1
+town:Hatton:2026-12-20:median,adams-peak-grand,both,11.1,783,measured at this hotel,False,False,1
+town:Hatton:2026-12-20:median,sun-mount-adams-peak,free cancellation only,11.1,887,typical in Sri Lanka,True,False,1
+town:Hatton:2027-01-20:any,wooton-peak-resort,both,11.1,1391,measured at this hotel,False,False,1
+town:Hatton:2027-01-20:any,triniton-holiday-villas,free cancellation only,11.1,927,typical in Sri Lanka,True,False,1
+town:Hatton:2027-01-20:any,ayos-hill-adamspeak,free cancellation only,11.1,403,typical in Sri Lanka,True,False,1
+town:Hatton:2027-01-20:any,almost-heaven,free cancellation only,11.1,2575,typical in Sri Lanka,True,False,1
+town:Hatton:2027-01-20:any,adams-peak-grand,both,11.1,844,measured at this hotel,False,False,1
+town:Hatton:2027-01-20:median,wooton-peak-resort,both,11.1,1391,measured at this hotel,False,False,1
+town:Hatton:2027-01-20:median,triniton-holiday-villas,free cancellation only,11.1,927,typical in Sri Lanka,True,False,1
+town:Hatton:2027-01-20:median,ayos-hill-adamspeak,free cancellation only,11.1,403,typical in Sri Lanka,True,False,1
+town:Hatton:2027-01-20:median,adams-peak-grand,both,11.1,844,measured at this hotel,False,False,1
+town:Hatton:2027-01-20:median,sun-mount-adams-peak,free cancellation only,11.1,1031,typical in Sri Lanka,True,False,1
+town:Hatton:2027-03-10:any,wooton-peak-resort,both,11.1,1415,measured at this hotel,False,False,1
+town:Hatton:2027-03-10:any,triniton-holiday-villas,free cancellation only,11.1,932,typical in Sri Lanka,True,False,1
+town:Hatton:2027-03-10:any,ayos-hill-adamspeak,free cancellation only,11.1,345,typical in Sri Lanka,True,False,1
+town:Hatton:2027-03-10:any,argyle-villas,free cancellation only,11.1,8288,typical in Sri Lanka,True,False,1
+town:Hatton:2027-03-10:any,adams-peak-grand,both,11.1,851,measured at this hotel,False,False,1
+town:Hatton:2027-03-10:median,wooton-peak-resort,both,11.1,1415,measured at this hotel,False,False,1
+town:Hatton:2027-03-10:median,triniton-holiday-villas,free cancellation only,11.1,932,typical in Sri Lanka,True,False,1
+town:Hatton:2027-03-10:median,ayos-hill-adamspeak,free cancellation only,11.1,345,typical in Sri Lanka,True,False,1
+town:Hatton:2027-03-10:median,adams-peak-grand,both,11.1,851,measured at this hotel,False,False,1
+town:Hatton:2027-03-10:median,sun-mount-adams-peak,free cancellation only,11.1,956,typical in Sri Lanka,True,False,1
+town:Hikkaduwa:2026-12-20:any,plantation-house,both,10.0,2959,measured at this hotel,False,False,0
+town:Hikkaduwa:2026-12-20:any,hidden-villa,free cancellation only,9.7,1057,typical for Hikkaduwa,True,False,0
+town:Hikkaduwa:2026-12-20:any,the-lilly-apartment,free cancellation only,9.7,792,typical for Hikkaduwa,True,False,0
+town:Hikkaduwa:2026-12-20:any,suite-lanka,both,20.5,8136,measured at this hotel,False,False,0
+town:Hikkaduwa:2026-12-20:any,mountain-wave-and-surfshop,free cancellation only,9.7,1220,typical for Hikkaduwa,True,False,0
+town:Hikkaduwa:2026-12-20:median,hidden-villa,free cancellation only,9.7,1057,typical for Hikkaduwa,True,False,0
+town:Hikkaduwa:2026-12-20:median,the-lilly-apartment,free cancellation only,9.7,792,typical for Hikkaduwa,True,False,0
+town:Hikkaduwa:2026-12-20:median,mountain-wave-and-surfshop,free cancellation only,9.7,1220,typical for Hikkaduwa,True,False,0
+town:Hikkaduwa:2026-12-20:median,kavana-resort-and-villa,unknown,9.7,794,typical for Hikkaduwa,False,False,0
+town:Hikkaduwa:2026-12-20:median,eacy-living,free cancellation only,9.7,1116,typical for Hikkaduwa,True,False,0
+town:Hikkaduwa:2027-01-20:any,plantation-house,both,10.0,3088,measured at this hotel,False,False,1
+town:Hikkaduwa:2027-01-20:any,hidden-villa,free cancellation only,9.7,1134,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-01-20:any,the-lilly-apartment,free cancellation only,9.7,819,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-01-20:any,suite-lanka,both,20.5,8052,measured at this hotel,False,False,1
+town:Hikkaduwa:2027-01-20:any,mountain-wave-and-surfshop,free cancellation only,9.7,1404,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-01-20:median,hidden-villa,free cancellation only,9.7,1134,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-01-20:median,the-lilly-apartment,free cancellation only,9.7,819,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-01-20:median,mountain-wave-and-surfshop,free cancellation only,9.7,1404,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-01-20:median,kavana-resort-and-villa,unknown,9.7,807,typical for Hikkaduwa,False,False,1
+town:Hikkaduwa:2027-01-20:median,eacy-living,free cancellation only,9.7,1152,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-03-10:any,plantation-house,both,10.0,3047,measured at this hotel,False,False,1
+town:Hikkaduwa:2027-03-10:any,hidden-villa,free cancellation only,9.7,1121,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-03-10:any,the-lilly-apartment,free cancellation only,9.7,804,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-03-10:any,suite-lanka,both,20.5,7802,measured at this hotel,False,False,1
+town:Hikkaduwa:2027-03-10:any,mountain-wave-and-surfshop,free cancellation only,9.7,1414,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-03-10:median,hidden-villa,free cancellation only,9.7,1121,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-03-10:median,the-lilly-apartment,free cancellation only,9.7,804,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-03-10:median,mountain-wave-and-surfshop,free cancellation only,9.7,1414,typical for Hikkaduwa,True,False,1
+town:Hikkaduwa:2027-03-10:median,kavana-resort-and-villa,unknown,9.7,802,typical for Hikkaduwa,False,False,1
+town:Hikkaduwa:2027-03-10:median,eacy-living,free cancellation only,9.7,1166,typical for Hikkaduwa,True,False,1
+town:Jaffna:2026-12-20:any,wonder-stay,free cancellation only,11.1,650,typical in Sri Lanka,True,False,1
+town:Jaffna:2026-12-20:any,thishalan,non-refundable only,11.1,805,typical in Sri Lanka,False,False,1
+town:Jaffna:2026-12-20:any,alpsvilla,free cancellation only,11.1,757,typical in Sri Lanka,True,False,1
+town:Jaffna:2026-12-20:any,the-thinnai,free cancellation only,11.1,4550,typical in Sri Lanka,True,False,1
+town:Jaffna:2026-12-20:any,brinthavanam-days-inn,free cancellation only,11.1,465,typical in Sri Lanka,True,False,1
+town:Jaffna:2026-12-20:median,wonder-stay,free cancellation only,11.1,650,typical in Sri Lanka,True,False,1
+town:Jaffna:2026-12-20:median,thishalan,non-refundable only,11.1,805,typical in Sri Lanka,False,False,1
+town:Jaffna:2026-12-20:median,alpsvilla,free cancellation only,11.1,757,typical in Sri Lanka,True,False,1
+town:Jaffna:2026-12-20:median,brinthavanam-days-inn,free cancellation only,11.1,465,typical in Sri Lanka,True,False,1
+town:Jaffna:2026-12-20:median,taste-of-yarl,free cancellation only,11.1,935,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-01-20:any,wonder-stay,free cancellation only,11.1,715,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-01-20:any,thishalan,non-refundable only,11.1,845,typical in Sri Lanka,False,False,1
+town:Jaffna:2027-01-20:any,alpsvilla,free cancellation only,11.1,796,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-01-20:any,the-thinnai,free cancellation only,11.1,4600,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-01-20:any,taste-of-yarl,free cancellation only,11.1,970,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-01-20:median,wonder-stay,free cancellation only,11.1,715,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-01-20:median,thishalan,non-refundable only,11.1,845,typical in Sri Lanka,False,False,1
+town:Jaffna:2027-01-20:median,alpsvilla,free cancellation only,11.1,796,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-01-20:median,taste-of-yarl,free cancellation only,11.1,970,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-01-20:median,brinthavanam-days-inn,free cancellation only,11.1,465,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-03-10:any,wonder-stay,free cancellation only,11.1,712,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-03-10:any,the-thinnai,free cancellation only,11.1,3434,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-03-10:any,thishalan,non-refundable only,11.1,838,typical in Sri Lanka,False,False,1
+town:Jaffna:2027-03-10:any,alpsvilla,free cancellation only,11.1,799,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-03-10:any,taste-of-yarl,free cancellation only,11.1,989,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-03-10:median,wonder-stay,free cancellation only,11.1,712,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-03-10:median,thishalan,non-refundable only,11.1,838,typical in Sri Lanka,False,False,1
+town:Jaffna:2027-03-10:median,alpsvilla,free cancellation only,11.1,799,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-03-10:median,taste-of-yarl,free cancellation only,11.1,989,typical in Sri Lanka,True,False,1
+town:Jaffna:2027-03-10:median,brinthavanam-days-inn,free cancellation only,11.1,473,typical in Sri Lanka,True,False,1
+town:Kalpitiya:2026-12-20:any,dinuda-kitesurf-amp-water-sports-lagoon-resort,free cancellation only,11.1,951,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2026-12-20:any,dolphinchilling,free cancellation only,11.1,110,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2026-12-20:any,kite-surfing-lanka,free cancellation only,11.1,1363,typical for Kalpitiya,False,True,1
+town:Kalpitiya:2026-12-20:any,kitelantis,both,11.1,1876,measured at this hotel,False,False,1
+town:Kalpitiya:2026-12-20:any,sea-sand-resort,free cancellation only,11.1,892,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2026-12-20:median,dinuda-kitesurf-amp-water-sports-lagoon-resort,free cancellation only,11.1,951,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2026-12-20:median,dolphinchilling,free cancellation only,11.1,110,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2026-12-20:median,kite-surfing-lanka,free cancellation only,11.1,1363,typical for Kalpitiya,False,True,1
+town:Kalpitiya:2026-12-20:median,kitelantis,both,11.1,1876,measured at this hotel,False,False,1
+town:Kalpitiya:2026-12-20:median,sea-sand-resort,free cancellation only,11.1,892,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-01-20:any,dinuda-kitesurf-amp-water-sports-lagoon-resort,free cancellation only,11.1,976,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-01-20:any,dolphinchilling,free cancellation only,11.1,118,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-01-20:any,kite-surfing-lanka,free cancellation only,11.1,1559,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-01-20:any,kitelantis,both,11.1,1964,measured at this hotel,False,False,1
+town:Kalpitiya:2027-01-20:any,sea-sand-resort,free cancellation only,11.1,1127,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-01-20:median,dinuda-kitesurf-amp-water-sports-lagoon-resort,free cancellation only,11.1,976,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-01-20:median,dolphinchilling,free cancellation only,11.1,118,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-01-20:median,kite-surfing-lanka,free cancellation only,11.1,1559,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-01-20:median,kitelantis,both,11.1,1964,measured at this hotel,False,False,1
+town:Kalpitiya:2027-01-20:median,sea-sand-resort,free cancellation only,11.1,1127,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:any,dinuda-kitesurf-amp-water-sports-lagoon-resort,free cancellation only,11.1,979,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:any,dolphinchilling,free cancellation only,11.1,115,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:any,coco-cottage-kite-surfing-kalpitiya,free cancellation only,11.1,1447,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:any,kite-surfing-lanka,free cancellation only,11.1,1545,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:any,kitelantis,both,11.1,1958,measured at this hotel,False,False,1
+town:Kalpitiya:2027-03-10:median,dinuda-kitesurf-amp-water-sports-lagoon-resort,free cancellation only,11.1,979,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:median,dolphinchilling,free cancellation only,11.1,115,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:median,coco-cottage-kite-surfing-kalpitiya,free cancellation only,11.1,1447,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:median,kite-surfing-lanka,free cancellation only,11.1,1545,typical for Kalpitiya,True,False,1
+town:Kalpitiya:2027-03-10:median,kitelantis,both,11.1,1958,measured at this hotel,False,False,1
+town:Kalutara:2026-12-20:any,velapura-river-garden-wadduwa,free cancellation only,11.1,1018,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:any,resolve-garden,free cancellation only,11.1,625,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:any,ramada-resort,free cancellation only,11.1,1776,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:any,rathna-beach-resort,free cancellation only,11.1,4338,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:any,shaun-garden-holiday-resort-kalutara1,free cancellation only,11.1,596,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:median,velapura-river-garden-wadduwa,free cancellation only,11.1,1018,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:median,resolve-garden,free cancellation only,11.1,625,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:median,ramada-resort,free cancellation only,11.1,1776,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:median,shaun-garden-holiday-resort-kalutara1,free cancellation only,11.1,596,typical in Sri Lanka,True,False,0
+town:Kalutara:2026-12-20:median,roy-villa-beach-front,free cancellation only,11.1,1347,typical in Sri Lanka,True,False,0
+town:Kalutara:2027-01-20:any,rathna-beach-resort,free cancellation only,11.1,3482,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:any,velapura-river-garden-wadduwa,free cancellation only,11.1,1057,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:any,mollusca-beach-villa,free cancellation only,11.1,1128,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:any,resolve-garden,free cancellation only,11.1,703,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:any,ramada-resort,free cancellation only,11.1,1989,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:median,velapura-river-garden-wadduwa,free cancellation only,11.1,1057,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:median,mollusca-beach-villa,free cancellation only,11.1,1128,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:median,resolve-garden,free cancellation only,11.1,703,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:median,ramada-resort,free cancellation only,11.1,1989,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-01-20:median,shaun-garden-holiday-resort-kalutara1,free cancellation only,11.1,667,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:any,rathna-beach-resort,free cancellation only,11.1,3547,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:any,velapura-river-garden-wadduwa,free cancellation only,11.1,1070,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:any,mollusca-beach-villa,free cancellation only,11.1,1125,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:any,resolve-garden,free cancellation only,11.1,704,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:any,ramada-resort,free cancellation only,11.1,2430,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:median,velapura-river-garden-wadduwa,free cancellation only,11.1,1070,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:median,mollusca-beach-villa,free cancellation only,11.1,1125,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:median,resolve-garden,free cancellation only,11.1,704,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:median,shaun-garden-holiday-resort-kalutara1,free cancellation only,11.1,672,typical in Sri Lanka,True,False,1
+town:Kalutara:2027-03-10:median,raavnnaa-rawana,free cancellation only,11.1,1055,typical in Sri Lanka,True,False,1
+town:Kandy:2026-12-20:any,elegant,free cancellation only,6.3,1352,typical for Kandy,True,False,1
+town:Kandy:2026-12-20:any,sunset-hill-resort,both,11.1,2233,measured at this hotel,False,False,1
+town:Kandy:2026-12-20:any,kandy-tower-kandy1,free cancellation only,6.3,274,typical for Kandy,True,False,1
+town:Kandy:2026-12-20:any,juliyanvilla,both,11.1,719,measured at this hotel,False,False,1
+town:Kandy:2026-12-20:any,mount-randholee-resorts-amp-spa,free cancellation only,6.3,1294,typical for Kandy,True,False,1
+town:Kandy:2026-12-20:median,elegant,free cancellation only,6.3,1352,typical for Kandy,True,False,1
+town:Kandy:2026-12-20:median,sunset-hill-resort,both,11.1,2233,measured at this hotel,False,False,1
+town:Kandy:2026-12-20:median,kandy-tower-kandy1,free cancellation only,6.3,274,typical for Kandy,True,False,1
+town:Kandy:2026-12-20:median,juliyanvilla,both,11.1,719,measured at this hotel,False,False,1
+town:Kandy:2026-12-20:median,mount-randholee-resorts-amp-spa,free cancellation only,6.3,1294,typical for Kandy,True,False,1
+town:Kandy:2027-01-20:any,elegant,free cancellation only,6.3,1529,typical for Kandy,True,False,1
+town:Kandy:2027-01-20:any,sunset-hill-resort,both,11.1,2547,measured at this hotel,False,False,1
+town:Kandy:2027-01-20:any,kandy-tower-kandy1,free cancellation only,6.3,283,typical for Kandy,True,False,1
+town:Kandy:2027-01-20:any,juliyanvilla,both,11.1,758,measured at this hotel,False,False,1
+town:Kandy:2027-01-20:any,mount-randholee-resorts-amp-spa,free cancellation only,6.3,1355,typical for Kandy,True,False,1
+town:Kandy:2027-01-20:median,sunset-hill-resort,both,11.1,2547,measured at this hotel,False,False,1
+town:Kandy:2027-01-20:median,kandy-tower-kandy1,free cancellation only,6.3,283,typical for Kandy,True,False,1
+town:Kandy:2027-01-20:median,juliyanvilla,both,11.1,758,measured at this hotel,False,False,1
+town:Kandy:2027-01-20:median,mount-randholee-resorts-amp-spa,free cancellation only,6.3,1355,typical for Kandy,True,False,1
+town:Kandy:2027-01-20:median,earthbound-residence,free cancellation only,6.3,600,typical for Kandy,True,False,1
+town:Kandy:2027-03-10:any,elegant,free cancellation only,6.3,1582,typical for Kandy,True,False,1
+town:Kandy:2027-03-10:any,sunset-hill-resort,both,11.1,2532,measured at this hotel,False,False,1
+town:Kandy:2027-03-10:any,kandy-tower-kandy1,free cancellation only,6.3,282,typical for Kandy,True,False,1
+town:Kandy:2027-03-10:any,juliyanvilla,both,11.1,750,measured at this hotel,False,False,1
+town:Kandy:2027-03-10:any,mount-randholee-resorts-amp-spa,free cancellation only,6.3,1322,typical for Kandy,True,False,1
+town:Kandy:2027-03-10:median,sunset-hill-resort,both,11.1,2532,measured at this hotel,False,False,1
+town:Kandy:2027-03-10:median,kandy-tower-kandy1,free cancellation only,6.3,282,typical for Kandy,True,False,1
+town:Kandy:2027-03-10:median,juliyanvilla,both,11.1,750,measured at this hotel,False,False,1
+town:Kandy:2027-03-10:median,mount-randholee-resorts-amp-spa,free cancellation only,6.3,1322,typical for Kandy,True,False,1
+town:Kandy:2027-03-10:median,earthbound-residence,free cancellation only,6.3,607,typical for Kandy,True,False,1
+town:Katunayake:2026-12-20:any,amsri-hotels-airport-transit,both,11.1,1641,measured at this hotel,False,False,0
+town:Katunayake:2026-12-20:any,kiyaa-airport-transit,free cancellation only,11.1,695,typical for Katunayake,True,False,0
+town:Katunayake:2026-12-20:any,celestra-retreat-luxury-rooms-amp-relaxing-stay,free cancellation only,11.1,629,typical for Katunayake,True,False,0
+town:Katunayake:2026-12-20:any,skylurk-transit-negombo,both,11.1,768,measured at this hotel,False,False,0
+town:Katunayake:2026-12-20:any,aayu-lagoon-negombo,free cancellation only,11.1,1712,typical for Katunayake,True,False,0
+town:Katunayake:2026-12-20:median,amsri-hotels-airport-transit,both,11.1,1641,measured at this hotel,False,False,0
+town:Katunayake:2026-12-20:median,kiyaa-airport-transit,free cancellation only,11.1,695,typical for Katunayake,True,False,0
+town:Katunayake:2026-12-20:median,celestra-retreat-luxury-rooms-amp-relaxing-stay,free cancellation only,11.1,629,typical for Katunayake,True,False,0
+town:Katunayake:2026-12-20:median,skylurk-transit-negombo,both,11.1,768,measured at this hotel,False,False,0
+town:Katunayake:2026-12-20:median,aayu-lagoon-negombo,free cancellation only,11.1,1712,typical for Katunayake,True,False,0
+town:Katunayake:2027-01-20:any,amsri-hotels-airport-transit,both,11.1,1895,measured at this hotel,False,False,1
+town:Katunayake:2027-01-20:any,kiyaa-airport-transit,free cancellation only,11.1,797,typical for Katunayake,True,False,1
+town:Katunayake:2027-01-20:any,celestra-retreat-luxury-rooms-amp-relaxing-stay,free cancellation only,11.1,652,typical for Katunayake,True,False,1
+town:Katunayake:2027-01-20:any,skylurk-transit-negombo,both,11.1,825,measured at this hotel,False,False,1
+town:Katunayake:2027-01-20:any,aayu-lagoon-negombo,free cancellation only,11.1,2081,typical for Katunayake,True,False,1
+town:Katunayake:2027-01-20:median,amsri-hotels-airport-transit,both,11.1,1895,measured at this hotel,False,False,1
+town:Katunayake:2027-01-20:median,kiyaa-airport-transit,free cancellation only,11.1,797,typical for Katunayake,True,False,1
+town:Katunayake:2027-01-20:median,celestra-retreat-luxury-rooms-amp-relaxing-stay,free cancellation only,11.1,652,typical for Katunayake,True,False,1
+town:Katunayake:2027-01-20:median,skylurk-transit-negombo,both,11.1,825,measured at this hotel,False,False,1
+town:Katunayake:2027-01-20:median,ro-rich,free cancellation only,11.1,1029,typical for Katunayake,True,False,1
+town:Katunayake:2027-03-10:any,amsri-hotels-airport-transit,both,11.1,1934,measured at this hotel,False,False,1
+town:Katunayake:2027-03-10:any,kiyaa-airport-transit,free cancellation only,11.1,1057,typical for Katunayake,True,False,1
+town:Katunayake:2027-03-10:any,celestra-retreat-luxury-rooms-amp-relaxing-stay,free cancellation only,11.1,655,typical for Katunayake,True,False,1
+town:Katunayake:2027-03-10:any,skylurk-transit-negombo,both,11.1,826,measured at this hotel,False,False,1
+town:Katunayake:2027-03-10:any,aayu-lagoon-negombo,free cancellation only,11.1,1936,typical for Katunayake,True,False,1
+town:Katunayake:2027-03-10:median,amsri-hotels-airport-transit,both,11.1,1934,measured at this hotel,False,False,1
+town:Katunayake:2027-03-10:median,kiyaa-airport-transit,free cancellation only,11.1,1057,typical for Katunayake,True,False,1
+town:Katunayake:2027-03-10:median,celestra-retreat-luxury-rooms-amp-relaxing-stay,free cancellation only,11.1,655,typical for Katunayake,True,False,1
+town:Katunayake:2027-03-10:median,skylurk-transit-negombo,both,11.1,826,measured at this hotel,False,False,1
+town:Katunayake:2027-03-10:median,serene-villa-airport-transit,both,17.6,1408,measured at this hotel,False,False,1
+town:Kitulgala:2026-12-20:any,river-breeze-kitulgala,both,11.1,1621,measured at this hotel,False,False,1
+town:Kitulgala:2026-12-20:any,aurelia-grand,free cancellation only,11.1,631,typical in Sri Lanka,True,False,1
+town:Kitulgala:2026-12-20:any,white-villa-kitulgala,free cancellation only,11.1,798,typical in Sri Lanka,True,False,1
+town:Kitulgala:2026-12-20:any,old-bridge-riverside-kitulgala1,free cancellation only,11.1,836,typical in Sri Lanka,True,False,1
+town:Kitulgala:2026-12-20:any,forest-shade-eco-resort,free cancellation only,11.1,1250,typical in Sri Lanka,True,False,1
+town:Kitulgala:2026-12-20:median,river-breeze-kitulgala,both,11.1,1621,measured at this hotel,False,False,1
+town:Kitulgala:2026-12-20:median,aurelia-grand,free cancellation only,11.1,631,typical in Sri Lanka,True,False,1
+town:Kitulgala:2026-12-20:median,white-villa-kitulgala,free cancellation only,11.1,798,typical in Sri Lanka,True,False,1
+town:Kitulgala:2026-12-20:median,old-bridge-riverside-kitulgala1,free cancellation only,11.1,836,typical in Sri Lanka,True,False,1
+town:Kitulgala:2026-12-20:median,forest-shade-eco-resort,free cancellation only,11.1,1250,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-01-20:any,river-breeze-kitulgala,both,11.1,1665,measured at this hotel,False,False,1
+town:Kitulgala:2027-01-20:any,aurelia-grand,free cancellation only,11.1,703,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-01-20:any,old-bridge-riverside-kitulgala1,free cancellation only,11.1,865,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-01-20:any,white-villa-kitulgala,free cancellation only,11.1,913,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-01-20:any,forest-shade-eco-resort,free cancellation only,11.1,1407,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-01-20:median,river-breeze-kitulgala,both,11.1,1665,measured at this hotel,False,False,1
+town:Kitulgala:2027-01-20:median,aurelia-grand,free cancellation only,11.1,703,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-01-20:median,old-bridge-riverside-kitulgala1,free cancellation only,11.1,865,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-01-20:median,white-villa-kitulgala,free cancellation only,11.1,913,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-01-20:median,forest-shade-eco-resort,free cancellation only,11.1,1407,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-03-10:any,river-breeze-kitulgala,both,11.1,1672,measured at this hotel,False,False,1
+town:Kitulgala:2027-03-10:any,aurelia-grand,free cancellation only,11.1,712,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-03-10:any,old-bridge-riverside-kitulgala1,free cancellation only,11.1,874,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-03-10:any,white-villa-kitulgala,free cancellation only,11.1,917,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-03-10:any,forest-shade-eco-resort,free cancellation only,11.1,1413,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-03-10:median,river-breeze-kitulgala,both,11.1,1672,measured at this hotel,False,False,1
+town:Kitulgala:2027-03-10:median,aurelia-grand,free cancellation only,11.1,712,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-03-10:median,old-bridge-riverside-kitulgala1,free cancellation only,11.1,874,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-03-10:median,white-villa-kitulgala,free cancellation only,11.1,917,typical in Sri Lanka,True,False,1
+town:Kitulgala:2027-03-10:median,forest-shade-eco-resort,free cancellation only,11.1,1413,typical in Sri Lanka,True,False,1
+town:Koggala:2026-12-20:any,pearl-surf-resort-ahangama,free cancellation only,11.1,1412,typical for Ahangama,True,False,0
+town:Koggala:2026-12-20:any,uyana-pure-indulgence,free cancellation only,11.1,6748,typical for Ahangama,True,False,0
+town:Koggala:2026-12-20:any,panta-rei-resort,free cancellation only,11.1,3237,typical for Ahangama,True,False,0
+town:Koggala:2026-12-20:any,josan-villa-galle,free cancellation only,11.1,6645,typical in Sri Lanka,True,False,0
+town:Koggala:2026-12-20:any,the-flute-mansion,free cancellation only,11.1,5164,typical in Sri Lanka,True,False,0
+town:Koggala:2026-12-20:median,pearl-surf-resort-ahangama,free cancellation only,11.1,1412,typical for Ahangama,True,False,0
+town:Koggala:2026-12-20:median,panta-rei-resort,free cancellation only,11.1,3237,typical for Ahangama,True,False,0
+town:Koggala:2026-12-20:median,lake-and-ocean-villa,free cancellation only,11.1,2097,typical in Sri Lanka,True,False,0
+town:Koggala:2026-12-20:median,sayu-garden,unknown,11.1,2730,typical in Sri Lanka,False,False,0
+town:Koggala:2026-12-20:median,nirmala-villa-unawatuna,both,11.1,787,typical in Sri Lanka,False,False,0
+town:Koggala:2027-01-20:any,pearl-surf-resort-ahangama,free cancellation only,11.1,1492,typical for Ahangama,True,False,1
+town:Koggala:2027-01-20:any,uyana-pure-indulgence,free cancellation only,11.1,7193,typical for Ahangama,True,False,1
+town:Koggala:2027-01-20:any,josan-villa-galle,free cancellation only,11.1,7094,typical in Sri Lanka,True,False,1
+town:Koggala:2027-01-20:any,the-flute-mansion,free cancellation only,11.1,5855,typical in Sri Lanka,True,False,1
+town:Koggala:2027-01-20:any,lake-and-ocean-villa,free cancellation only,11.1,2307,typical in Sri Lanka,True,False,1
+town:Koggala:2027-01-20:median,pearl-surf-resort-ahangama,free cancellation only,11.1,1492,typical for Ahangama,True,False,1
+town:Koggala:2027-01-20:median,lake-and-ocean-villa,free cancellation only,11.1,2307,typical in Sri Lanka,True,False,1
+town:Koggala:2027-01-20:median,sayu-garden,unknown,11.1,2898,typical in Sri Lanka,False,False,1
+town:Koggala:2027-01-20:median,nirmala-villa-unawatuna,both,11.1,819,typical in Sri Lanka,False,False,1
+town:Koggala:2027-01-20:median,teya-beach-and-restaurant,non-refundable only,11.1,2302,typical for Ahangama,False,False,1
+town:Koggala:2027-03-10:any,uyana-pure-indulgence,free cancellation only,11.1,6528,typical for Ahangama,True,False,1
+town:Koggala:2027-03-10:any,pearl-surf-resort-ahangama,free cancellation only,11.1,1490,typical for Ahangama,True,False,1
+town:Koggala:2027-03-10:any,the-flute-mansion,free cancellation only,11.1,4607,typical in Sri Lanka,True,False,1
+town:Koggala:2027-03-10:any,josan-villa-galle,free cancellation only,11.1,7057,typical in Sri Lanka,True,False,1
+town:Koggala:2027-03-10:any,lake-and-ocean-villa,free cancellation only,11.1,2227,typical in Sri Lanka,True,False,1
+town:Koggala:2027-03-10:median,pearl-surf-resort-ahangama,free cancellation only,11.1,1490,typical for Ahangama,True,False,1
+town:Koggala:2027-03-10:median,lake-and-ocean-villa,free cancellation only,11.1,2227,typical in Sri Lanka,True,False,1
+town:Koggala:2027-03-10:median,sayu-garden,unknown,11.1,3089,typical in Sri Lanka,False,False,1
+town:Koggala:2027-03-10:median,nirmala-villa-unawatuna,both,11.1,811,typical in Sri Lanka,False,False,1
+town:Koggala:2027-03-10:median,teya-beach-and-restaurant,non-refundable only,11.1,2425,typical for Ahangama,False,False,1
+town:Kurunegala:2026-12-20:any,the-white-porch,free cancellation only,11.1,816,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:any,rivendell-kurunegala,free cancellation only,11.1,977,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:any,kandyan-reach-kurunegala,free cancellation only,11.1,1830,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:any,xotic-resort-upper-floor,free cancellation only,11.1,824,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:any,birds-park-polgahawela,free cancellation only,11.1,1928,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:median,the-white-porch,free cancellation only,11.1,816,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:median,rivendell-kurunegala,free cancellation only,11.1,977,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:median,kandyan-reach-kurunegala,free cancellation only,11.1,1830,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:median,xotic-resort-upper-floor,free cancellation only,11.1,824,typical in Sri Lanka,True,False,1
+town:Kurunegala:2026-12-20:median,birds-park-polgahawela,free cancellation only,11.1,1928,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:any,the-white-porch,free cancellation only,11.1,873,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:any,rivendell-kurunegala,free cancellation only,11.1,1107,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:any,kandyan-reach-kurunegala,free cancellation only,11.1,2220,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:any,xotic-resort-upper-floor,free cancellation only,11.1,1106,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:any,birds-park-polgahawela,free cancellation only,11.1,2099,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:median,the-white-porch,free cancellation only,11.1,873,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:median,rivendell-kurunegala,free cancellation only,11.1,1107,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:median,xotic-resort-upper-floor,free cancellation only,11.1,1106,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:median,birds-park-polgahawela,free cancellation only,11.1,2099,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-01-20:median,ranketha-hideout-resorts,free cancellation only,11.1,500,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:any,the-white-porch,free cancellation only,11.1,870,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:any,rivendell-kurunegala,free cancellation only,11.1,1151,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:any,kandyan-reach-kurunegala,free cancellation only,11.1,2190,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:any,xotic-resort-upper-floor,free cancellation only,11.1,1127,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:any,birds-park-polgahawela,free cancellation only,11.1,2093,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:median,the-white-porch,free cancellation only,11.1,870,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:median,rivendell-kurunegala,free cancellation only,11.1,1151,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:median,xotic-resort-upper-floor,free cancellation only,11.1,1127,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:median,birds-park-polgahawela,free cancellation only,11.1,2093,typical in Sri Lanka,True,False,1
+town:Kurunegala:2027-03-10:median,the-epitome,free cancellation only,11.1,1700,typical in Sri Lanka,True,False,1
+town:Mannar:2026-12-20:any,oasis-wings,free cancellation only,11.1,1171,typical in Sri Lanka,True,False,1
+town:Mannar:2026-12-20:any,athi-mannar1,free cancellation only,11.1,1194,typical in Sri Lanka,True,False,1
+town:Mannar:2026-12-20:any,agape,both,5.9,793,measured at this hotel,False,False,1
+town:Mannar:2026-12-20:any,lavina-villa,free cancellation only,11.1,866,typical in Sri Lanka,True,False,1
+town:Mannar:2026-12-20:any,e3,free cancellation only,11.1,1429,typical in Sri Lanka,True,False,1
+town:Mannar:2026-12-20:median,oasis-wings,free cancellation only,11.1,1171,typical in Sri Lanka,True,False,1
+town:Mannar:2026-12-20:median,athi-mannar1,free cancellation only,11.1,1194,typical in Sri Lanka,True,False,1
+town:Mannar:2026-12-20:median,lavina-villa,free cancellation only,11.1,866,typical in Sri Lanka,True,False,1
+town:Mannar:2026-12-20:median,adams-palm-resort-talaimannar,free cancellation only,11.1,819,typical in Sri Lanka,True,False,1
+town:Mannar:2027-01-20:any,oasis-wings,free cancellation only,11.1,834,typical in Sri Lanka,True,False,1
+town:Mannar:2027-01-20:any,athi-mannar1,free cancellation only,11.1,1259,typical in Sri Lanka,True,False,1
+town:Mannar:2027-01-20:any,agape,both,5.9,857,measured at this hotel,False,False,1
+town:Mannar:2027-01-20:any,lavina-villa,free cancellation only,11.1,866,typical in Sri Lanka,True,False,1
+town:Mannar:2027-01-20:any,e3,free cancellation only,11.1,1450,typical in Sri Lanka,True,False,1
+town:Mannar:2027-01-20:median,oasis-wings,free cancellation only,11.1,834,typical in Sri Lanka,True,False,1
+town:Mannar:2027-01-20:median,athi-mannar1,free cancellation only,11.1,1259,typical in Sri Lanka,True,False,1
+town:Mannar:2027-01-20:median,lavina-villa,free cancellation only,11.1,866,typical in Sri Lanka,True,False,1
+town:Mannar:2027-01-20:median,adams-palm-resort-talaimannar,free cancellation only,11.1,821,typical in Sri Lanka,True,False,1
+town:Mannar:2027-03-10:any,oasis-wings,free cancellation only,11.1,820,typical in Sri Lanka,True,False,1
+town:Mannar:2027-03-10:any,athi-mannar1,free cancellation only,11.1,1251,typical in Sri Lanka,True,False,1
+town:Mannar:2027-03-10:any,agape,both,5.9,868,measured at this hotel,False,False,1
+town:Mannar:2027-03-10:any,lavina-villa,free cancellation only,11.1,870,typical in Sri Lanka,True,False,1
+town:Mannar:2027-03-10:any,e3,free cancellation only,11.1,1444,typical in Sri Lanka,True,False,1
+town:Mannar:2027-03-10:median,oasis-wings,free cancellation only,11.1,820,typical in Sri Lanka,True,False,1
+town:Mannar:2027-03-10:median,athi-mannar1,free cancellation only,11.1,1251,typical in Sri Lanka,True,False,1
+town:Mannar:2027-03-10:median,lavina-villa,free cancellation only,11.1,870,typical in Sri Lanka,True,False,1
+town:Mannar:2027-03-10:median,adams-palm-resort-talaimannar,free cancellation only,11.1,819,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:any,aluvihare-residence,free cancellation only,11.1,729,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:any,eco-vibe-resort,free cancellation only,11.1,1988,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:any,man-mountain-villa,free cancellation only,11.1,1257,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:any,benvilla-kandy,free cancellation only,11.1,649,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:any,power-zone-inn,free cancellation only,11.1,555,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:median,aluvihare-residence,free cancellation only,11.1,729,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:median,eco-vibe-resort,free cancellation only,11.1,1988,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:median,man-mountain-villa,free cancellation only,11.1,1257,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:median,benvilla-kandy,free cancellation only,11.1,649,typical in Sri Lanka,True,False,1
+town:Matale:2026-12-20:median,power-zone-inn,free cancellation only,11.1,555,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:any,aluvihare-residence,free cancellation only,11.1,825,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:any,eco-vibe-resort,free cancellation only,11.1,2433,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:any,man-mountain-villa,free cancellation only,11.1,1318,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:any,benvilla-kandy,free cancellation only,11.1,666,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:any,32aw,free cancellation only,11.1,1754,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:median,aluvihare-residence,free cancellation only,11.1,825,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:median,eco-vibe-resort,free cancellation only,11.1,2433,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:median,man-mountain-villa,free cancellation only,11.1,1318,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:median,benvilla-kandy,free cancellation only,11.1,666,typical in Sri Lanka,True,False,1
+town:Matale:2027-01-20:median,32aw,free cancellation only,11.1,1754,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:any,aluvihare-residence,free cancellation only,11.1,805,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:any,eco-vibe-resort,free cancellation only,11.1,2466,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:any,man-mountain-villa,free cancellation only,11.1,1315,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:any,benvilla-kandy,free cancellation only,11.1,660,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:any,32aw,free cancellation only,11.1,1759,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:median,aluvihare-residence,free cancellation only,11.1,805,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:median,eco-vibe-resort,free cancellation only,11.1,2466,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:median,man-mountain-villa,free cancellation only,11.1,1315,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:median,benvilla-kandy,free cancellation only,11.1,660,typical in Sri Lanka,True,False,1
+town:Matale:2027-03-10:median,32aw,free cancellation only,11.1,1759,typical in Sri Lanka,True,False,1
+town:Matara:2026-12-20:any,chamindu-villa-matara,free cancellation only,11.1,1396,typical for Matara,True,False,0
+town:Matara:2026-12-20:any,sky-haven,free cancellation only,11.1,1020,typical for Matara,True,False,0
+town:Matara:2026-12-20:any,rosemary-villa-matara,free cancellation only,11.1,1345,typical for Matara,True,False,0
+town:Matara:2026-12-20:any,the-cozy-marker,unknown,11.1,1198,typical for Matara,False,False,0
+town:Matara:2026-12-20:any,nil-nadiya-holiday-resort,free cancellation only,11.1,1213,typical for Matara,True,False,0
+town:Matara:2026-12-20:median,chamindu-villa-matara,free cancellation only,11.1,1396,typical for Matara,True,False,0
+town:Matara:2026-12-20:median,sky-haven,free cancellation only,11.1,1020,typical for Matara,True,False,0
+town:Matara:2026-12-20:median,rosemary-villa-matara,free cancellation only,11.1,1345,typical for Matara,True,False,0
+town:Matara:2026-12-20:median,the-cozy-marker,unknown,11.1,1198,typical for Matara,False,False,0
+town:Matara:2026-12-20:median,nil-nadiya-holiday-resort,free cancellation only,11.1,1213,typical for Matara,True,False,0
+town:Matara:2027-01-20:any,chamindu-villa-matara,free cancellation only,11.1,1492,typical for Matara,True,False,1
+town:Matara:2027-01-20:any,sky-haven,free cancellation only,11.1,1187,typical for Matara,True,False,1
+town:Matara:2027-01-20:any,the-cozy-marker,unknown,11.1,1240,typical for Matara,False,False,1
+town:Matara:2027-01-20:any,nil-nadiya-holiday-resort,free cancellation only,11.1,1305,typical for Matara,True,False,1
+town:Matara:2027-01-20:any,brizo-paradiso-boutique,both,11.1,1084,typical for Matara,False,False,1
+town:Matara:2027-01-20:median,chamindu-villa-matara,free cancellation only,11.1,1492,typical for Matara,True,False,1
+town:Matara:2027-01-20:median,sky-haven,free cancellation only,11.1,1187,typical for Matara,True,False,1
+town:Matara:2027-01-20:median,the-cozy-marker,unknown,11.1,1240,typical for Matara,False,False,1
+town:Matara:2027-01-20:median,nil-nadiya-holiday-resort,free cancellation only,11.1,1305,typical for Matara,True,False,1
+town:Matara:2027-01-20:median,brizo-paradiso-boutique,both,11.1,1084,typical for Matara,False,False,1
+town:Matara:2027-03-10:any,chamindu-villa-matara,free cancellation only,11.1,1526,typical for Matara,True,False,1
+town:Matara:2027-03-10:any,the-cozy-marker,unknown,11.1,1684,typical for Matara,False,False,1
+town:Matara:2027-03-10:any,nil-nadiya-holiday-resort,free cancellation only,11.1,1313,typical for Matara,True,False,1
+town:Matara:2027-03-10:any,sky-haven,free cancellation only,11.1,1149,typical for Matara,True,False,1
+town:Matara:2027-03-10:any,brizo-paradiso-boutique,both,11.1,1079,typical for Matara,False,False,1
+town:Matara:2027-03-10:median,chamindu-villa-matara,free cancellation only,11.1,1526,typical for Matara,True,False,1
+town:Matara:2027-03-10:median,the-cozy-marker,unknown,11.1,1684,typical for Matara,False,False,1
+town:Matara:2027-03-10:median,nil-nadiya-holiday-resort,free cancellation only,11.1,1313,typical for Matara,True,False,1
+town:Matara:2027-03-10:median,sky-haven,free cancellation only,11.1,1149,typical for Matara,True,False,1
+town:Matara:2027-03-10:median,brizo-paradiso-boutique,both,11.1,1079,typical for Matara,False,False,1
+town:Mirissa:2026-12-20:any,paddy-and-banana-view,free cancellation only,5.6,354,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:any,blu-ora-resort-mirissa,free cancellation only,5.6,624,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:any,mermaid-inn,free cancellation only,5.6,421,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:any,soul-of-ceylon-mirissa,free cancellation only,5.6,321,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:any,diamond-retreat,free cancellation only,5.6,381,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:median,paddy-and-banana-view,free cancellation only,5.6,354,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:median,blu-ora-resort-mirissa,free cancellation only,5.6,624,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:median,mermaid-inn,free cancellation only,5.6,421,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:median,soul-of-ceylon-mirissa,free cancellation only,5.6,321,typical for Mirissa,True,False,0
+town:Mirissa:2026-12-20:median,diamond-retreat,free cancellation only,5.6,381,typical for Mirissa,True,False,0
+town:Mirissa:2027-01-20:any,paddy-and-banana-view,free cancellation only,5.6,372,typical for Mirissa,True,False,1
+town:Mirissa:2027-01-20:any,laroy,both,-16.2,-3252,measured at this hotel,True,False,1
+town:Mirissa:2027-01-20:any,blu-ora-resort-mirissa,free cancellation only,5.6,692,typical for Mirissa,True,False,1
+town:Mirissa:2027-01-20:any,mermaid-inn,free cancellation only,5.6,471,typical for Mirissa,True,False,1
+town:Mirissa:2027-01-20:any,soul-of-ceylon-mirissa,free cancellation only,5.6,378,typical for Mirissa,True,False,1
+town:Mirissa:2027-01-20:median,paddy-and-banana-view,free cancellation only,5.6,372,typical for Mirissa,True,False,1
+town:Mirissa:2027-01-20:median,laroy,both,-16.2,-3252,measured at this hotel,True,False,1
+town:Mirissa:2027-01-20:median,blu-ora-resort-mirissa,free cancellation only,5.6,692,typical for Mirissa,True,False,1
+town:Mirissa:2027-01-20:median,mermaid-inn,free cancellation only,5.6,471,typical for Mirissa,True,False,1
+town:Mirissa:2027-01-20:median,soul-of-ceylon-mirissa,free cancellation only,5.6,378,typical for Mirissa,True,False,1
+town:Mirissa:2027-03-10:any,paddy-and-banana-view,free cancellation only,5.6,383,typical for Mirissa,True,False,1
+town:Mirissa:2027-03-10:any,laroy,both,-16.2,-3300,measured at this hotel,True,False,1
+town:Mirissa:2027-03-10:any,blu-ora-resort-mirissa,free cancellation only,5.6,715,typical for Mirissa,True,False,1
+town:Mirissa:2027-03-10:any,mermaid-inn,free cancellation only,5.6,475,typical for Mirissa,True,False,1
+town:Mirissa:2027-03-10:any,soul-of-ceylon-mirissa,free cancellation only,5.6,373,typical for Mirissa,True,False,1
+town:Mirissa:2027-03-10:median,paddy-and-banana-view,free cancellation only,5.6,383,typical for Mirissa,True,False,1
+town:Mirissa:2027-03-10:median,laroy,both,-16.2,-3300,measured at this hotel,True,False,1
+town:Mirissa:2027-03-10:median,blu-ora-resort-mirissa,free cancellation only,5.6,715,typical for Mirissa,True,False,1
+town:Mirissa:2027-03-10:median,mermaid-inn,free cancellation only,5.6,475,typical for Mirissa,True,False,1
+town:Mirissa:2027-03-10:median,soul-of-ceylon-mirissa,free cancellation only,5.6,373,typical for Mirissa,True,False,1
+town:Mount Lavinia:2026-12-20:any,vivid-colombo,both,22.2,2027,measured at this hotel,False,False,0
+town:Mount Lavinia:2026-12-20:any,tropic-inn-dehiwala-mount-lavinia,free cancellation only,17.6,1462,typical for Mount Lavinia,True,False,0
+town:Mount Lavinia:2026-12-20:any,mirage-colombo,free cancellation only,17.6,2869,typical for Mount Lavinia,True,False,0
+town:Mount Lavinia:2026-12-20:any,ozo-colombo,free cancellation only,17.6,4346,typical for Mount Lavinia,True,False,0
+town:Mount Lavinia:2026-12-20:any,seven-zero,free cancellation only,17.6,1637,typical for Mount Lavinia,True,False,0
+town:Mount Lavinia:2026-12-20:median,vivid-colombo,both,22.2,2027,measured at this hotel,False,False,0
+town:Mount Lavinia:2026-12-20:median,tropic-inn-dehiwala-mount-lavinia,free cancellation only,17.6,1462,typical for Mount Lavinia,True,False,0
+town:Mount Lavinia:2026-12-20:median,mirage-colombo,free cancellation only,17.6,2869,typical for Mount Lavinia,True,False,0
+town:Mount Lavinia:2026-12-20:median,seven-zero,free cancellation only,17.6,1637,typical for Mount Lavinia,True,False,0
+town:Mount Lavinia:2026-12-20:median,50-by-the-sea,both,11.1,1739,measured at this hotel,False,False,0
+town:Mount Lavinia:2027-01-20:any,vivid-colombo,both,22.2,2571,measured at this hotel,False,False,1
+town:Mount Lavinia:2027-01-20:any,reliance-inn-residence-amp-suites,free cancellation only,17.6,1374,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-01-20:any,tropic-inn-dehiwala-mount-lavinia,free cancellation only,17.6,2043,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-01-20:any,mirage-colombo,free cancellation only,17.6,2839,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-01-20:any,mk-colombo,unknown,17.6,4008,typical for Mount Lavinia,False,False,1
+town:Mount Lavinia:2027-01-20:median,vivid-colombo,both,22.2,2571,measured at this hotel,False,False,1
+town:Mount Lavinia:2027-01-20:median,reliance-inn-residence-amp-suites,free cancellation only,17.6,1374,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-01-20:median,tropic-inn-dehiwala-mount-lavinia,free cancellation only,17.6,2043,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-01-20:median,mirage-colombo,free cancellation only,17.6,2839,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-01-20:median,rachel-homes-mount-lavinia1,free cancellation only,17.6,1443,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-03-10:any,mk-colombo,unknown,17.6,2588,typical for Mount Lavinia,False,False,1
+town:Mount Lavinia:2027-03-10:any,vivid-colombo,both,22.2,2571,measured at this hotel,False,False,1
+town:Mount Lavinia:2027-03-10:any,tropic-inn-dehiwala-mount-lavinia,free cancellation only,17.6,2019,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-03-10:any,mirage-colombo,free cancellation only,17.6,3034,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-03-10:any,ozo-colombo,free cancellation only,17.6,4527,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-03-10:median,mk-colombo,unknown,17.6,2588,typical for Mount Lavinia,False,False,1
+town:Mount Lavinia:2027-03-10:median,vivid-colombo,both,22.2,2571,measured at this hotel,False,False,1
+town:Mount Lavinia:2027-03-10:median,tropic-inn-dehiwala-mount-lavinia,free cancellation only,17.6,2019,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-03-10:median,mirage-colombo,free cancellation only,17.6,3034,typical for Mount Lavinia,True,False,1
+town:Mount Lavinia:2027-03-10:median,seven-zero,free cancellation only,17.6,1754,typical for Mount Lavinia,True,False,1
+town:Negombo:2026-12-20:any,dutch-canel-retreat-boutique-villa-eith-free-airport-pickup,free cancellation only,11.1,1659,typical for Negombo,True,False,0
+town:Negombo:2026-12-20:any,transylvania-negombo,free cancellation only,11.1,1303,typical for Negombo,True,False,0
+town:Negombo:2026-12-20:any,skylurk-transit-negombo,both,11.1,768,measured at this hotel,False,False,0
+town:Negombo:2026-12-20:any,aayu-lagoon-negombo,free cancellation only,11.1,1712,typical for Katunayake,True,False,0
+town:Negombo:2026-12-20:any,leisureo-and-spa-negombo,both,-22.2,-4049,measured at this hotel,True,False,0
+town:Negombo:2026-12-20:median,dutch-canel-retreat-boutique-villa-eith-free-airport-pickup,free cancellation only,11.1,1659,typical for Negombo,True,False,0
+town:Negombo:2026-12-20:median,transylvania-negombo,free cancellation only,11.1,1303,typical for Negombo,True,False,0
+town:Negombo:2026-12-20:median,skylurk-transit-negombo,both,11.1,768,measured at this hotel,False,False,0
+town:Negombo:2026-12-20:median,aayu-lagoon-negombo,free cancellation only,11.1,1712,typical for Katunayake,True,False,0
+town:Negombo:2026-12-20:median,leisureo-and-spa-negombo,both,-22.2,-4049,measured at this hotel,True,False,0
+town:Negombo:2027-01-20:any,dutch-canel-retreat-boutique-villa-eith-free-airport-pickup,free cancellation only,11.1,1834,typical for Negombo,True,False,1
+town:Negombo:2027-01-20:any,transylvania-negombo,free cancellation only,11.1,1373,typical for Negombo,True,False,1
+town:Negombo:2027-01-20:any,skylurk-transit-negombo,both,11.1,825,measured at this hotel,False,False,1
+town:Negombo:2027-01-20:any,aayu-lagoon-negombo,free cancellation only,11.1,2081,typical for Katunayake,True,False,1
+town:Negombo:2027-01-20:any,negombo-new-queen-39-s-palace,free cancellation only,11.1,1296,typical for Negombo,True,False,1
+town:Negombo:2027-01-20:median,transylvania-negombo,free cancellation only,11.1,1373,typical for Negombo,True,False,1
+town:Negombo:2027-01-20:median,skylurk-transit-negombo,both,11.1,825,measured at this hotel,False,False,1
+town:Negombo:2027-01-20:median,negombo-new-queen-39-s-palace,free cancellation only,11.1,1296,typical for Negombo,True,False,1
+town:Negombo:2027-01-20:median,ryan-guest-house,non-refundable only,11.1,685,typical for Negombo,False,False,1
+town:Negombo:2027-01-20:median,sico,free cancellation only,11.1,1646,typical for Negombo,True,False,1
+town:Negombo:2027-03-10:any,dutch-canel-retreat-boutique-villa-eith-free-airport-pickup,free cancellation only,11.1,1811,typical for Negombo,True,False,1
+town:Negombo:2027-03-10:any,transylvania-negombo,free cancellation only,11.1,1369,typical for Negombo,True,False,1
+town:Negombo:2027-03-10:any,skylurk-transit-negombo,both,11.1,826,measured at this hotel,False,False,1
+town:Negombo:2027-03-10:any,aayu-lagoon-negombo,free cancellation only,11.1,1936,typical for Katunayake,True,False,1
+town:Negombo:2027-03-10:any,negombo-new-queen-39-s-palace,free cancellation only,11.1,1265,typical for Negombo,True,False,1
+town:Negombo:2027-03-10:median,transylvania-negombo,free cancellation only,11.1,1369,typical for Negombo,True,False,1
+town:Negombo:2027-03-10:median,skylurk-transit-negombo,both,11.1,826,measured at this hotel,False,False,1
+town:Negombo:2027-03-10:median,negombo-new-queen-39-s-palace,free cancellation only,11.1,1265,typical for Negombo,True,False,1
+town:Negombo:2027-03-10:median,ryan-guest-house,non-refundable only,11.1,685,typical for Negombo,False,False,1
+town:Negombo:2027-03-10:median,negombo-boutique-villa,free cancellation only,11.1,1138,typical for Negombo,True,False,1
+town:Nilaveli:2026-12-20:any,grea-natural-beach,free cancellation only,11.1,686,typical in Sri Lanka,True,False,1
+town:Nilaveli:2026-12-20:any,regina-beach-bungalow,free cancellation only,11.1,1208,typical in Sri Lanka,True,False,1
+town:Nilaveli:2026-12-20:any,c-beyond-nilaweli,non-refundable only,11.1,3429,typical in Sri Lanka,False,False,1
+town:Nilaveli:2026-12-20:any,blu-marine-nilaveli,free cancellation only,11.1,1179,typical in Sri Lanka,True,False,1
+town:Nilaveli:2026-12-20:any,bluewater-beach-resort,free cancellation only,11.1,959,typical for Trincomalee,True,False,1
+town:Nilaveli:2026-12-20:median,grea-natural-beach,free cancellation only,11.1,686,typical in Sri Lanka,True,False,1
+town:Nilaveli:2026-12-20:median,regina-beach-bungalow,free cancellation only,11.1,1208,typical in Sri Lanka,True,False,1
+town:Nilaveli:2026-12-20:median,blu-marine-nilaveli,free cancellation only,11.1,1179,typical in Sri Lanka,True,False,1
+town:Nilaveli:2026-12-20:median,bluewater-beach-resort,free cancellation only,11.1,959,typical for Trincomalee,True,False,1
+town:Nilaveli:2026-12-20:median,high-park,free cancellation only,11.1,1315,typical in Sri Lanka,True,False,1
+town:Nilaveli:2027-01-20:any,grea-natural-beach,free cancellation only,11.1,743,typical in Sri Lanka,True,False,2
+town:Nilaveli:2027-01-20:any,regina-beach-bungalow,free cancellation only,11.1,1459,typical in Sri Lanka,True,False,2
+town:Nilaveli:2027-01-20:any,c-beyond-nilaweli,non-refundable only,11.1,3493,typical in Sri Lanka,True,False,2
+town:Nilaveli:2027-01-20:any,blu-marine-nilaveli,free cancellation only,11.1,1332,typical in Sri Lanka,True,False,2
+town:Nilaveli:2027-01-20:any,bluewater-beach-resort,free cancellation only,11.1,1289,typical for Trincomalee,True,False,2
+town:Nilaveli:2027-01-20:median,grea-natural-beach,free cancellation only,11.1,743,typical in Sri Lanka,True,False,2
+town:Nilaveli:2027-01-20:median,regina-beach-bungalow,free cancellation only,11.1,1459,typical in Sri Lanka,True,False,2
+town:Nilaveli:2027-01-20:median,blu-marine-nilaveli,free cancellation only,11.1,1332,typical in Sri Lanka,True,False,2
+town:Nilaveli:2027-01-20:median,bluewater-beach-resort,free cancellation only,11.1,1289,typical for Trincomalee,True,False,2
+town:Nilaveli:2027-01-20:median,high-park,free cancellation only,11.1,1360,typical in Sri Lanka,True,False,2
+town:Nilaveli:2027-03-10:any,grea-natural-beach,free cancellation only,11.1,747,typical in Sri Lanka,True,False,1
+town:Nilaveli:2027-03-10:any,regina-beach-bungalow,free cancellation only,11.1,1740,typical in Sri Lanka,True,False,1
+town:Nilaveli:2027-03-10:any,c-beyond-nilaweli,non-refundable only,11.1,3561,typical in Sri Lanka,False,False,1
+town:Nilaveli:2027-03-10:any,blu-marine-nilaveli,free cancellation only,11.1,1351,typical in Sri Lanka,True,False,1
+town:Nilaveli:2027-03-10:any,bluewater-beach-resort,free cancellation only,11.1,1285,typical for Trincomalee,True,False,1
+town:Nilaveli:2027-03-10:median,grea-natural-beach,free cancellation only,11.1,747,typical in Sri Lanka,True,False,1
+town:Nilaveli:2027-03-10:median,regina-beach-bungalow,free cancellation only,11.1,1740,typical in Sri Lanka,True,False,1
+town:Nilaveli:2027-03-10:median,blu-marine-nilaveli,free cancellation only,11.1,1351,typical in Sri Lanka,True,False,1
+town:Nilaveli:2027-03-10:median,bluewater-beach-resort,free cancellation only,11.1,1285,typical for Trincomalee,True,False,1
+town:Nilaveli:2027-03-10:median,high-park,free cancellation only,11.1,1353,typical in Sri Lanka,True,False,1
+town:Nuwara Eliya:2026-12-20:any,crimple-cottage-by-ceylon-rare-finds,free cancellation only,8.7,962,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2026-12-20:any,fort-windshire,free cancellation only,8.7,2077,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2026-12-20:any,araliya-green-city,free cancellation only,8.7,3418,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2026-12-20:any,glenfall-guset,both,11.1,584,measured at this hotel,False,False,1
+town:Nuwara Eliya:2026-12-20:any,winsanda-bungalow-nuwara-eliya,free cancellation only,8.7,2250,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2026-12-20:median,crimple-cottage-by-ceylon-rare-finds,free cancellation only,8.7,962,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2026-12-20:median,fort-windshire,free cancellation only,8.7,2077,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2026-12-20:median,glenfall-guset,both,11.1,584,measured at this hotel,False,False,1
+town:Nuwara Eliya:2026-12-20:median,winsanda-bungalow-nuwara-eliya,free cancellation only,8.7,2250,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2026-12-20:median,queensland,free cancellation only,8.7,876,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-01-20:any,crimple-cottage-by-ceylon-rare-finds,free cancellation only,8.7,996,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-01-20:any,fort-windshire,free cancellation only,8.7,1988,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-01-20:any,glenfall-guset,both,11.1,608,measured at this hotel,False,False,1
+town:Nuwara Eliya:2027-01-20:any,winsanda-bungalow-nuwara-eliya,free cancellation only,8.7,2344,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-01-20:any,the-westbury,free cancellation only,8.7,5988,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-01-20:median,crimple-cottage-by-ceylon-rare-finds,free cancellation only,8.7,996,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-01-20:median,fort-windshire,free cancellation only,8.7,1988,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-01-20:median,glenfall-guset,both,11.1,608,measured at this hotel,False,False,1
+town:Nuwara Eliya:2027-01-20:median,queensland,free cancellation only,8.7,927,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-01-20:median,villa-de-roshe,free cancellation only,8.7,1648,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-03-10:any,crimple-cottage-by-ceylon-rare-finds,free cancellation only,8.7,1015,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-03-10:any,fort-windshire,free cancellation only,8.7,1984,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-03-10:any,winsanda-bungalow-nuwara-eliya,free cancellation only,8.7,1996,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-03-10:any,glenfall-guset,both,11.1,607,measured at this hotel,False,False,1
+town:Nuwara Eliya:2027-03-10:any,the-westbury,free cancellation only,8.7,5894,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-03-10:median,crimple-cottage-by-ceylon-rare-finds,free cancellation only,8.7,1015,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-03-10:median,fort-windshire,free cancellation only,8.7,1984,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-03-10:median,winsanda-bungalow-nuwara-eliya,free cancellation only,8.7,1996,typical for Nuwara Eliya,True,False,1
+town:Nuwara Eliya:2027-03-10:median,glenfall-guset,both,11.1,607,measured at this hotel,False,False,1
+town:Nuwara Eliya:2027-03-10:median,mirage-kings-cottage,free cancellation only,8.7,2013,typical for Nuwara Eliya,True,False,1
+town:Pasikuda:2026-12-20:any,sunrise-pasikuda,non-refundable only,11.1,3924,typical in Sri Lanka,False,False,1
+town:Pasikuda:2026-12-20:any,amanda-beach-resort,free cancellation only,11.1,1534,typical in Sri Lanka,True,False,1
+town:Pasikuda:2026-12-20:any,kalkudah-beach-house,free cancellation only,11.1,9449,typical in Sri Lanka,False,True,1
+town:Pasikuda:2026-12-20:any,passi-bay,non-refundable only,11.1,1611,typical in Sri Lanka,False,False,1
+town:Pasikuda:2026-12-20:any,kayjay-palms,free cancellation only,11.1,2051,typical in Sri Lanka,True,False,1
+town:Pasikuda:2026-12-20:median,amanda-beach-resort,free cancellation only,11.1,1534,typical in Sri Lanka,True,False,1
+town:Pasikuda:2026-12-20:median,passi-bay,non-refundable only,11.1,1611,typical in Sri Lanka,False,False,1
+town:Pasikuda:2026-12-20:median,kayjay-palms,free cancellation only,11.1,2051,typical in Sri Lanka,True,False,1
+town:Pasikuda:2026-12-20:median,rose-lagoon,free cancellation only,11.1,1723,typical in Sri Lanka,True,False,1
+town:Pasikuda:2026-12-20:median,laya-waves,free cancellation only,11.1,2411,typical in Sri Lanka,True,False,1
+town:Pasikuda:2027-01-20:any,sunrise-pasikuda,non-refundable only,11.1,4771,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-01-20:any,kayjay-palms,free cancellation only,11.1,1712,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-01-20:any,kalkudah-beach-house,free cancellation only,11.1,10673,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-01-20:any,passi-bay,non-refundable only,11.1,1666,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-01-20:any,amanda-beach-resort,free cancellation only,11.1,2019,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-01-20:median,kayjay-palms,free cancellation only,11.1,1712,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-01-20:median,passi-bay,non-refundable only,11.1,1666,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-01-20:median,amanda-beach-resort,free cancellation only,11.1,2019,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-01-20:median,rose-lagoon,free cancellation only,11.1,1727,typical in Sri Lanka,True,False,2
+town:Pasikuda:2027-03-10:any,sunrise-pasikuda,non-refundable only,11.1,4784,typical in Sri Lanka,False,False,1
+town:Pasikuda:2027-03-10:any,kayjay-palms,free cancellation only,11.1,1718,typical in Sri Lanka,True,False,1
+town:Pasikuda:2027-03-10:any,kalkudah-beach-house,free cancellation only,11.1,10376,typical in Sri Lanka,True,False,1
+town:Pasikuda:2027-03-10:any,passi-bay,non-refundable only,11.1,1638,typical in Sri Lanka,False,False,1
+town:Pasikuda:2027-03-10:any,amanda-beach-resort,free cancellation only,11.1,2034,typical in Sri Lanka,True,False,1
+town:Pasikuda:2027-03-10:median,kayjay-palms,free cancellation only,11.1,1718,typical in Sri Lanka,True,False,1
+town:Pasikuda:2027-03-10:median,passi-bay,non-refundable only,11.1,1638,typical in Sri Lanka,False,False,1
+town:Pasikuda:2027-03-10:median,amanda-beach-resort,free cancellation only,11.1,2034,typical in Sri Lanka,True,False,1
+town:Pasikuda:2027-03-10:median,rose-lagoon,free cancellation only,11.1,1716,typical in Sri Lanka,True,False,1
+town:Pasikuda:2027-03-10:median,laya-waves,free cancellation only,11.1,2644,typical in Sri Lanka,True,False,1
+town:Pinnawala:2026-12-20:any,rock-garden-villa,free cancellation only,11.1,1804,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:any,the-cube-karandupana,free cancellation only,11.1,1526,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:any,the-tuskers-hideout,free cancellation only,11.1,2031,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:any,inn-suwani-pinnawala,free cancellation only,11.1,951,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:any,elepath-lodge-pinnawala,free cancellation only,11.1,527,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:median,rock-garden-villa,free cancellation only,11.1,1804,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:median,the-cube-karandupana,free cancellation only,11.1,1526,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:median,the-tuskers-hideout,free cancellation only,11.1,2031,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:median,inn-suwani-pinnawala,free cancellation only,11.1,951,typical in Sri Lanka,True,False,0
+town:Pinnawala:2026-12-20:median,elepath-lodge-pinnawala,free cancellation only,11.1,527,typical in Sri Lanka,True,False,0
+town:Pinnawala:2027-01-20:any,rock-garden-villa,free cancellation only,11.1,1995,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:any,the-cube-karandupana,free cancellation only,11.1,1647,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:any,inn-suwani-pinnawala,free cancellation only,11.1,981,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:any,the-tuskers-hideout,free cancellation only,11.1,2571,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:any,elepath-lodge-pinnawala,free cancellation only,11.1,555,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:median,rock-garden-villa,free cancellation only,11.1,1995,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:median,the-cube-karandupana,free cancellation only,11.1,1647,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:median,inn-suwani-pinnawala,free cancellation only,11.1,981,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:median,the-tuskers-hideout,free cancellation only,11.1,2571,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-01-20:median,elepath-lodge-pinnawala,free cancellation only,11.1,555,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:any,rock-garden-villa,free cancellation only,11.1,2049,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:any,the-cube-karandupana,free cancellation only,11.1,1646,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:any,inn-suwani-pinnawala,free cancellation only,11.1,995,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:any,the-tuskers-hideout,free cancellation only,11.1,2535,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:any,elepath-lodge-pinnawala,free cancellation only,11.1,552,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:median,rock-garden-villa,free cancellation only,11.1,2049,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:median,the-cube-karandupana,free cancellation only,11.1,1646,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:median,inn-suwani-pinnawala,free cancellation only,11.1,995,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:median,the-tuskers-hideout,free cancellation only,11.1,2535,typical in Sri Lanka,True,False,1
+town:Pinnawala:2027-03-10:median,elepath-lodge-pinnawala,free cancellation only,11.1,552,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:any,pearl-white-residency-lukshauyana,free cancellation only,11.1,1051,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:any,kithmi-resort,free cancellation only,11.1,703,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:any,new-gama-guest,free cancellation only,11.1,261,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:any,wildescape-polonnaruwa,free cancellation only,11.1,977,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:any,meegas-sewana-resort,free cancellation only,11.1,447,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:median,pearl-white-residency-lukshauyana,free cancellation only,11.1,1051,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:median,kithmi-resort,free cancellation only,11.1,703,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:median,new-gama-guest,free cancellation only,11.1,261,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:median,wildescape-polonnaruwa,free cancellation only,11.1,977,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2026-12-20:median,meegas-sewana-resort,free cancellation only,11.1,447,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:any,pearl-white-residency-lukshauyana,free cancellation only,11.1,1319,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:any,new-gama-guest,free cancellation only,11.1,273,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:any,wildescape-polonnaruwa,free cancellation only,11.1,1083,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:any,kithmi-resort,free cancellation only,11.1,867,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:any,meegas-sewana-resort,free cancellation only,11.1,507,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:median,pearl-white-residency-lukshauyana,free cancellation only,11.1,1319,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:median,new-gama-guest,free cancellation only,11.1,273,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:median,wildescape-polonnaruwa,free cancellation only,11.1,1083,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:median,kithmi-resort,free cancellation only,11.1,867,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-01-20:median,meegas-sewana-resort,free cancellation only,11.1,507,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:any,pearl-white-residency-lukshauyana,free cancellation only,11.1,1336,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:any,new-gama-guest,free cancellation only,11.1,274,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:any,wildescape-polonnaruwa,free cancellation only,11.1,1076,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:any,kithmi-resort,free cancellation only,11.1,863,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:any,meegas-sewana-resort,free cancellation only,11.1,505,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:median,new-gama-guest,free cancellation only,11.1,274,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:median,wildescape-polonnaruwa,free cancellation only,11.1,1076,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:median,kithmi-resort,free cancellation only,11.1,863,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:median,meegas-sewana-resort,free cancellation only,11.1,505,typical in Sri Lanka,True,False,1
+town:Polonnaruwa:2027-03-10:median,seyara-holiday-resort-polonnaruwa,free cancellation only,11.1,598,typical in Sri Lanka,True,False,1
+town:Ratnapura:2026-12-20:any,terrace-cinnamon-view-ratnapura,free cancellation only,11.1,2182,typical in Sri Lanka,True,False,0
+town:Ratnapura:2026-12-20:any,palabaddala-tea-and-eco-lodge,both,-30.6,-4431,measured at this hotel,True,False,0
+town:Ratnapura:2026-12-20:any,discovery-resort-ratnapura,free cancellation only,11.1,639,typical in Sri Lanka,True,False,0
+town:Ratnapura:2026-12-20:any,grand-silver-ray,free cancellation only,11.1,2051,typical in Sri Lanka,True,False,0
+town:Ratnapura:2026-12-20:any,lux-sapphire-kuruwita1,free cancellation only,11.1,583,typical in Sri Lanka,True,False,0
+town:Ratnapura:2026-12-20:median,palabaddala-tea-and-eco-lodge,both,-30.6,-4431,measured at this hotel,True,False,0
+town:Ratnapura:2026-12-20:median,discovery-resort-ratnapura,free cancellation only,11.1,639,typical in Sri Lanka,True,False,0
+town:Ratnapura:2026-12-20:median,grand-silver-ray,free cancellation only,11.1,2051,typical in Sri Lanka,True,False,0
+town:Ratnapura:2026-12-20:median,lux-sapphire-kuruwita1,free cancellation only,11.1,583,typical in Sri Lanka,True,False,0
+town:Ratnapura:2026-12-20:median,salmanel-resort,free cancellation only,11.1,320,typical in Sri Lanka,True,False,0
+town:Ratnapura:2027-01-20:any,terrace-cinnamon-view-ratnapura,free cancellation only,11.1,2239,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-01-20:any,palabaddala-tea-and-eco-lodge,both,-30.6,-4885,measured at this hotel,True,False,1
+town:Ratnapura:2027-01-20:any,diora,free cancellation only,11.1,682,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-01-20:any,discovery-resort-ratnapura,free cancellation only,11.1,664,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-01-20:any,lux-sapphire-kuruwita1,free cancellation only,11.1,651,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-01-20:median,palabaddala-tea-and-eco-lodge,both,-30.6,-4885,measured at this hotel,True,False,1
+town:Ratnapura:2027-01-20:median,diora,free cancellation only,11.1,682,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-01-20:median,discovery-resort-ratnapura,free cancellation only,11.1,664,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-01-20:median,lux-sapphire-kuruwita1,free cancellation only,11.1,651,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-01-20:median,salmanel-resort,free cancellation only,11.1,369,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-03-10:any,palabaddala-tea-and-eco-lodge,both,-30.6,-4881,measured at this hotel,True,False,1
+town:Ratnapura:2027-03-10:any,terrace-cinnamon-view-ratnapura,free cancellation only,11.1,2218,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-03-10:any,diora,free cancellation only,11.1,680,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-03-10:any,discovery-resort-ratnapura,free cancellation only,11.1,663,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-03-10:any,kalawathi-holiday-inn-rathnapura,free cancellation only,11.1,741,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-03-10:median,palabaddala-tea-and-eco-lodge,both,-30.6,-4881,measured at this hotel,True,False,1
+town:Ratnapura:2027-03-10:median,diora,free cancellation only,11.1,680,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-03-10:median,discovery-resort-ratnapura,free cancellation only,11.1,663,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-03-10:median,kalawathi-holiday-inn-rathnapura,free cancellation only,11.1,741,typical in Sri Lanka,True,False,1
+town:Ratnapura:2027-03-10:median,lux-sapphire-kuruwita1,free cancellation only,11.1,652,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:any,aranya-lake-by-cci,free cancellation only,11.1,2029,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:any,sigiri-liya-rest,free cancellation only,11.1,1039,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:any,sigiriya-on-rock,free cancellation only,11.1,758,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:any,taprova-retreats-sigiriya,free cancellation only,11.1,1903,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:any,lion-see-sigiriya,free cancellation only,11.1,2794,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:median,aranya-lake-by-cci,free cancellation only,11.1,2029,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:median,sigiri-liya-rest,free cancellation only,11.1,1039,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:median,sigiriya-on-rock,free cancellation only,11.1,758,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:median,taprova-retreats-sigiriya,free cancellation only,11.1,1903,typical in Sri Lanka,True,False,1
+town:Sigiriya:2026-12-20:median,royal-rock,free cancellation only,11.1,2415,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:any,aranya-lake-by-cci,free cancellation only,11.1,2115,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:any,sigiri-liya-rest,free cancellation only,11.1,1097,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:any,sigiriya-on-rock,free cancellation only,11.1,844,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:any,taprova-retreats-sigiriya,free cancellation only,11.1,2019,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:any,sigiri-vananthara,both,5.3,1110,measured at this hotel,False,False,1
+town:Sigiriya:2027-01-20:median,aranya-lake-by-cci,free cancellation only,11.1,2115,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:median,sigiri-liya-rest,free cancellation only,11.1,1097,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:median,sigiriya-on-rock,free cancellation only,11.1,844,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:median,taprova-retreats-sigiriya,free cancellation only,11.1,2019,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-01-20:median,sigiri-vananthara,both,5.3,1110,measured at this hotel,False,False,1
+town:Sigiriya:2027-03-10:any,aranya-lake-by-cci,free cancellation only,11.1,2121,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:any,sigiri-liya-rest,free cancellation only,11.1,1092,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:any,sigiriya-on-rock,free cancellation only,11.1,863,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:any,tepraas-sigiriya,free cancellation only,11.1,1395,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:any,taprova-retreats-sigiriya,free cancellation only,11.1,2014,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:median,aranya-lake-by-cci,free cancellation only,11.1,2121,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:median,sigiri-liya-rest,free cancellation only,11.1,1092,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:median,sigiriya-on-rock,free cancellation only,11.1,863,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:median,tepraas-sigiriya,free cancellation only,11.1,1395,typical in Sri Lanka,True,False,1
+town:Sigiriya:2027-03-10:median,taprova-retreats-sigiriya,free cancellation only,11.1,2014,typical in Sri Lanka,True,False,1
+town:Tangalle:2026-12-20:any,samadhi-by-the-venus-project,both,5.3,1896,measured at this hotel,False,False,0
+town:Tangalle:2026-12-20:any,seven-turtles,free cancellation only,11.1,4618,typical for Tangalle,True,False,0
+town:Tangalle:2026-12-20:any,tangalle-villa-tangalle1,free cancellation only,11.1,5429,typical for Tangalle,True,False,0
+town:Tangalle:2026-12-20:any,grand-villa-kalametiya,free cancellation only,11.1,1779,typical for Tangalle,True,False,0
+town:Tangalle:2026-12-20:any,bungalow-by-the-beach,free cancellation only,11.1,3343,typical for Tangalle,True,False,0
+town:Tangalle:2026-12-20:median,samadhi-by-the-venus-project,both,5.3,1896,measured at this hotel,False,False,0
+town:Tangalle:2026-12-20:median,grand-villa-kalametiya,free cancellation only,11.1,1779,typical for Tangalle,True,False,0
+town:Tangalle:2026-12-20:median,bungalow-by-the-beach,free cancellation only,11.1,3343,typical for Tangalle,True,False,0
+town:Tangalle:2026-12-20:median,grand-samudra,free cancellation only,11.1,3633,typical for Tangalle,True,False,0
+town:Tangalle:2026-12-20:median,heavenly-hideaway,free cancellation only,11.1,1678,typical for Tangalle,True,False,0
+town:Tangalle:2027-01-20:any,samadhi-by-the-venus-project,both,5.3,2161,measured at this hotel,False,False,1
+town:Tangalle:2027-01-20:any,tangalle-villa-tangalle1,free cancellation only,11.1,6105,typical for Tangalle,True,False,1
+town:Tangalle:2027-01-20:any,seven-turtles,free cancellation only,11.1,5614,typical for Tangalle,True,False,1
+town:Tangalle:2027-01-20:any,grand-villa-kalametiya,free cancellation only,11.1,1854,typical for Tangalle,True,False,1
+town:Tangalle:2027-01-20:any,grand-samudra,free cancellation only,11.1,3889,typical for Tangalle,True,False,1
+town:Tangalle:2027-01-20:median,grand-villa-kalametiya,free cancellation only,11.1,1854,typical for Tangalle,True,False,1
+town:Tangalle:2027-01-20:median,bungalow-by-the-beach,free cancellation only,11.1,3547,typical for Tangalle,True,False,1
+town:Tangalle:2027-01-20:median,green-parrot,free cancellation only,11.1,2764,typical for Tangalle,True,False,1
+town:Tangalle:2027-01-20:median,heavenly-hideaway,free cancellation only,11.1,1811,typical for Tangalle,True,False,1
+town:Tangalle:2027-01-20:median,goyambokka-guesthouse,free cancellation only,11.1,2002,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:any,samadhi-by-the-venus-project,both,5.3,2135,measured at this hotel,False,False,1
+town:Tangalle:2027-03-10:any,tangalle-villa-tangalle1,free cancellation only,11.1,6209,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:any,arinna-beach-resort,free cancellation only,11.1,3936,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:any,seven-turtles,free cancellation only,11.1,5531,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:any,grand-villa-kalametiya,free cancellation only,11.1,1870,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:median,grand-villa-kalametiya,free cancellation only,11.1,1870,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:median,bungalow-by-the-beach,free cancellation only,11.1,3288,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:median,green-parrot,free cancellation only,11.1,2809,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:median,goyambokka-guesthouse,free cancellation only,11.1,1942,typical for Tangalle,True,False,1
+town:Tangalle:2027-03-10:median,endlessblue-resort-kalametiya,both,5.3,1902,measured at this hotel,False,False,1
+town:Tissamaharama:2026-12-20:any,lisa-homestay-yala,free cancellation only,11.1,563,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2026-12-20:any,yala-vinu-shine-park-amp-safari,both,11.1,373,measured at this hotel,False,False,1
+town:Tissamaharama:2026-12-20:any,ceylon-river-front-tissamaharama1,free cancellation only,11.1,2466,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2026-12-20:any,dearly-holiday-home-and-safari-tissamaharama,free cancellation only,11.1,690,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2026-12-20:any,yala-elegant,free cancellation only,11.1,450,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2026-12-20:median,lisa-homestay-yala,free cancellation only,11.1,563,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2026-12-20:median,yala-vinu-shine-park-amp-safari,both,11.1,373,measured at this hotel,False,False,1
+town:Tissamaharama:2026-12-20:median,dearly-holiday-home-and-safari-tissamaharama,free cancellation only,11.1,690,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2026-12-20:median,yala-elegant,free cancellation only,11.1,450,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2026-12-20:median,river-face-inn,free cancellation only,11.1,952,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-01-20:any,lisa-homestay-yala,free cancellation only,11.1,589,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-01-20:any,yala-vinu-shine-park-amp-safari,both,11.1,472,measured at this hotel,False,False,1
+town:Tissamaharama:2027-01-20:any,ceylon-river-front-tissamaharama1,free cancellation only,11.1,2350,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-01-20:any,dearly-holiday-home-and-safari-tissamaharama,free cancellation only,11.1,740,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-01-20:any,yala-elegant,free cancellation only,11.1,493,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-01-20:median,lisa-homestay-yala,free cancellation only,11.1,589,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-01-20:median,yala-vinu-shine-park-amp-safari,both,11.1,472,measured at this hotel,False,False,1
+town:Tissamaharama:2027-01-20:median,dearly-holiday-home-and-safari-tissamaharama,free cancellation only,11.1,740,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-01-20:median,yala-elegant,free cancellation only,11.1,493,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-01-20:median,river-face-inn,free cancellation only,11.1,964,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-03-10:any,lisa-homestay-yala,free cancellation only,11.1,588,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-03-10:any,yala-vinu-shine-park-amp-safari,both,11.1,468,measured at this hotel,False,False,1
+town:Tissamaharama:2027-03-10:any,ceylon-river-front-tissamaharama1,free cancellation only,11.1,2332,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-03-10:any,dearly-holiday-home-and-safari-tissamaharama,free cancellation only,11.1,742,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-03-10:any,yala-elegant,free cancellation only,11.1,492,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-03-10:median,lisa-homestay-yala,free cancellation only,11.1,588,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-03-10:median,yala-vinu-shine-park-amp-safari,both,11.1,468,measured at this hotel,False,False,1
+town:Tissamaharama:2027-03-10:median,dearly-holiday-home-and-safari-tissamaharama,free cancellation only,11.1,742,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-03-10:median,yala-elegant,free cancellation only,11.1,492,typical for Tissamaharama,True,False,1
+town:Tissamaharama:2027-03-10:median,tissa-wild-heaven,both,11.1,1574,measured at this hotel,False,False,1
+town:Trincomalee:2026-12-20:any,grea-natural-beach,free cancellation only,11.1,686,typical in Sri Lanka,True,False,1
+town:Trincomalee:2026-12-20:any,regina-beach-bungalow,free cancellation only,11.1,1208,typical in Sri Lanka,True,False,1
+town:Trincomalee:2026-12-20:any,diving-nest,free cancellation only,11.1,563,typical for Trincomalee,True,False,1
+town:Trincomalee:2026-12-20:any,aqua-dream-adventures-resort,free cancellation only,11.1,808,typical for Trincomalee,True,False,1
+town:Trincomalee:2026-12-20:any,bluewater-beach-resort,free cancellation only,11.1,959,typical for Trincomalee,True,False,1
+town:Trincomalee:2026-12-20:median,grea-natural-beach,free cancellation only,11.1,686,typical in Sri Lanka,True,False,1
+town:Trincomalee:2026-12-20:median,regina-beach-bungalow,free cancellation only,11.1,1208,typical in Sri Lanka,True,False,1
+town:Trincomalee:2026-12-20:median,diving-nest,free cancellation only,11.1,563,typical for Trincomalee,True,False,1
+town:Trincomalee:2026-12-20:median,aqua-dream-adventures-resort,free cancellation only,11.1,808,typical for Trincomalee,True,False,1
+town:Trincomalee:2026-12-20:median,bluewater-beach-resort,free cancellation only,11.1,959,typical for Trincomalee,True,False,1
+town:Trincomalee:2027-01-20:any,grea-natural-beach,free cancellation only,11.1,743,typical in Sri Lanka,True,False,2
+town:Trincomalee:2027-01-20:any,regina-beach-bungalow,free cancellation only,11.1,1459,typical in Sri Lanka,True,False,2
+town:Trincomalee:2027-01-20:any,diving-nest,free cancellation only,11.1,637,typical for Trincomalee,True,False,2
+town:Trincomalee:2027-01-20:any,aqua-dream-adventures-resort,free cancellation only,11.1,847,typical for Trincomalee,True,False,2
+town:Trincomalee:2027-01-20:any,bluewater-beach-resort,free cancellation only,11.1,1289,typical for Trincomalee,True,False,2
+town:Trincomalee:2027-01-20:median,grea-natural-beach,free cancellation only,11.1,743,typical in Sri Lanka,True,False,2
+town:Trincomalee:2027-01-20:median,regina-beach-bungalow,free cancellation only,11.1,1459,typical in Sri Lanka,True,False,2
+town:Trincomalee:2027-01-20:median,diving-nest,free cancellation only,11.1,637,typical for Trincomalee,True,False,2
+town:Trincomalee:2027-01-20:median,aqua-dream-adventures-resort,free cancellation only,11.1,847,typical for Trincomalee,True,False,2
+town:Trincomalee:2027-01-20:median,bluewater-beach-resort,free cancellation only,11.1,1289,typical for Trincomalee,True,False,2
+town:Trincomalee:2027-03-10:any,grea-natural-beach,free cancellation only,11.1,747,typical in Sri Lanka,True,False,1
+town:Trincomalee:2027-03-10:any,regina-beach-bungalow,free cancellation only,11.1,1740,typical in Sri Lanka,True,False,1
+town:Trincomalee:2027-03-10:any,diving-nest,free cancellation only,11.1,643,typical for Trincomalee,True,False,1
+town:Trincomalee:2027-03-10:any,aqua-dream-adventures-resort,free cancellation only,11.1,863,typical for Trincomalee,True,False,1
+town:Trincomalee:2027-03-10:any,bluewater-beach-resort,free cancellation only,11.1,1285,typical for Trincomalee,True,False,1
+town:Trincomalee:2027-03-10:median,grea-natural-beach,free cancellation only,11.1,747,typical in Sri Lanka,True,False,1
+town:Trincomalee:2027-03-10:median,diving-nest,free cancellation only,11.1,643,typical for Trincomalee,True,False,1
+town:Trincomalee:2027-03-10:median,aqua-dream-adventures-resort,free cancellation only,11.1,863,typical for Trincomalee,True,False,1
+town:Trincomalee:2027-03-10:median,bluewater-beach-resort,free cancellation only,11.1,1285,typical for Trincomalee,True,False,1
+town:Trincomalee:2027-03-10:median,rhythm-beach,free cancellation only,11.1,1200,typical for Trincomalee,True,False,1
+town:Unawatuna:2026-12-20:any,paradiso-unawatuna,free cancellation only,11.1,732,typical for Unawatuna,True,False,0
+town:Unawatuna:2026-12-20:any,fairway-sunset,free cancellation only,11.1,4422,typical for Unawatuna,True,False,0
+town:Unawatuna:2026-12-20:any,kapalia-unawatuna,both,11.1,2181,measured at this hotel,False,False,0
+town:Unawatuna:2026-12-20:any,camellia-unawatuna,both,8.0,342,measured at this hotel,False,False,0
+town:Unawatuna:2026-12-20:any,villa-73-unawatuna,free cancellation only,11.1,2104,typical for Unawatuna,True,False,0
+town:Unawatuna:2026-12-20:median,paradiso-unawatuna,free cancellation only,11.1,732,typical for Unawatuna,True,False,0
+town:Unawatuna:2026-12-20:median,fairway-sunset,free cancellation only,11.1,4422,typical for Unawatuna,True,False,0
+town:Unawatuna:2026-12-20:median,kapalia-unawatuna,both,11.1,2181,measured at this hotel,False,False,0
+town:Unawatuna:2026-12-20:median,camellia-unawatuna,both,8.0,342,measured at this hotel,False,False,0
+town:Unawatuna:2026-12-20:median,villa-73-unawatuna,free cancellation only,11.1,2104,typical for Unawatuna,True,False,0
+town:Unawatuna:2027-01-20:any,villa-73-unawatuna,free cancellation only,11.1,2040,typical for Unawatuna,True,False,1
+town:Unawatuna:2027-01-20:any,paradiso-unawatuna,free cancellation only,11.1,744,typical for Unawatuna,True,False,1
+town:Unawatuna:2027-01-20:any,kapalia-unawatuna,both,11.1,2208,measured at this hotel,False,False,1
+town:Unawatuna:2027-01-20:any,kirala-house-unawatuna,non-refundable only,11.1,2537,typical for Unawatuna,False,False,1
+town:Unawatuna:2027-01-20:any,camellia-unawatuna,both,8.0,358,measured at this hotel,False,False,1
+town:Unawatuna:2027-01-20:median,villa-73-unawatuna,free cancellation only,11.1,2040,typical for Unawatuna,True,False,1
+town:Unawatuna:2027-01-20:median,paradiso-unawatuna,free cancellation only,11.1,744,typical for Unawatuna,True,False,1
+town:Unawatuna:2027-01-20:median,kapalia-unawatuna,both,11.1,2208,measured at this hotel,False,False,1
+town:Unawatuna:2027-01-20:median,kirala-house-unawatuna,non-refundable only,11.1,2537,typical for Unawatuna,False,False,1
+town:Unawatuna:2027-01-20:median,camellia-unawatuna,both,8.0,358,measured at this hotel,False,False,1
+town:Unawatuna:2027-03-10:any,paradiso-unawatuna,free cancellation only,11.1,729,typical for Unawatuna,True,False,1
+town:Unawatuna:2027-03-10:any,kapalia-unawatuna,both,11.1,2193,measured at this hotel,False,False,1
+town:Unawatuna:2027-03-10:any,kirala-house-unawatuna,non-refundable only,11.1,2033,typical for Unawatuna,False,False,1
+town:Unawatuna:2027-03-10:any,villa-73-unawatuna,free cancellation only,11.1,2058,typical for Unawatuna,True,False,1
+town:Unawatuna:2027-03-10:any,camellia-unawatuna,both,8.0,354,measured at this hotel,False,False,1
+town:Unawatuna:2027-03-10:median,paradiso-unawatuna,free cancellation only,11.1,729,typical for Unawatuna,True,False,1
+town:Unawatuna:2027-03-10:median,kapalia-unawatuna,both,11.1,2193,measured at this hotel,False,False,1
+town:Unawatuna:2027-03-10:median,kirala-house-unawatuna,non-refundable only,11.1,2033,typical for Unawatuna,False,False,1
+town:Unawatuna:2027-03-10:median,villa-73-unawatuna,free cancellation only,11.1,2058,typical for Unawatuna,True,False,1
+town:Unawatuna:2027-03-10:median,camellia-unawatuna,both,8.0,354,measured at this hotel,False,False,1
+town:Vavuniya:2026-12-20:any,northway,both,11.1,1019,measured at this hotel,False,False,1
+town:Vavuniya:2026-12-20:any,a-nandi-hotels,free cancellation only,11.1,571,typical in Sri Lanka,True,False,1
+town:Vavuniya:2026-12-20:any,nelly-star,free cancellation only,11.1,1265,typical in Sri Lanka,True,False,1
+town:Vavuniya:2026-12-20:median,northway,both,11.1,1019,measured at this hotel,False,False,1
+town:Vavuniya:2026-12-20:median,a-nandi-hotels,free cancellation only,11.1,571,typical in Sri Lanka,True,False,1
+town:Vavuniya:2027-01-20:any,northway,both,11.1,1066,measured at this hotel,False,False,1
+town:Vavuniya:2027-01-20:any,a-nandi-hotels,free cancellation only,11.1,625,typical in Sri Lanka,True,False,1
+town:Vavuniya:2027-01-20:any,nelly-star,free cancellation only,11.1,1335,typical in Sri Lanka,True,False,1
+town:Vavuniya:2027-01-20:median,northway,both,11.1,1066,measured at this hotel,False,False,1
+town:Vavuniya:2027-01-20:median,a-nandi-hotels,free cancellation only,11.1,625,typical in Sri Lanka,True,False,1
+town:Vavuniya:2027-03-10:any,northway,both,11.1,1054,measured at this hotel,False,False,1
+town:Vavuniya:2027-03-10:any,a-nandi-hotels,free cancellation only,11.1,631,typical in Sri Lanka,True,False,1
+town:Vavuniya:2027-03-10:any,nelly-star,free cancellation only,11.1,1332,typical in Sri Lanka,True,False,1
+town:Vavuniya:2027-03-10:median,northway,both,11.1,1054,measured at this hotel,False,False,1
+town:Vavuniya:2027-03-10:median,a-nandi-hotels,free cancellation only,11.1,631,typical in Sri Lanka,True,False,1
+town:Wadduwa:2026-12-20:any,serendib-inn,free cancellation only,11.1,592,typical in Sri Lanka,True,False,0
+town:Wadduwa:2026-12-20:any,the-blue-water,both,16.8,11755,measured at this hotel,False,False,0
+town:Wadduwa:2026-12-20:any,lake-freedom,free cancellation only,11.1,533,typical in Sri Lanka,True,False,0
+town:Wadduwa:2026-12-20:any,blue-beach,free cancellation only,11.1,1712,typical in Sri Lanka,True,False,0
+town:Wadduwa:2026-12-20:any,rukgaha-lake-side-resort,free cancellation only,11.1,1249,typical in Sri Lanka,True,False,0
+town:Wadduwa:2026-12-20:median,serendib-inn,free cancellation only,11.1,592,typical in Sri Lanka,True,False,0
+town:Wadduwa:2026-12-20:median,lake-freedom,free cancellation only,11.1,533,typical in Sri Lanka,True,False,0
+town:Wadduwa:2026-12-20:median,blue-beach,free cancellation only,11.1,1712,typical in Sri Lanka,True,False,0
+town:Wadduwa:2026-12-20:median,rukgaha-lake-side-resort,free cancellation only,11.1,1249,typical in Sri Lanka,True,False,0
+town:Wadduwa:2026-12-20:median,blue-spring-wadduwa-wadduwa2,free cancellation only,11.1,1456,typical in Sri Lanka,True,False,0
+town:Wadduwa:2027-01-20:any,serendib-inn,free cancellation only,11.1,607,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-01-20:any,the-blue-water,both,16.8,13553,measured at this hotel,False,False,1
+town:Wadduwa:2027-01-20:any,lake-freedom,free cancellation only,11.1,548,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-01-20:any,blue-beach,free cancellation only,11.1,1399,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-01-20:any,rukgaha-lake-side-resort,free cancellation only,11.1,1254,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-01-20:median,serendib-inn,free cancellation only,11.1,607,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-01-20:median,lake-freedom,free cancellation only,11.1,548,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-01-20:median,blue-beach,free cancellation only,11.1,1399,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-01-20:median,rukgaha-lake-side-resort,free cancellation only,11.1,1254,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-01-20:median,blue-spring-wadduwa-wadduwa2,free cancellation only,11.1,1662,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:any,serendib-inn,free cancellation only,11.1,602,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:any,the-blue-water,both,16.8,10441,measured at this hotel,False,False,1
+town:Wadduwa:2027-03-10:any,lake-freedom,free cancellation only,11.1,550,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:any,blue-beach,free cancellation only,11.1,1385,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:any,rukgaha-lake-side-resort,free cancellation only,11.1,1250,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:median,serendib-inn,free cancellation only,11.1,602,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:median,lake-freedom,free cancellation only,11.1,550,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:median,blue-beach,free cancellation only,11.1,1385,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:median,rukgaha-lake-side-resort,free cancellation only,11.1,1250,typical in Sri Lanka,True,False,1
+town:Wadduwa:2027-03-10:median,blue-spring-wadduwa-wadduwa2,free cancellation only,11.1,1670,typical in Sri Lanka,True,False,1
+town:Weligama:2026-12-20:any,tinara-river-inn-waligama,free cancellation only,11.1,843,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:any,lavish-weligama,free cancellation only,11.1,1442,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:any,aqualuna-weligama,free cancellation only,11.1,2532,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:any,bnb-by-month,free cancellation only,11.1,1242,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:any,sky-heven,free cancellation only,11.1,601,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:median,tinara-river-inn-waligama,free cancellation only,11.1,843,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:median,lavish-weligama,free cancellation only,11.1,1442,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:median,aqualuna-weligama,free cancellation only,11.1,2532,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:median,bnb-by-month,free cancellation only,11.1,1242,typical for Weligama,True,False,0
+town:Weligama:2026-12-20:median,sky-heven,free cancellation only,11.1,601,typical for Weligama,True,False,0
+town:Weligama:2027-01-20:any,tinara-river-inn-waligama,free cancellation only,11.1,960,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:any,lavish-weligama,free cancellation only,11.1,1498,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:any,aqualuna-weligama,free cancellation only,11.1,2714,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:any,bnb-by-month,free cancellation only,11.1,1282,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:any,sky-heven,free cancellation only,11.1,641,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:median,tinara-river-inn-waligama,free cancellation only,11.1,960,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:median,lavish-weligama,free cancellation only,11.1,1498,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:median,aqualuna-weligama,free cancellation only,11.1,2714,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:median,bnb-by-month,free cancellation only,11.1,1282,typical for Weligama,True,False,1
+town:Weligama:2027-01-20:median,sky-heven,free cancellation only,11.1,641,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:any,tinara-river-inn-waligama,free cancellation only,11.1,929,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:any,lavish-weligama,free cancellation only,11.1,1478,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:any,bnb-by-month,free cancellation only,11.1,1126,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:any,sky-heven,free cancellation only,11.1,633,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:any,rise,free cancellation only,11.1,1381,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:median,tinara-river-inn-waligama,free cancellation only,11.1,929,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:median,lavish-weligama,free cancellation only,11.1,1478,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:median,bnb-by-month,free cancellation only,11.1,1126,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:median,sky-heven,free cancellation only,11.1,633,typical for Weligama,True,False,1
+town:Weligama:2027-03-10:median,rise,free cancellation only,11.1,1381,typical for Weligama,True,False,1
+sentence:T01,ella-solara-heaven-ella,free cancellation only,11.1,884,typical for Ella,True,False,3
+sentence:T01,new-uduwara-guest,free cancellation only,11.1,572,typical in Sri Lanka,True,False,3
+sentence:T01,green-cage-ella1,free cancellation only,11.1,972,typical for Ella,True,False,3
+sentence:T01,summer-villa-ella3,both,17.3,1951,measured at this hotel,True,False,3
+sentence:T01,bhanuka-hevan-place,free cancellation only,11.1,981,typical for Ella,True,False,3
+sentence:T02,shandaru-blue-bentota-bentota,both,13.6,8397,measured at this hotel,False,False,1
+sentence:T02,sea-rock-villa,free cancellation only,11.1,6208,typical for Bentota,True,False,1
+sentence:T02,paradise-road-the-villa-bentota,both,17.0,18042,measured at this hotel,False,False,1
+sentence:T02,oasey-beach,unknown,11.1,1919,typical for Bentota,False,False,1
+sentence:T02,sama-retreats-kosgoda,non-refundable only,11.1,16803,typical for Bentota,False,False,1
+sentence:T03,arken-lanka,free cancellation only,11.1,561,typical for Galle,True,False,1
+sentence:T04,sunset-hill-resort,both,11.1,6737,measured at this hotel,False,False,1
+sentence:T04,elegant,free cancellation only,6.3,4387,typical for Kandy,True,False,1
+sentence:T04,the-radh,both,11.1,12410,measured at this hotel,False,False,1
+sentence:T04,the-golden-crown,both,-4.1,-4546,measured at this hotel,True,False,1
+sentence:T04,the-kandyan-villa,free cancellation only,6.3,3890,typical for Kandy,True,False,1
+sentence:T05,the-lilly-apartment,free cancellation only,9.7,801,typical for Hikkaduwa,True,False,1
+sentence:T05,rominrich,free cancellation only,9.7,867,typical for Hikkaduwa,True,False,1
+sentence:T05,kavana-resort-and-villa,unknown,9.7,801,typical for Hikkaduwa,False,False,1
+sentence:T05,ritas,free cancellation only,9.7,750,typical for Hikkaduwa,True,False,1
+sentence:T06,the-westbury,free cancellation only,8.7,4881,typical for Nuwara Eliya,True,False,1
+sentence:T06,araliya-green-hills,free cancellation only,8.7,3066,typical for Nuwara Eliya,True,False,1
+sentence:T06,glendower,free cancellation only,8.7,2412,typical for Nuwara Eliya,True,False,1
+sentence:T06,travellers-nest-inn,free cancellation only,8.7,688,typical for Nuwara Eliya,True,False,1
+sentence:T06,tea-bush,free cancellation only,8.7,1500,typical for Nuwara Eliya,True,False,1
+sentence:T07,golden-beach-amp-restaurant,free cancellation only,11.1,1243,typical for Trincomalee,True,False,2
+sentence:T07,mrd-beach,free cancellation only,11.1,1859,typical for Trincomalee,True,False,2
+sentence:T07,shivas-beach-resort,free cancellation only,11.1,2371,typical for Trincomalee,True,False,2
+sentence:T07,hills-beach,free cancellation only,11.1,925,typical for Trincomalee,True,False,2
+sentence:T07,eastern-pearl-resort-amp-restaurant-nilaveli,free cancellation only,11.1,1257,typical for Trincomalee,True,False,2
+sentence:T08,pearl-dambulla,free cancellation only,11.1,479,typical for Dambulla,True,False,1
+sentence:T08,sigora-retreat,free cancellation only,11.1,459,typical for Dambulla,True,False,1
+sentence:T09,bts-resort,free cancellation only,11.1,1218,typical in Sri Lanka,True,False,1
+sentence:T09,sky-forest,free cancellation only,11.1,917,typical in Sri Lanka,True,False,1
+sentence:T09,the-ima-reserve-habarana,free cancellation only,11.1,1828,typical in Sri Lanka,True,False,1
+sentence:T09,a4-by-gabaa,free cancellation only,11.1,1558,typical in Sri Lanka,True,False,1
+sentence:T09,cinnamon-eye,free cancellation only,11.1,463,typical in Sri Lanka,True,False,1
+sentence:T10,wonder-stay,free cancellation only,11.1,663,typical in Sri Lanka,True,False,1
+sentence:T10,thishalan,non-refundable only,11.1,826,typical in Sri Lanka,False,False,1
+sentence:T10,the-thinnai,free cancellation only,11.1,4063,typical in Sri Lanka,True,False,1
+sentence:T10,alpsvilla,free cancellation only,11.1,713,typical in Sri Lanka,True,False,1
+sentence:T10,jaffna-palace,free cancellation only,11.1,1434,typical in Sri Lanka,True,False,1
+sentence:T11,dutch-canel-retreat-boutique-villa-eith-free-airport-pickup,free cancellation only,11.1,1771,typical for Negombo,True,False,2
+sentence:T11,transylvania-negombo,free cancellation only,11.1,1378,typical for Negombo,True,False,2
+sentence:T11,skylurk-transit-negombo,both,11.1,813,measured at this hotel,True,False,2
+sentence:T11,leisureo-and-spa-negombo,both,-22.2,-4623,measured at this hotel,True,False,2
+sentence:T11,negombo-new-queen-39-s-palace,free cancellation only,11.1,1206,typical for Negombo,True,False,2
+sentence:T12,glory-rajarata-lakeside-resort,free cancellation only,11.1,1671,typical for Anuradhapura,True,False,2
+sentence:T12,sorriso-amp-restaurant,free cancellation only,11.1,1696,typical for Anuradhapura,True,False,2
+sentence:T12,lake-wave,free cancellation only,11.1,1857,typical for Anuradhapura,True,False,2
+sentence:T12,villa-delorenta,both,5.9,747,measured at this hotel,True,False,2
+sentence:T12,grand-villa-anuradhapura,both,11.1,1126,typical for Anuradhapura,True,False,2
+sentence:T13,dolphinchilling,free cancellation only,11.1,118,typical for Kalpitiya,True,False,1
+sentence:T13,kite-surfing-lanka,free cancellation only,11.1,1535,typical for Kalpitiya,True,False,1
+sentence:T13,kitelantis,both,11.1,1978,measured at this hotel,False,False,1
+sentence:T13,ommesha-beach,free cancellation only,11.1,2003,typical for Kalpitiya,True,False,1
+sentence:T13,hiru-beach-resort,free cancellation only,11.1,1822,typical for Kalpitiya,True,False,1
+sentence:T14,berghause-bungalow,unknown,11.1,1403,typical for Ella,False,False,1
+sentence:T14,winwood-ella,free cancellation only,11.1,1657,typical for Ella,True,False,1
+sentence:T14,green-cottage-ella,both,0.0,0,measured at this hotel,True,False,1
+sentence:T14,oak-ray-la-ella-breeze,free cancellation only,11.1,3714,typical for Ella,True,False,1
+sentence:T14,city-grand,free cancellation only,11.1,1115,typical for Ella,True,False,1
+sentence:T15,summora,free cancellation only,11.1,927,typical in Sri Lanka,True,False,1
+sentence:T15,mountain-village-amp-bar,free cancellation only,11.1,2335,typical in Sri Lanka,True,False,1
+sentence:T15,sankara-resort-by-rajanewa,free cancellation only,11.1,981,typical in Sri Lanka,True,False,1
+sentence:T16,radisson-collection-resort-galle,both,1.8,2696,measured at this hotel,True,False,1
+sentence:T16,rock-fort-beach-resort-unawatuna1,free cancellation only,11.1,5609,typical for Unawatuna,True,False,1
+sentence:T16,angel-beach-unawatuna,free cancellation only,11.1,13006,typical for Unawatuna,True,False,1
+sentence:T16,selenya,free cancellation only,11.1,17340,typical for Unawatuna,True,False,1
+sentence:T16,water-gate-resort-amp-spa,free cancellation only,11.1,5593,typical for Unawatuna,True,False,1
+sentence:T17,vivid-colombo,both,22.2,2087,measured at this hotel,False,False,1
+sentence:T17,kings-colombo2,free cancellation only,11.1,836,typical for Colombo,True,False,1
+sentence:T17,lafala-amp-service-apartment,free cancellation only,17.6,1417,typical for Mount Lavinia,True,False,1
+sentence:T17,four-petals-inn,free cancellation only,17.6,1459,typical for Mount Lavinia,False,True,1
+sentence:T17,green-palace-inn,free cancellation only,17.6,1033,typical for Mount Lavinia,True,False,1
+sentence:T19,elegant,free cancellation only,6.3,1309,typical for Kandy,True,False,1
+sentence:T19,sunset-hill-resort,both,11.1,2185,measured at this hotel,False,False,1
+sentence:T19,juliyanvilla,both,11.1,706,measured at this hotel,False,False,1
+sentence:T19,mount-randholee-resorts-amp-spa,free cancellation only,6.3,1239,typical for Kandy,True,False,1
+sentence:T19,earthbound-residence,free cancellation only,6.3,744,typical for Kandy,True,False,1
+sentence:T20,amberhouse,free cancellation only,11.1,2766,typical for Bentota,True,False,2
+sentence:T20,lagoon-bentota-resort,non-refundable only,11.1,2653,typical for Bentota,True,False,2
+sentence:T20,southern-blue-sapphire,free cancellation only,11.1,3864,typical for Bentota,True,False,2
+sentence:T20,bentota-luxe,free cancellation only,11.1,1634,typical for Bentota,True,False,2
+sentence:T20,dutch-gate-aluthgama,both,11.1,3117,measured at this hotel,True,False,2
+sentence:H01,juliyanvilla,both,11.1,761,measured at this hotel,True,False,2
+sentence:H01,galaxy,free cancellation only,6.3,538,typical for Kandy,True,False,2
+sentence:H01,queens-mount,free cancellation only,6.3,504,typical for Kandy,True,False,2
+sentence:H01,kandy-leisure-point-kandy,free cancellation only,6.3,530,typical for Kandy,True,False,2
+sentence:H01,bed-station-210,free cancellation only,6.3,542,typical for Kandy,True,False,2
+sentence:H02,winsanda-bungalow-nuwara-eliya,free cancellation only,8.7,3181,typical for Nuwara Eliya,True,False,2
+sentence:H02,araliya-green-city,free cancellation only,8.7,8325,typical for Nuwara Eliya,True,False,2
+sentence:H02,the-grand,both,8.7,10357,typical for Nuwara Eliya,True,False,2
+sentence:H02,the-blackpool,free cancellation only,8.7,13484,typical for Nuwara Eliya,True,False,2
+sentence:H02,the-high-garden,both,-23.6,-20350,measured at this hotel,True,False,2
+sentence:H03,mermaid-inn,free cancellation only,5.6,475,typical for Mirissa,True,False,1
+sentence:H03,sky-garden-gust-house,free cancellation only,5.6,546,typical for Mirissa,True,False,1
+sentence:H03,pearl-resort-mirissa,both,4.2,321,measured at this hotel,False,False,1
+sentence:H03,coastal-retreat-mirissa,free cancellation only,5.6,660,typical for Mirissa,True,False,1
+sentence:H03,niira,free cancellation only,5.6,6154,typical for Mirissa,True,False,1
+sentence:H04,crimple-cottage-by-ceylon-rare-finds,free cancellation only,8.7,968,typical for Nuwara Eliya,True,False,1
+sentence:H04,fort-windshire,free cancellation only,8.7,1902,typical for Nuwara Eliya,True,False,1
+sentence:H04,winsanda-bungalow-nuwara-eliya,free cancellation only,8.7,1997,typical for Nuwara Eliya,True,False,1
+sentence:H04,glenfall-guset,both,11.1,588,measured at this hotel,False,False,1
+sentence:H04,the-westbury,free cancellation only,8.7,4837,typical for Nuwara Eliya,True,False,1
+sentence:H05,lion-see-sigiriya,free cancellation only,11.1,1928,typical in Sri Lanka,True,False,2
+sentence:H05,aranya-lake-by-cci,free cancellation only,11.1,2161,typical in Sri Lanka,True,False,2
+sentence:H05,royal-rock,free cancellation only,11.1,2203,typical in Sri Lanka,True,False,2
+sentence:H05,ivory-garden-resort-sigiriya-sigiriya,free cancellation only,11.1,2475,typical in Sri Lanka,True,False,2
+sentence:H05,cassandra-culture-resort,free cancellation only,11.1,2332,typical in Sri Lanka,True,False,2
+sentence:H06,berghause-bungalow,unknown,11.1,1403,typical for Ella,False,False,1
+sentence:H06,nine-arch-holiday-resort,free cancellation only,11.1,1047,typical for Ella,True,False,1
+sentence:H06,new-uduwara-guest,free cancellation only,11.1,373,typical in Sri Lanka,True,False,1
+sentence:H06,hostal-tree-house,free cancellation only,11.1,557,typical for Ella,True,False,1
+sentence:H06,kithal-ella-station-resort,free cancellation only,11.1,1031,typical for Ella,True,False,1
+sentence:H07,ginganga-lodge,free cancellation only,11.1,4502,typical for Galle,True,False,1
+sentence:H07,olinda-galle,free cancellation only,11.1,3842,typical for Galle,True,False,1
+sentence:H07,fairway-sunset,free cancellation only,11.1,4579,typical for Unawatuna,True,False,1
+sentence:H07,ceylon-olive,free cancellation only,11.1,6849,typical for Galle,True,False,1
+sentence:H07,yara-galle-frot-galle,free cancellation only,11.1,4616,typical for Galle,True,False,1
+sentence:H08,lagoon-bentota-resort,non-refundable only,11.1,2545,typical for Bentota,False,False,1
+sentence:H08,southern-star,free cancellation only,11.1,1940,typical for Bentota,True,False,1
+sentence:H08,janus-paradise-rest-induruwa,free cancellation only,11.1,2380,typical for Bentota,True,False,1
+sentence:H08,wunderbar,free cancellation only,11.1,3565,typical for Bentota,True,False,1
+sentence:H08,oasey-beach,unknown,11.1,1895,typical for Bentota,False,False,1
+sentence:H09,wonder-stay,free cancellation only,11.1,1409,typical in Sri Lanka,True,False,2
+sentence:H09,thishalan,non-refundable only,11.1,1461,typical in Sri Lanka,True,False,2
+sentence:H09,alpsvilla,free cancellation only,11.1,1500,typical in Sri Lanka,True,False,2
+sentence:H09,brinthavanam-days-inn,free cancellation only,11.1,984,typical in Sri Lanka,True,False,2
+sentence:H09,uk-villa,free cancellation only,11.1,892,typical in Sri Lanka,True,False,2
+sentence:H10,sunset-hill-resort,both,11.1,4340,measured at this hotel,True,False,2
+sentence:H10,elegant,free cancellation only,6.3,3074,typical for Kandy,True,False,2
+sentence:H10,the-kandy-downtown-katugastota1,free cancellation only,6.3,594,typical for Kandy,True,False,2
+sentence:H10,juliyanvilla,both,11.1,1090,measured at this hotel,True,False,2
+sentence:H10,hanthana-breeze-bungalow-kandy,free cancellation only,6.3,570,typical for Kandy,True,False,2
+sentence:H11,mila-guest-house,free cancellation only,11.1,784,typical for Arugam Bay,True,False,0
+sentence:H11,ulla-arugam-bay,free cancellation only,11.1,747,typical for Arugam Bay,True,False,0
+sentence:H11,luna-mara,free cancellation only,11.1,471,typical for Arugam Bay,True,False,0
+sentence:H11,fs-amp-villa,free cancellation only,11.1,406,typical for Arugam Bay,True,False,0
+sentence:H11,chill-out-lounge,free cancellation only,11.1,499,typical for Arugam Bay,True,False,0
+sentence:H12,blu-ora-resort-mirissa,free cancellation only,5.6,678,typical for Mirissa,True,False,1
+sentence:H12,mermaid-inn,free cancellation only,5.6,463,typical for Mirissa,True,False,1
+sentence:H12,soul-of-ceylon-mirissa,free cancellation only,5.6,370,typical for Mirissa,True,False,1
+sentence:H12,diamond-retreat,free cancellation only,5.6,419,typical for Mirissa,True,False,1
+sentence:H12,moon-bay-mirissa,free cancellation only,5.6,315,typical for Mirissa,True,False,1
+sentence:H13,ceylon-river-front-tissamaharama1,free cancellation only,11.1,2550,typical for Tissamaharama,True,False,1
+sentence:H13,river-face-inn,free cancellation only,11.1,957,typical for Tissamaharama,True,False,1
+sentence:H13,tissa-wild-heaven,both,11.1,1573,measured at this hotel,False,False,1
+sentence:H13,owin-rose-tissamaharama,free cancellation only,11.1,832,typical for Tissamaharama,True,False,1
+sentence:H13,la-safari-inn-tissamaharama,free cancellation only,11.1,639,typical for Tissamaharama,True,False,1
+sentence:H14,new-uduwara-guest,free cancellation only,11.1,385,typical in Sri Lanka,True,False,2
+sentence:H14,hostal-tree-house,free cancellation only,11.1,613,typical for Ella,True,False,2
+sentence:H14,happy-laugh-ella,free cancellation only,11.1,671,typical for Ella,True,False,2
+sentence:H14,queen-of-nature-palace,free cancellation only,11.1,856,typical for Ella,True,False,2
+sentence:H14,ella-solara-heaven-ella,free cancellation only,11.1,814,typical for Ella,True,False,2
+sentence:H15,sigora-retreat,free cancellation only,11.1,868,typical for Dambulla,True,False,1
+sentence:H16,grea-natural-beach,free cancellation only,11.1,854,typical in Sri Lanka,True,False,1
+sentence:H16,diving-nest,free cancellation only,11.1,689,typical for Trincomalee,True,False,1
+sentence:H16,rhythm-beach,free cancellation only,11.1,1634,typical for Trincomalee,True,False,1
+sentence:H16,diving-club-beach-resort,both,11.1,920,measured at this hotel,False,False,1
+sentence:H16,aathi-beach-resort-uppuveli-trincomalee,free cancellation only,11.1,4026,typical for Trincomalee,True,False,1
+sentence:H17,samadhi-by-the-venus-project,both,5.3,2174,measured at this hotel,False,False,1
+sentence:H17,seven-turtles,free cancellation only,11.1,5523,typical for Tangalle,True,False,1
+sentence:H17,bungalow-by-the-beach,free cancellation only,11.1,3547,typical for Tangalle,True,False,1
+sentence:H17,lanka-beach-bungalows,free cancellation only,11.1,5110,typical for Tangalle,True,False,1
+sentence:H17,green-parrot,free cancellation only,11.1,2737,typical for Tangalle,True,False,1
+sentence:H18,ginganga-lodge,free cancellation only,11.1,4424,typical for Galle,True,False,1
+sentence:H18,olinda-galle,free cancellation only,11.1,3813,typical for Galle,True,False,1
+sentence:H18,fairway-sunset,free cancellation only,11.1,4857,typical for Unawatuna,True,False,1
+sentence:H18,ceylon-olive,free cancellation only,11.1,6699,typical for Galle,True,False,1
+sentence:H18,yara-galle-frot-galle,free cancellation only,11.1,4635,typical for Galle,True,False,1
+sentence:H19,royal-avenue-katugastota,free cancellation only,6.3,997,typical for Kandy,True,False,1
+sentence:H19,galaxy,free cancellation only,6.3,504,typical for Kandy,True,False,1
+sentence:H19,kandy-myst-by-cinnamon,free cancellation only,6.3,1589,typical for Kandy,True,False,1
+sentence:H19,the-golden-crown,both,-4.1,-1853,measured at this hotel,True,False,1
+sentence:H19,fox-kandy-by-fox-resorts,both,7.0,2206,measured at this hotel,False,False,1
+sentence:H20,aayu-lagoon-negombo,free cancellation only,11.1,1404,typical for Katunayake,False,True,1
+sentence:H20,transylvania-negombo,free cancellation only,11.1,1318,typical for Negombo,False,True,1
+sentence:H20,skylurk-transit-negombo,both,11.1,775,measured at this hotel,False,False,1
+sentence:H20,negombo-new-queen-39-s-palace,free cancellation only,11.1,1156,typical for Negombo,True,False,1
+sentence:H20,ryan-guest-house,non-refundable only,11.1,660,typical for Negombo,False,False,1
+sentence:H21,hidden-villa,free cancellation only,9.7,1013,typical for Hikkaduwa,False,True,1
+sentence:H21,riff-hikkaduwa,non-refundable only,9.7,5723,typical for Hikkaduwa,False,False,1
+sentence:H21,suite-lanka,both,20.5,7316,measured at this hotel,False,False,1
+sentence:H21,azzurra-hikkaduwa,free cancellation only,9.7,1116,typical for Hikkaduwa,True,False,1
+sentence:H21,tantalize-beach,free cancellation only,9.7,2447,typical for Hikkaduwa,True,False,1
+sentence:H22,old-bridge-riverside-kitulgala1,free cancellation only,11.1,797,typical in Sri Lanka,False,True,1
+sentence:H22,kit-cot-resort,free cancellation only,11.1,598,typical in Sri Lanka,True,False,1
+sentence:H22,ever-top-resort-kithulgala-kitulgala,both,11.1,515,measured at this hotel,False,False,1
+sentence:H22,carmel-hill-resort,free cancellation only,11.1,797,typical in Sri Lanka,True,False,1
+sentence:H22,38-guest-house,both,11.1,432,measured at this hotel,False,False,1
+sentence:H23,marino-beach-colombo,free cancellation only,11.1,3205,typical for Colombo,True,False,1
+sentence:H23,vivid-colombo,both,22.2,2038,measured at this hotel,False,False,1
+sentence:H23,seilan,both,11.1,1948,measured at this hotel,False,False,1
+sentence:H23,park-street-suites-colombo-colombo,both,5.3,1253,measured at this hotel,False,False,1
+sentence:H23,silvikris-villas,free cancellation only,17.6,1585,typical for Mount Lavinia,True,False,1
+sentence:H25,outpost-weligama,non-refundable only,11.1,1667,typical for Weligama,False,False,1
+sentence:H25,lucky-monkey-inn-and-restaurant,free cancellation only,11.1,1572,typical for Weligama,True,False,1
+sentence:H25,denella-weligama-weligama,both,11.1,1608,typical for Weligama,False,False,1
+sentence:H25,komorebi-weligama,both,11.1,2160,measured at this hotel,False,False,1
+sentence:H25,florance-nice-weligama,free cancellation only,11.1,1176,typical for Weligama,True,False,1
+sentence:H26,elegant,free cancellation only,6.3,1530,typical for Kandy,True,False,1
+sentence:H26,sunset-hill-resort,both,11.1,2472,measured at this hotel,False,False,1
+sentence:H26,kandy-tower-kandy1,free cancellation only,6.3,283,typical for Kandy,True,False,1
+sentence:H26,juliyanvilla,both,11.1,748,measured at this hotel,False,False,1
+sentence:H26,mount-randholee-resorts-amp-spa,free cancellation only,6.3,1307,typical for Kandy,True,False,1

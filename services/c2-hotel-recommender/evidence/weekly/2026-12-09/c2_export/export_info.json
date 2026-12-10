@@ -1,0 +1,38 @@
+{
+  "complete": true,
+  "name": "2026-12-09",
+  "data_version": "weekly",
+  "model_learned_up_to": "2026-12-06",
+  "model_choice": "new 25.25% vs old 27.29% on this week's unseen-hotel rows",
+  "model_trained_on": {
+    "rows": 88709,
+    "hotels": 2553,
+    "first_scrape_day": "2026-11-20",
+    "last_scrape_day": "2026-12-06"
+  },
+  "test_result": {
+    "typical error %": 25.25,
+    "within 20 %": 40.3,
+    "within 30 %": 57.4,
+    "MAE (LKR)": 12077,
+    "R2": 0.762,
+    "rows": 7428,
+    "tested_on": "prices of unseen hotels collected after 2026-11-29 up to 2026-12-06"
+  },
+  "prices": 70900,
+  "hotels": 3228,
+  "prices_rule": "check-in days from 2026-11-11 on; per hotel one check-in day per week (collected most recently), the newest price of each guest type",
+  "first_scrape_day": "2026-11-20",
+  "last_scrape_day": "2026-12-09",
+  "prices_collected": "20 November 2026 - 9 December 2026",
+  "fair_price_typical_error_pct": {
+    "test_hotels": 26.5,
+    "training_hotels_cross_validation": 28.37,
+    "prices_after_the_cutoff": 26.8
+  },
+  "cross_validation_folds": 5,
+  "inputs_missing_from_tables": [],
+  "check_max_difference_pct": 0.0,
+  "exported": "2026-12-09 10:47",
+  "minutes": 8.3
+}

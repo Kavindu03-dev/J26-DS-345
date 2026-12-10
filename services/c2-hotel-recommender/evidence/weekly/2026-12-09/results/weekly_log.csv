@@ -1,0 +1,4 @@
+day,rows_total,hotels_total,old_model_learned_up_to,new_rows,old_unseen_hotels_rows,old_unseen_hotels_error_pct,old_unseen_hotels_within_30_pct,old_known_hotels_rows,old_known_hotels_error_pct,old_known_hotels_within_30_pct,new_model_train_rows,new_model_train_hotels,train_minutes,new_unseen_hotels_error_pct,kept,reason
+2026-11-26,50366,2581,2026-11-23,21751,4652,29.11,51.0,17099,16.99,75.9,39681,2051,0.6,29.08,new,new 29.08% vs old 29.11% on this week's unseen-hotel rows
+2026-11-29,76898,2928,2026-11-26,26258,5533,29.27,51.1,20725,11.92,83.7,60613,2332,1.1,28.08,new,new 28.08% vs old 29.27% on this week's unseen-hotel rows
+2026-12-06,112429,3207,2026-11-29,35501,7428,27.29,54.1,28073,10.37,87.3,88709,2553,1.6,25.25,new,new 25.25% vs old 27.29% on this week's unseen-hotel rows

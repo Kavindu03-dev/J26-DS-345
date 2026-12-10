@@ -90,6 +90,8 @@ def test_output_for_component_3(data):
     result = recommend(req, top_k=3, data=data)
     no_consent = to_c3(req, result, health_consent=False)
     assert no_consent["health"] == {"consent_given": False}             # health needs not sent
+    # the tourist's own trip, passed on unchanged (C3 plans the trip, not C2)
+    assert "trip" not in no_consent and no_consent["tourist_trip_details"] == req["trip"]
     yes = to_c3(req, result, health_consent=True)
     assert yes["health"]["needs"] == ["heart"]
     h = yes["recommended_hotels"][0]
