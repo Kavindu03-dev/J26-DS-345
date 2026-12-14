@@ -8,3 +8,4 @@ requests>=2.31
 ortools>=9.8
 geopandas>=0.14
 shapely>=2.0
+pyproj>=3.4

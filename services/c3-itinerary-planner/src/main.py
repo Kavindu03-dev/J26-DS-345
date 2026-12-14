@@ -1,5 +1,5 @@
 from pathlib import Path
-from datetime import date
+from datetime import date, timedelta
 
 import json
 import hashlib
@@ -21,7 +21,9 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .adapters.c2_adapter import adapt_c2_handoff, adapt_c2_to_c3
 from .c4_contract import StructuredItineraryRequest, internal_plan_payload
+from .data.place_catalogue import load_place_catalogue
 from .journey_type import determine_journey_type
+from .optimization.multi_destination import plan_provisional_multi_destination
 
 
 # ============================================================
@@ -71,6 +73,10 @@ RESTAURANT_FILE = (
 )
 
 ROUTE_FOLDER = PROJECT_ROOT / "Data" / "processed" / "route_geometries"
+POI_SCORE_FILE = PROJECT_ROOT / "Data" / "processed" / "poi_preference_scores.csv"
+DESTINATION_MASTER_FILE = PROJECT_ROOT / "Data" / "processed" / "destination_master_road_access.csv"
+PLACE_CATALOGUE_FILE = Path(os.environ.get("C3_PLACE_CATALOGUE", PROJECT_ROOT / "Data" / "reference" / "sl_place_catalogue.csv"))
+OSRM_BASE_URL = os.environ.get("OSRM_URL", "http://127.0.0.1:5000")
 LOGGER = logging.getLogger(__name__)
 
 
@@ -308,6 +314,10 @@ class TripInput(BaseModel):
     daily_locations: list[DailyLocationInput] | None = None
 
     spatial_temporal_constraints: bool = False
+
+    independent_days: bool = False
+
+    optimizer_solve_seconds: int = Field(default=10, ge=1, le=60)
 
     @field_validator(
         "travel_mode"
@@ -1018,13 +1028,49 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
             "message": decision.reason,
             "required_information": [decision.reason],
         }
-    if decision.journey_type not in {"fixed_base_multi_day", "single_day"}:
+    multi_destination_plan = None
+    if decision.journey_type == "multi_destination":
+        try:
+            catalogue = load_place_catalogue(PLACE_CATALOGUE_FILE)
+        except (OSError, ValueError) as error:
+            return {"schema_version": request.schema_version, "status": "data_unavailable",
+                    "journey_type": "multi_destination", "reason_code": "place_catalogue_unavailable",
+                    "message": f"Required OSM place catalogue is unavailable or invalid: {error}", "itinerary": None}
+        if not POI_SCORE_FILE.is_file():
+            return {"schema_version": request.schema_version, "status": "data_unavailable",
+                    "journey_type": "multi_destination", "reason_code": "attraction_scores_unavailable",
+                    "message": "The scored attraction dataset required for daily planning is unavailable.", "itinerary": None}
+        try:
+            poi_frame = pd.read_csv(POI_SCORE_FILE)
+            if DESTINATION_MASTER_FILE.is_file():
+                master = pd.read_csv(DESTINATION_MASTER_FILE, usecols=lambda column: column in {"poi_id", "opening_hours"})
+                if "opening_hours" in master.columns:
+                    master = master.drop_duplicates("poi_id", keep="first")
+                    poi_frame = poi_frame.drop(columns=["opening_hours"], errors="ignore").merge(
+                        master[["poi_id", "opening_hours"]], on="poi_id", how="left")
+            multi_destination_plan = plan_provisional_multi_destination(
+                request, catalogue=catalogue, poi_frame=poi_frame, osrm_url=OSRM_BASE_URL)
+        except Exception as error:
+            LOGGER.exception("Provisional multi-destination search failed")
+            return {"schema_version": request.schema_version, "status": "search_incomplete",
+                    "journey_type": "multi_destination", "reason_code": "planner_error",
+                    "message": str(error), "itinerary": None}
+        if multi_destination_plan.get("status") != "accommodation_required":
+            return {"schema_version": request.schema_version, **multi_destination_plan,
+                    "journey_type": "multi_destination", "itinerary": None}
+    elif decision.journey_type not in {"fixed_base_multi_day", "single_day"}:
         return {
             "schema_version": request.schema_version,
             "status": "unsupported",
             "journey_type": decision.journey_type,
-            "message": f"{decision.journey_type} optimization is not implemented in C3 yet.",
-            "capabilities": {"implemented": False, "reason": "Multi-destination overnight optimization is not implemented."},
+            "reason_code": "multi_destination_planning_unavailable",
+            "message": "C3 does not yet implement multi-destination overnight planning. This deployment also lacks a grounded candidate-town centre catalogue and a request contract for confirming one hotel per overnight.",
+            "capabilities": {"implemented": False,
+                             "missing_requirements": [
+                                 "multi-destination daily route and overnight optimizer",
+                                 "candidate town IDs, names, coordinates, provenance, and C2 destination keys",
+                                 "one selected C2 hotel and stay dates for each required overnight",
+                             ]},
             "required_information": [],
             "not_enforced": [],
         }
@@ -1069,7 +1115,7 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
                 "required_information": ["trip.start_date"]}
 
     try:
-        internal, unsupported = internal_plan_payload(request)
+        internal, unsupported = internal_plan_payload(request, multi_destination_plan=multi_destination_plan)
         normalized = PlanRequest.model_validate(internal)
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
@@ -1088,31 +1134,77 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
     except HTTPException as error:
         detail = str(error.detail)
         if "time limit without finding a feasible itinerary" in detail.lower():
-            return {"schema_version": request.schema_version, "status": "not_solved",
+            return {"schema_version": request.schema_version,
+                    "status": "planning_timeout" if decision.journey_type == "multi_destination" else "not_solved",
                     "journey_type": decision.journey_type, "reason_code": "solver_timeout",
                     "message": detail, "itinerary": None}
         if any(term in detail.lower() for term in ("no feasible itinerary", "required attraction", "unavailable under opening-hour policy")):
             return {"schema_version": request.schema_version, "status": "infeasible",
                     "journey_type": decision.journey_type, "message": detail,
                     "itinerary": None}
+        if "osrm" in detail.lower() or "route/v1" in detail.lower() or "table/v1" in detail.lower():
+            return {"schema_version": request.schema_version, "status": "data_unavailable",
+                    "journey_type": decision.journey_type, "reason_code": "road_routing_unavailable",
+                    "message": detail, "itinerary": None}
         raise
     enforced = ["driving mode", "OSRM road-network travel distances and durations",
                 "daily start and end times", "attraction visiting-duration estimates",
                 "restaurant ranking pipeline"]
     if decision.journey_type == "fixed_base_multi_day":
         enforced.append("selected hotel starts and ends each day")
+    elif decision.journey_type == "multi_destination":
+        enforced.extend(["continuous day-to-day endpoints", "provisional OSM city/town overnight endpoints",
+                         "bounded road-time search with daily attraction schedule feasibility evaluation",
+                         "mandatory attractions included once where a feasible schedule exists"])
     else:
         enforced.append("provided independent start and end locations")
     if request.constraints.max_daily_driving_minutes is not None:
         enforced.append("maximum daily driving duration")
     if request.constraints.require_verified_opening_hours:
         enforced.append("verified opening windows for scheduled attractions")
-    return {
+    response = {
         "schema_version": request.schema_version,
-        "status": "planned",
+        "status": "accommodation_required" if decision.journey_type == "multi_destination" else "planned",
         "journey_type": decision.journey_type,
         "decision_reason": decision.reason,
         "enforced_constraints": enforced,
         "not_enforced": [],
         "itinerary": result,
     }
+    if decision.journey_type == "multi_destination":
+        chain = multi_destination_plan["endpoint_chain"]
+        overnight_requirements = []
+        for day_number, place in enumerate(chain[1:-1], start=1):
+            check_in = request.trip.start_date + timedelta(days=day_number - 1) if request.trip.start_date else None
+            check_out = check_in + timedelta(days=1) if check_in else None
+            requirement_id = f"overnight-day-{day_number}-{place['osm_id']}"
+            overnight_requirements.append({
+                "requirement_id": requirement_id,
+                "day_number": day_number,
+                "place": {"osm_id": place["osm_id"], "name": place["name"],
+                          "place_type": place["place_type"], "latitude": place["latitude"],
+                          "longitude": place["longitude"], "source": place["source"]},
+                "check_in_date": check_in.isoformat() if check_in else None,
+                "check_out_date": check_out.isoformat() if check_out else None,
+                "party_size": request.trip.party_size,
+                "accommodation_preferences": request.journey_preferences.accommodation_preferences,
+                "accommodation_status": "unconfirmed",
+                "endpoint_status": "provisional_place_node_not_hotel",
+                "hotel_recommendation_requirement": {
+                    "destination": place["name"], "check_in_date": check_in.isoformat() if check_in else None,
+                    "check_out_date": check_out.isoformat() if check_out else None,
+                    "party_size": request.trip.party_size,
+                    "accommodation_preferences": request.journey_preferences.accommodation_preferences,
+                    "requires_component_2_recommendation": True,
+                    "requires_explicit_hotel_selection": True,
+                },
+            })
+        response["overnight_requirements"] = overnight_requirements
+        response["planning_search"] = {key: multi_destination_plan[key] for key in (
+            "candidate_expansions", "candidate_chains_evaluated", "reference_route_distance_m",
+            "reference_route_duration_s", "daily_optimizer_solve_seconds", "search_method") if key in multi_destination_plan}
+        daily_candidate_counts = multi_destination_plan.get("optimizer_schedule", {}).get("daily_candidate_counts")
+        if daily_candidate_counts is not None:
+            response["planning_search"]["daily_attraction_candidate_counts"] = daily_candidate_counts
+        response["accommodation_notice"] = "The route is provisional. Each intermediate endpoint is an OSM place node; no hotel, availability, price, or booking is confirmed."
+    return response

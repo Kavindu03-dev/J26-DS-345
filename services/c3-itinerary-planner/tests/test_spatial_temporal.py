@@ -141,6 +141,19 @@ def test_null_osrm_distance_matrix_entries_cannot_be_selected_as_valid_legs():
                                   solve_seconds=2)
 
 
+def test_required_attraction_is_not_removed_by_initial_geographic_radius():
+    far = attractions("24/7")
+    far.loc[0, ["latitude", "longitude"]] = [9.5, 82.0]
+    data = request_data(want_to_visit=["Attraction 1"])
+    def connected_table(url, **kwargs):
+        count = len(url.split("/driving/", 1)[1].split("?", 1)[0].split(";"))
+        durations = [[0 if i == j else 300 for j in range(count)] for i in range(count)]
+        distances = [[0 if i == j else 1000 for j in range(count)] for i in range(count)]
+        return FakeResponse(durations, distances)
+    rows, _ = optimize_spatial_temporal(data, far, http_get=connected_table, solve_seconds=2)
+    assert "Attraction 1" in rows[rows["stop_type"] == "attraction"]["name"].tolist()
+
+
 def test_opening_window_wait_and_visit_fit_are_enforced():
     rows, summary = optimize(request_data(day_end_minute_of_day=12 * 60,
                                          start_date="2027-01-11",

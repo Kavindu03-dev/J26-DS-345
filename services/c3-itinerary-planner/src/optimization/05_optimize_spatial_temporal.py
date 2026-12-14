@@ -2,13 +2,14 @@
 
 from pathlib import Path
 import json
+import sys
 
 import pandas as pd
 
-from spatial_temporal import optimize_spatial_temporal
-
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+from src.optimization.spatial_temporal import optimize_spatial_temporal
+
 INPUT_FILE = PROJECT_ROOT / "Data" / "input" / "c2_c3_input.json"
 POI_FILE = PROJECT_ROOT / "Data" / "processed" / "poi_preference_scores.csv"
 MASTER_FILE = PROJECT_ROOT / "Data" / "processed" / "destination_master_road_access.csv"
@@ -27,7 +28,13 @@ if MASTER_FILE.exists():
             master[["poi_id", "opening_hours"]], on="poi_id", how="left"
         )
 medical = pd.read_csv(MEDICAL_FILE) if MEDICAL_FILE.exists() else None
-itinerary, summary = optimize_spatial_temporal(input_data, pois, medical_frame=medical)
+itinerary, summary = optimize_spatial_temporal(
+    input_data,
+    pois,
+    medical_frame=medical,
+    independent_days=(input_data.get("trip") or {}).get("independent_days", False),
+    solve_seconds=(input_data.get("trip") or {}).get("optimizer_solve_seconds", 10),
+)
 OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 itinerary.to_csv(OUTPUT_FILE, index=False)
 

@@ -2,6 +2,7 @@ from copy import deepcopy
 from multiprocessing import get_context
 
 from fastapi.testclient import TestClient
+import pandas as pd
 import pytest
 
 from src.c4_contract import StructuredItineraryRequest, internal_plan_payload
@@ -147,13 +148,57 @@ def test_unenforced_attraction_preferences_are_not_silently_accepted(updates, ex
     assert any(item.startswith(expected) for item in unsupported)
 
 
-def test_api_returns_capability_without_running_pipeline(monkeypatch):
+def test_api_returns_data_unavailable_when_place_catalogue_is_missing(monkeypatch, tmp_path):
     client = TestClient(main.app)
     monkeypatch.setattr(main, "plan_itinerary", lambda request: pytest.fail("pipeline must not run"))
+    monkeypatch.setattr(main, "PLACE_CATALOGUE_FILE", tmp_path / "missing_places.csv")
     response = client.post("/v1/itinerary/plan", json={"journey_type": "multi_destination", "trip": {"duration_days": 5}, "locations": {"starting_location": {"name": "Galle"}, "final_destination": {"name": "Anuradhapura"}}})
     assert response.status_code == 200
-    assert response.json()["status"] == "unsupported"
+    assert response.json()["status"] == "data_unavailable"
     assert response.json()["journey_type"] == "multi_destination"
+    assert response.json()["reason_code"] == "place_catalogue_unavailable"
+
+
+def test_multi_destination_response_keeps_provisional_hotel_requirement(monkeypatch, tmp_path):
+    client = TestClient(main.app)
+    poi_path = tmp_path / "poi.csv"
+    pd.DataFrame(columns=["poi_id", "name", "latitude", "longitude", "preference_score"]).to_csv(poi_path, index=False)
+    monkeypatch.setattr(main, "PLACE_CATALOGUE_FILE", tmp_path / "places.csv")
+    monkeypatch.setattr(main, "load_place_catalogue", lambda path: pd.DataFrame())
+    monkeypatch.setattr(main, "POI_SCORE_FILE", poi_path)
+    monkeypatch.setattr(main, "DESTINATION_MASTER_FILE", tmp_path / "missing_master.csv")
+    monkeypatch.setattr(main, "plan_provisional_multi_destination", lambda *a, **k: {
+        "status": "accommodation_required",
+        "day_routes": [{"start": {"name": "Galle", "latitude": 6.0, "longitude": 80.0},
+                        "end": {"name": "Test Town", "latitude": 6.5, "longitude": 80.5}},
+                       {"start": {"name": "Test Town", "latitude": 6.5, "longitude": 80.5},
+                        "end": {"name": "Matara", "latitude": 5.9, "longitude": 80.6}}],
+        "endpoint_chain": [
+            {"osm_id": "10", "name": "Galle", "place_type": "city", "latitude": 6.0, "longitude": 80.0, "source": "openstreetmap_place_node"},
+            {"osm_id": "20", "name": "Test Town", "place_type": "town", "latitude": 6.5, "longitude": 80.5, "source": "openstreetmap_place_node"},
+            {"osm_id": "30", "name": "Matara", "place_type": "city", "latitude": 5.9, "longitude": 80.6, "source": "openstreetmap_place_node"},
+        ],
+        "candidate_expansions": [], "candidate_chains_evaluated": 1,
+        "reference_route_distance_m": 1234, "reference_route_duration_s": 600,
+        "search_method": "test",
+    })
+    monkeypatch.setattr(main, "plan_itinerary", lambda request: {"days": []})
+    payload = {"journey_type": "multi_destination", "trip": {"duration_days": 2, "accommodation_nights": 1,
+        "start_date": "2027-01-10", "end_date": "2027-01-12", "party_size": 2},
+        "locations": {"starting_location": {"name": "Galle"}, "final_destination": {"name": "Matara"}},
+        "journey_preferences": {"allow_intermediate_overnight": True, "same_hotel": False,
+                                 "accommodation_preferences": {"preferred_type": "guesthouse"}}}
+    response = client.post("/v1/itinerary/plan", json=payload)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "accommodation_required"
+    requirement = body["overnight_requirements"][0]
+    assert requirement["place"]["osm_id"] == "20"
+    assert requirement["check_in_date"] == "2027-01-10"
+    assert requirement["check_out_date"] == "2027-01-11"
+    assert requirement["accommodation_status"] == "unconfirmed"
+    assert requirement["accommodation_preferences"] == {"preferred_type": "guesthouse"}
+    assert requirement["hotel_recommendation_requirement"]["requires_explicit_hotel_selection"] is True
 
 
 def test_api_fixed_base_reuses_existing_pipeline_handler(monkeypatch):

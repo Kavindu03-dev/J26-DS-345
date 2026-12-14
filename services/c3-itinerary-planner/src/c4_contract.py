@@ -1,6 +1,8 @@
 """Versioned structured request contract for Component 4 to Component 3."""
 
 from datetime import date, time
+import math
+import os
 from typing import Literal
 from uuid import uuid4
 
@@ -106,6 +108,14 @@ class JourneyPreferences(BaseModel):
     same_hotel: bool | None = None
     allow_intermediate_overnight: bool | None = None
     accommodation_locations_flexible: bool | None = None
+    accommodation_preferences: dict[str, str | bool | int | float] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def preference_values(self):
+        for key, value in self.accommodation_preferences.items():
+            if not key.strip() or (isinstance(value, float) and not math.isfinite(value)):
+                raise ValueError("accommodation_preferences require non-empty keys and finite scalar values.")
+        return self
 
 
 class RecommendedHotel(BaseModel):
@@ -177,7 +187,7 @@ class StructuredItineraryRequest(BaseModel):
         return self
 
 
-def internal_plan_payload(request: StructuredItineraryRequest) -> tuple[dict, list[str]]:
+def internal_plan_payload(request: StructuredItineraryRequest, *, multi_destination_plan=None) -> tuple[dict, list[str]]:
     """Translate the validated request without inventing accommodation."""
     from .adapters.c2_adapter import DEFAULT_RESTAURANT_PREFERENCES, INTEREST_CATEGORIES, map_interests_to_preferences
     from .journey_type import determine_journey_type
@@ -213,6 +223,9 @@ def internal_plan_payload(request: StructuredItineraryRequest) -> tuple[dict, li
             raise ValueError("A single-day final destination with coordinates is required.")
         route_start = {"name": start.name, "latitude": start.coordinates.latitude, "longitude": start.coordinates.longitude}
         route_end = {"name": end.name, "latitude": end.coordinates.latitude, "longitude": end.coordinates.longitude}
+    elif decision.journey_type == "multi_destination" and multi_destination_plan is not None:
+        if multi_destination_plan.get("status") != "accommodation_required":
+            raise ValueError("A feasible provisional multi-destination endpoint chain is required.")
     else:
         raise ValueError("This journey type is not supported by the current optimizer.")
     interests = request.preferences.attraction_interests
@@ -229,7 +242,7 @@ def internal_plan_payload(request: StructuredItineraryRequest) -> tuple[dict, li
     unknown_interests = [item for item in interests if item.strip().lower() not in INTEREST_CATEGORIES]
     if unknown_interests:
         unsupported.append("unmapped attraction interests: " + ", ".join(unknown_interests))
-    if request.locations.flexible_visiting_order is False:
+    if request.locations.flexible_visiting_order is False and decision.journey_type != "multi_destination":
         unsupported.append("fixed destination visiting order")
     if request.constraints.accessibility_requirements:
         unsupported.append("accessibility-constrained optimization")
@@ -243,7 +256,7 @@ def internal_plan_payload(request: StructuredItineraryRequest) -> tuple[dict, li
         unsupported.append("travel-style preference optimization")
     if request.health.medical_requirements:
         unsupported.append("medical-requirement-aware optimization")
-    if request.locations.requested_destinations:
+    if request.locations.requested_destinations and decision.journey_type != "multi_destination":
         unsupported.append("requested destination inclusion")
     if decision.journey_type == "fixed_base_multi_day":
         for label, location, endpoint in (("starting", request.locations.starting_location, "starts"),
@@ -278,6 +291,13 @@ def internal_plan_payload(request: StructuredItineraryRequest) -> tuple[dict, li
         trip_payload["want_to_visit"] = list(request.locations.must_visit_attractions)
     if route_start is not None:
         trip_payload.update(route_start=route_start, route_end=route_end)
+    if decision.journey_type == "multi_destination":
+        trip_payload["daily_locations"] = multi_destination_plan["day_routes"]
+        trip_payload["independent_days"] = True
+        try:
+            trip_payload["optimizer_solve_seconds"] = max(1, min(30, int(os.environ.get("C3_MULTI_DESTINATION_SOLVE_SECONDS", "5"))))
+        except ValueError:
+            trip_payload["optimizer_solve_seconds"] = 5
     internal = {
         "trip_id": f"C3_V1_{uuid4().hex}",
         "hotel": hotel_payload,
@@ -292,6 +312,7 @@ def internal_plan_payload(request: StructuredItineraryRequest) -> tuple[dict, li
                     "party_size": request.trip.party_size, "travel_style": request.trip.travel_style,
                     "total_budget": request.trip.total_budget, "currency": request.trip.currency,
                     "requested_destinations": [d.model_dump() for d in request.locations.requested_destinations],
+                    "accommodation_preferences": request.journey_preferences.accommodation_preferences,
                     "selected_hotel_town": selected.town if selected else None,
                     "selected_hotel_price_per_night": selected.price_per_night if selected else None,
                     "selected_hotel_total_cost": selected.total_accommodation_cost if selected else None,

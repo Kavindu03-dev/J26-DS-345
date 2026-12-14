@@ -2,6 +2,7 @@ from pathlib import Path
 import json
 
 import pandas as pd
+from attraction_scoring import calculate_preference_score
 
 
 # ============================================================
@@ -183,42 +184,10 @@ if missing_columns:
 # CALCULATE PREFERENCE SCORE
 # ============================================================
 
-def calculate_preference_score(row):
-
-    matched_weights = []
-
-    for category in CATEGORY_COLUMNS:
-
-        if row[category] == 1:
-            matched_weights.append(
-                TOURIST_PREFERENCES[
-                    category
-                ]
-            )
-
-    # No recognised interest category.
-    if not matched_weights:
-        return 0.0
-
-    # Average preference across all categories
-    # associated with the POI.
-    #
-    # This avoids automatically giving
-    # multi-label attractions larger scores
-    # simply because they matched more
-    # categories.
-
-    return round(
-        sum(matched_weights)
-        / len(matched_weights),
-        2,
-    )
-
-
 pois[
     "preference_score"
 ] = pois.apply(
-    calculate_preference_score,
+    lambda row: calculate_preference_score(row, TOURIST_PREFERENCES),
     axis=1,
 )
 

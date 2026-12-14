@@ -1,4 +1,6 @@
 from pathlib import Path
+import os
+import sys
 
 import pandas as pd
 import requests
@@ -9,6 +11,8 @@ import requests
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+from src.routing.osrm_table import stop_restaurant_table
 
 ITINERARY_FILE = (
     PROJECT_ROOT
@@ -171,12 +175,12 @@ for day in sorted(
     # actual road-network travel times.
     # ========================================================
 
-    coordinate_rows = []
+    stop_coordinates = []
 
 
     for row in day_stops.itertuples():
 
-        coordinate_rows.append(
+        stop_coordinates.append(
             {
                 "type": "stop",
                 "latitude": row.latitude,
@@ -185,9 +189,11 @@ for day in sorted(
         )
 
 
+    restaurant_coordinates = []
+
     for row in day_restaurants.itertuples():
 
-        coordinate_rows.append(
+        restaurant_coordinates.append(
             {
                 "type": "restaurant",
                 "latitude": row.latitude,
@@ -196,57 +202,19 @@ for day in sorted(
         )
 
 
-    coordinates = ";".join(
-        f"{row['longitude']},"
-        f"{row['latitude']}"
-        for row in coordinate_rows
-    )
-
-
-    table_url = (
-        f"{OSRM_URL}"
-        f"/table/v1/driving/"
-        f"{coordinates}"
-    )
-
-
     print(
         f"OSRM matrix locations: "
-        f"{len(coordinate_rows)}"
+        f"{len(stop_coordinates) + len(restaurant_coordinates)}"
     )
 
-
-    response = requests.get(
-        table_url,
-        params={
-            "annotations":
-                "duration,distance"
-        },
-        timeout=120,
+    day_restaurants = day_restaurants.reset_index(drop=True)
+    durations, distances = stop_restaurant_table(
+        stop_coordinates,
+        restaurant_coordinates,
+        osrm_url=OSRM_URL,
+        http_get=requests.get,
+        max_locations=int(os.environ.get("C3_OSRM_TABLE_MAX_LOCATIONS", "100")),
     )
-
-
-    response.raise_for_status()
-
-    data = response.json()
-
-
-    if data.get("code") != "Ok":
-
-        raise RuntimeError(
-            f"OSRM table error "
-            f"for Day {day}: "
-            f"{data}"
-        )
-
-
-    durations = data[
-        "durations"
-    ]
-
-    distances = data[
-        "distances"
-    ]
 
 
     stop_count = len(
@@ -258,9 +226,7 @@ for day in sorted(
     # CALCULATE BEST INSERTION FOR EACH RESTAURANT
     # ========================================================
 
-    for restaurant_index, restaurant in (
-        day_restaurants.iterrows()
-    ):
+    for restaurant_index, restaurant in day_restaurants.iterrows():
 
         matrix_restaurant_index = (
             stop_count

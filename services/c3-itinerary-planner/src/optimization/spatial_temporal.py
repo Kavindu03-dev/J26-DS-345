@@ -141,7 +141,82 @@ def _normalize_day_routes(trip, hotel, num_days):
     return [(dict(base), dict(base)) for _ in range(num_days)]
 
 
-def optimize_spatial_temporal(input_data, poi_frame, *, medical_frame=None, osrm_url="http://127.0.0.1:5000", http_get=requests.get, solve_seconds=10):
+def _optimize_independent_days(input_data, poi_frame, routes, *, medical_frame, osrm_url, http_get, solve_seconds,
+                              day_start, day_end, max_drive, require_verified, first_date):
+    """Reuse the daily optimizer once per route leg with disjoint local POIs."""
+    from .multi_destination import generate_corridor_candidates, get_osrm_route
+
+    trip = input_data["trip"]
+    wanted = trip.get("want_to_visit") or []
+    def norm(value):
+        return re.sub(r"\s+", " ", str(value)).strip().casefold()
+    required_rows = {}
+    for value in wanted:
+        matches = poi_frame[(poi_frame["poi_id"].astype(str).map(norm) == norm(value))
+                            | (poi_frame["name"].map(norm) == norm(value))]
+        if len(matches) != 1:
+            raise InfeasiblePlan(f"Required attraction {value!r} does not identify exactly one scored POI.")
+        required_rows[str(matches.iloc[0]["poi_id"])] = str(value)
+
+    route_candidates = []
+    for start, end in routes:
+        route = get_osrm_route(start, end, osrm_url=osrm_url, http_get=http_get)
+        corridor = generate_corridor_candidates(
+            route["geometry"]["coordinates"], places=pd.DataFrame(columns=["osm_id", "name", "place_type", "latitude", "longitude"]),
+            attractions=poi_frame, corridor_width_m=CANDIDATE_RADIUS_KM * 1000,
+            required_attraction_ids=required_rows.keys())
+        route_candidates.append((corridor, route))
+
+    assigned_required = {day: set() for day in range(len(routes))}
+    for poi_id in required_rows:
+        options = []
+        for day, (corridor, _) in enumerate(route_candidates):
+            match = next((item for item in corridor["attractions"] if item.candidate_id == poi_id), None)
+            if match is not None:
+                options.append((match.corridor_distance_m, day))
+        if not options:
+            raise InfeasiblePlan(f"Required attraction {required_rows[poi_id]!r} is unavailable on every daily route corridor.")
+        assigned_required[min(options)[1]].add(poi_id)
+
+    used_attractions = set()
+    frames, day_summaries = [], []
+    uncertainty = set()
+    for day_index, ((start, end), (corridor, _)) in enumerate(zip(routes, route_candidates)):
+        corridor_ids = {item.candidate_id for item in corridor["attractions"]}
+        daily_required = assigned_required[day_index]
+        candidate_ids = (corridor_ids | daily_required) - (used_attractions - daily_required)
+        daily_pois = poi_frame[poi_frame["poi_id"].astype(str).isin(candidate_ids)].copy()
+        daily_trip = dict(trip)
+        daily_trip.update(num_days=1, daily_locations=[{"start": start, "end": end}],
+                          day_start_minute_of_day=day_start, day_end_minute_of_day=day_end,
+                          max_daily_driving_minutes=max_drive,
+                          require_verified_opening_hours=require_verified,
+                          want_to_visit=[required_rows[item] for item in daily_required])
+        if first_date is not None:
+            daily_trip["start_date"] = (first_date + timedelta(days=day_index)).isoformat()
+        daily_input = dict(input_data, trip=daily_trip)
+        rows, summary = optimize_spatial_temporal(
+            daily_input, daily_pois, medical_frame=medical_frame, osrm_url=osrm_url,
+            http_get=http_get, solve_seconds=solve_seconds, independent_days=False)
+        rows = rows.copy()
+        rows["day"] = day_index + 1
+        frames.append(rows)
+        selected = set(rows.loc[rows["stop_type"].eq("attraction"), "poi_id"].astype(str))
+        used_attractions.update(selected)
+        day_summary = dict(summary["days"][0])
+        day_summary["day"] = day_index + 1
+        day_summaries.append(day_summary)
+        uncertainty.update(summary.get("opening_hours_uncertainty", []))
+    return pd.concat(frames, ignore_index=True), {
+        "days": day_summaries,
+        "opening_hours_uncertainty": sorted(uncertainty),
+        "opening_hours_policy": "unknown attractions are included and labelled unknown" if not require_verified else "unknown attractions are excluded",
+        "daily_candidate_counts": [len({item.candidate_id for item in corridor["attractions"]})
+                                   for corridor, _ in route_candidates],
+    }
+
+
+def optimize_spatial_temporal(input_data, poi_frame, *, medical_frame=None, osrm_url="http://127.0.0.1:5000", http_get=requests.get, solve_seconds=10, independent_days=False):
     """Return an ordered schedule and daily accounting, without writing production files."""
     trip = input_data.get("trip") or {}
     num_days = trip.get("num_days")
@@ -169,6 +244,12 @@ def optimize_spatial_temporal(input_data, poi_frame, *, medical_frame=None, osrm
     if require_verified and first_date is None:
         raise ValueError("A trip.start_date is required when verified opening-hour feasibility is mandatory.")
 
+    if independent_days and num_days > 1:
+        return _optimize_independent_days(input_data, poi_frame, routes, medical_frame=medical_frame,
+                                          osrm_url=osrm_url, http_get=http_get, solve_seconds=solve_seconds,
+                                          day_start=day_start, day_end=day_end, max_drive=max_drive,
+                                          require_verified=require_verified, first_date=first_date)
+
     required_columns = {"poi_id", "name", "latitude", "longitude", "preference_score"}
     missing = required_columns - set(poi_frame.columns)
     if missing:
@@ -180,11 +261,25 @@ def optimize_spatial_temporal(input_data, poi_frame, *, medical_frame=None, osrm
     pois = pois[pois["latitude"].between(-90, 90) & pois["longitude"].between(-180, 180)]
     pois = pois.drop_duplicates(subset=["poi_id"], keep="first").copy()
 
+    wanted = trip.get("want_to_visit") or []
+    if not isinstance(wanted, list) or any(not isinstance(value, str) or not value.strip() for value in wanted):
+        raise ValueError("trip.want_to_visit must be a list of non-empty attraction names or IDs.")
+    def key(value):
+        return re.sub(r"\s+", " ", str(value)).strip().casefold()
+    required_poi_ids = set()
+    for wanted_item in wanted:
+        required_matches = pois[(pois["poi_id"].astype(str).map(key) == key(wanted_item))
+                                | (pois["name"].map(key) == key(wanted_item))]
+        if len(required_matches) == 1:
+            required_poi_ids.add(str(required_matches.iloc[0]["poi_id"]))
+
     anchors = [location for pair in routes for location in pair]
     def anchor_distance(row):
         return min(haversine_km(a["latitude"], a["longitude"], row.latitude, row.longitude) for a in anchors)
     pois["anchor_straight_line_km"] = pois.apply(anchor_distance, axis=1)
-    pois = pois[(pois["anchor_straight_line_km"] <= CANDIDATE_RADIUS_KM) & (pois["preference_score"] > 0)].copy()
+    within_candidate_radius = pois["anchor_straight_line_km"] <= CANDIDATE_RADIUS_KM
+    mandatory_even_outside_radius = pois["poi_id"].astype(str).isin(required_poi_ids)
+    pois = pois[mandatory_even_outside_radius | (within_candidate_radius & (pois["preference_score"] > 0))].copy()
 
     medical = input_data.get("medical_support", {}) or {}
     medical_required = medical.get("required", False) is True
@@ -220,11 +315,6 @@ def optimize_spatial_temporal(input_data, poi_frame, *, medical_frame=None, osrm
     pois["candidate_score"] = (pref_weight * pois["preference_normalized"] + prox_weight * pois["proximity_score"]
                                + med_weight * pois["medical_support_score"])
     pois = pois.sort_values(["candidate_score", "preference_score"], ascending=[False, False]).copy()
-    wanted = trip.get("want_to_visit") or []
-    if not isinstance(wanted, list) or any(not isinstance(value, str) or not value.strip() for value in wanted):
-        raise ValueError("trip.want_to_visit must be a list of non-empty attraction names or IDs.")
-    def key(value):
-        return re.sub(r"\s+", " ", str(value)).strip().casefold()
     required_ids = set()
     required_rows = []
     for wanted_item in wanted:
