@@ -81,11 +81,15 @@ Health requirements require `consent_given: true`. Consent alone does not activa
 
 `single_day`, `fixed_base_multi_day`, and `multi_destination` are separate classifications. Explicit contradictory details produce `clarification_required`. Without explicit type, a one-day request is single-day; differing start/end locations indicate multi-destination; fixed-hotel preference indicates fixed-base; flexible overnight preferences with multiple destinations indicate multi-destination. Several attraction names do not make a trip multi-destination. C3 does not use a hardcoded city pair or distance threshold.
 
-Only `fixed_base_multi_day` with a selected supported C2 hotel town can currently invoke the existing pipeline. The pipeline starts and returns to that selected hotel, uses driving, honors whole-hour daily start/end values, maps attraction interests to existing C3 preference scores, and passes cuisine scores to existing restaurant ranking. C3 returns explicit capability status without calling the optimizer for single-day and multi-destination requests.
+`fixed_base_multi_day` with a selected supported C2 hotel town and `single_day` requests with explicit coordinates can invoke C3. Fixed-base trips start and end each day at the selected hotel. Single-day trips can be hotel-free, use different start/end locations, or return to their starting coordinates. The optimizer routes to the final destination and enforces its travel time in the daily schedule. Both modes use OSRM driving durations and distances, map attraction interests to existing C3 scores, and pass cuisine scores to existing restaurant ranking. Multi-destination overnight journeys remain explicitly unsupported.
 
-For fixed-base requests C3 also declines to generate an itinerary when the request contains requirements the current optimizer cannot enforce: requested destination inclusion, must-visit attraction inclusion, fixed destination order, custom start/end different from the hotel, trip or meal budget optimization, travel-style preference optimization, dietary filtering, accessibility-constrained optimization, maximum daily driving duration, minute-level daily windows, unmapped attraction interests, or medical-requirement-aware optimization. These values are not presented as if the itinerary satisfied them.
+The spatial-temporal optimizer enforces daily start/end times (minute precision), estimated attraction service duration, OSRM driving duration, optional maximum daily driving duration, selected must-visit attractions, and supported opening windows. Attraction service times are category heuristics (culture 60, nature/beach 90, religious 60, adventure 120, urban 60 minutes; otherwise 60 minutes), not measured visit data. Waiting time before opening is scheduled. Simple weekly clock intervals and `24/7` are supported. Missing, malformed, multi-interval, holiday, sunrise/sunset, overnight, or date-incompatible hours are marked unknown. By default unknown-hour attractions may be selected and are labelled in the response; `require_verified_opening_hours=true` excludes them and can make a required visit infeasible. The response does not claim restaurant detours or meal time are scheduled in the itinerary feasibility calculation.
 
-Intermediate overnight location optimization, multiple hotel bases, opening-hour constraints, budget optimization, GPS replanning, and dynamic conversational replanning are not implemented by this interface. Hotel and destination metadata is retained for future C4 orchestration; it does not alter the present scoring algorithm.
+OR-Tools uses a finite search limit. Proven `ROUTING_INFEASIBLE` outcomes return `status: infeasible`; a search timeout without a solution returns `status: not_solved` and does not claim infeasibility.
+
+For requests that need constraints C3 cannot enforce, the API returns `unsupported_constraints` rather than a successful itinerary: requested destination inclusion, fixed destination order, trip or meal budget optimization, travel-style preference optimization, dietary filtering, accessibility-constrained optimization, unmapped attraction interests, or medical-requirement-aware optimization. Fixed-base custom anchors that conflict with the selected hotel are also unsupported. These values are not presented as if the itinerary satisfied them.
+
+Intermediate overnight location optimization, multiple hotel bases across days, full OSM opening-hours syntax, budget optimization, GPS replanning, and dynamic conversational replanning are not implemented by this interface. Hotel and destination metadata is retained for future C4 orchestration; it does not alter the existing attraction ranking weights.
 
 ## Responses
 
@@ -119,9 +123,26 @@ Capability response for Galle to Anuradhapura:
 
 Clarification responses use `status: clarification_required`, a human-readable `message`, and `required_information`. Fixed-base requests with unsupported constraints use `status: unsupported_constraints`, list those constraints in `not_enforced`, and return `itinerary: null`. Pydantic request validation errors use FastAPI's standard HTTP 422 response. Missing/invalid selected-hotel IDs are validation errors or clarification responses before pipeline execution.
 
-Single-day example: set `journey_type` to `single_day`, `duration_days` to 1, and supply a starting/final/requested location. C3 responds `unsupported` because single-day optimization is not yet implemented.
+Single-day hotel-free example (different start/end):
 
-Fixed-base example: use the full Kandy request above with one selected C2 hotel. It is eligible for the existing fixed-base pipeline if no unsupported constraint is supplied.
+```json
+{
+  "schema_version": "1.0",
+  "journey_type": "single_day",
+  "trip": {"duration_days": 1, "start_date": "2027-01-10", "end_date": "2027-01-11"},
+  "locations": {
+    "starting_location": {"name": "Kandy", "coordinates": {"latitude": 7.2906, "longitude": 80.6337}},
+    "final_destination": {"name": "Peradeniya", "coordinates": {"latitude": 7.27, "longitude": 80.59}},
+    "must_visit_attractions": []
+  },
+  "constraints": {"daily_start_time": "09:15:00", "daily_end_time": "18:00:00", "max_daily_driving_minutes": 180},
+  "journey_preferences": {"return_to_start": false}
+}
+```
+
+For a round trip, omit `final_destination` and set `journey_preferences.return_to_start=true`. A successful spatial-temporal itinerary includes explicit start/end stops and, per day, stop arrival/visit/departure times, drive and visit durations, waiting, opening-hours status, and route geometry when the OSRM route stage succeeds. Each day's `schedule` accounting separates driving, visits, waiting, and elapsed scheduled duration. The restaurant pipeline remains in the same request flow; restaurant detour time is not part of the schedule constraint.
+
+Fixed-base example: use the full Kandy request above with one selected C2 hotel. It is eligible for spatial-temporal fixed-base planning if no unsupported constraint is supplied.
 
 Multi-destination example: set `journey_type` to `multi_destination`, `duration_days` to 6, and locations to Galle and Anuradhapura. C3 validates and classifies it, then responds `unsupported`; it does not create a false fixed-hotel itinerary.
 

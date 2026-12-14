@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import date
 
 import json
 import hashlib
@@ -179,6 +180,12 @@ PIPELINE_SCRIPTS = [
     / "06_rank_restaurants_with_absa.py",
 ]
 
+SPATIAL_TEMPORAL_PIPELINE_SCRIPTS = [
+    PROJECT_ROOT / "src" / "optimization" / "02_score_pois.py",
+    PROJECT_ROOT / "src" / "optimization" / "05_optimize_spatial_temporal.py",
+    *PIPELINE_SCRIPTS[2:],
+]
+
 
 # Prevent two API requests from modifying the same
 # pipeline files at the same time.
@@ -252,6 +259,17 @@ class HotelInput(BaseModel):
     district: str
 
 
+class RouteLocationInput(BaseModel):
+    name: str
+    latitude: float = Field(ge=-90, le=90, allow_inf_nan=False)
+    longitude: float = Field(ge=-180, le=180, allow_inf_nan=False)
+
+
+class DailyLocationInput(BaseModel):
+    start: RouteLocationInput
+    end: RouteLocationInput
+
+
 class TripInput(BaseModel):
 
     want_to_visit: list[str] | None = None
@@ -272,6 +290,24 @@ class TripInput(BaseModel):
     )
 
     travel_mode: str = "driving"
+
+    day_start_minute_of_day: int | None = Field(default=None, ge=0, le=1439)
+
+    day_end_minute_of_day: int | None = Field(default=None, ge=1, le=1440)
+
+    max_daily_driving_minutes: int | None = Field(default=None, gt=0, le=1440)
+
+    require_verified_opening_hours: bool = False
+
+    start_date: str | None = None
+
+    route_start: RouteLocationInput | None = None
+
+    route_end: RouteLocationInput | None = None
+
+    daily_locations: list[DailyLocationInput] | None = None
+
+    spatial_temporal_constraints: bool = False
 
     @field_validator(
         "travel_mode"
@@ -294,6 +330,16 @@ class TripInput(BaseModel):
                 "is 'driving'."
             )
 
+        return value
+
+    @field_validator("start_date")
+    @classmethod
+    def validate_start_date(cls, value):
+        if value is not None:
+            try:
+                date.fromisoformat(value)
+            except (TypeError, ValueError) as error:
+                raise ValueError("start_date must be YYYY-MM-DD.") from error
         return value
 
 
@@ -450,7 +496,7 @@ class PlanRequest(BaseModel):
 
     trip_id: str
 
-    hotel: HotelInput
+    hotel: HotelInput | None = None
 
     trip: TripInput
 
@@ -474,6 +520,20 @@ class PlanRequest(BaseModel):
         default_factory=MedicalSupportInput
     )
 
+    @model_validator(mode="after")
+    def validate_route_anchors(self):
+        if self.hotel is None:
+            if self.trip.num_days == 1 and self.trip.route_start and self.trip.route_end:
+                return self
+            if self.trip.daily_locations and len(self.trip.daily_locations) == self.trip.num_days:
+                return self
+            raise ValueError("A hotel or complete start/end location pair for each trip day is required.")
+        if (self.trip.route_start is None) != (self.trip.route_end is None):
+            raise ValueError("route_start and route_end must be supplied together.")
+        if self.trip.daily_locations is not None and len(self.trip.daily_locations) != self.trip.num_days:
+            raise ValueError("daily_locations must contain one start/end pair for every trip day.")
+        return self
+
     @field_validator(
         "trip"
     )
@@ -482,14 +542,11 @@ class PlanRequest(BaseModel):
         cls,
         value,
     ):
-
-        if (
-            value.day_end_hour
-            <= value.day_start_hour
-        ):
+        start = value.day_start_minute_of_day if value.day_start_minute_of_day is not None else value.day_start_hour * 60
+        end = value.day_end_minute_of_day if value.day_end_minute_of_day is not None else value.day_end_hour * 60
+        if end <= start:
             raise ValueError(
-                "day_end_hour must be later "
-                "than day_start_hour."
+                "Daily end time must be later than daily start time."
             )
 
         return value
@@ -597,7 +654,7 @@ def plan_itinerary(
             )
 
             request_data = (
-                request.model_dump(exclude_none=True)
+                request.model_dump(exclude_none=True, exclude_unset=True)
             )
 
             with open(
@@ -626,7 +683,16 @@ def plan_itinerary(
                 RESTAURANT_FILE: output_file_version(RESTAURANT_FILE),
             }
 
-            for script in PIPELINE_SCRIPTS:
+            # The legacy endpoint keeps its existing planner selection. The
+            # versioned C4 adapter opts into new constraints explicitly.
+            uses_spatial_temporal = request.trip.spatial_temporal_constraints
+            selected_pipeline = (
+                SPATIAL_TEMPORAL_PIPELINE_SCRIPTS
+                if uses_spatial_temporal
+                else PIPELINE_SCRIPTS
+            )
+
+            for script in selected_pipeline:
 
                 # ----------------------------------------
                 # OPTIONAL MEDICAL ACCESS STAGE
@@ -640,7 +706,7 @@ def plan_itinerary(
 
                 if (
                     script.name
-                    == "04_optimize_multi_day.py"
+                    in {"04_optimize_multi_day.py", "05_optimize_spatial_temporal.py"}
                     and request.medical_support.required
                 ):
 
@@ -813,6 +879,19 @@ def plan_itinerary(
                             load_day_route(int(day_number), previous_route_versions)
                             if route_stage_succeeded else None
                         ),
+                        **({
+                            "schedule": {
+                                "driving_time_min": int(pd.to_numeric(day_itinerary["driving_time_from_previous_min"], errors="coerce").fillna(0).sum()),
+                                "visiting_time_min": int(pd.to_numeric(day_itinerary["visit_duration_min"], errors="coerce").fillna(0).sum()),
+                                "waiting_time_min": int(pd.to_numeric(day_itinerary["waiting_min"], errors="coerce").fillna(0).sum()),
+                                "scheduled_duration_min": int(pd.to_numeric(day_itinerary["arrival_min_from_start"], errors="coerce").fillna(0).max()),
+                            },
+                            "opening_hours_uncertainty": [
+                                {"name": row.get("name"), "reason": row.get("opening_hours_note")}
+                                for row in dataframe_to_records(day_itinerary)
+                                if row.get("stop_type") == "attraction" and row.get("opening_hours_status") == "unknown"
+                            ],
+                        } if uses_spatial_temporal else {}),
                     }
                 )
 
@@ -896,10 +975,15 @@ def plan_itinerary(
                     request.trip_id,
 
                 "hotel":
-                    request.hotel.model_dump(),
+                    request.hotel.model_dump() if request.hotel else None,
 
                 "trip":
-                    request.trip.model_dump(exclude_none=True),
+                    request.trip.model_dump(exclude_none=True, exclude_unset=True),
+
+                **({
+                    "start_location": request.trip.route_start.model_dump(),
+                    "end_location": request.trip.route_end.model_dump(),
+                } if request.hotel is None and request.trip.route_start and request.trip.route_end else {}),
 
                 "medical_support":
                     medical_summary,
@@ -934,17 +1018,17 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
             "message": decision.reason,
             "required_information": [decision.reason],
         }
-    if decision.journey_type != "fixed_base_multi_day":
+    if decision.journey_type not in {"fixed_base_multi_day", "single_day"}:
         return {
             "schema_version": request.schema_version,
             "status": "unsupported",
             "journey_type": decision.journey_type,
             "message": f"{decision.journey_type} optimization is not implemented in C3 yet.",
-            "capabilities": {"implemented": False, "reason": "The current optimizer supports fixed-hotel multi-day trips only."},
+            "capabilities": {"implemented": False, "reason": "Multi-destination overnight optimization is not implemented."},
             "required_information": [],
             "not_enforced": [],
         }
-    if not request.hotel.selected_hotel_id:
+    if decision.journey_type == "fixed_base_multi_day" and not request.hotel.selected_hotel_id:
         return {
             "schema_version": request.schema_version,
             "status": "clarification_required",
@@ -952,6 +1036,37 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
             "message": "Select a recommended Component 2 hotel for fixed-base planning.",
             "required_information": ["hotel.selected_hotel_id"],
         }
+    if decision.journey_type == "single_day":
+        start = request.locations.starting_location
+        end = request.locations.final_destination
+        if start is None:
+            return {"schema_version": request.schema_version, "status": "clarification_required",
+                    "journey_type": "single_day", "message": "Provide a starting location.",
+                    "required_information": ["locations.starting_location"]}
+        if start.coordinates is None:
+            return {"schema_version": request.schema_version, "status": "clarification_required",
+                    "journey_type": "single_day", "message": "Provide coordinates for the starting location.",
+                    "required_information": ["locations.starting_location.coordinates"]}
+        if request.journey_preferences.return_to_start is True:
+            if end is not None and (end.coordinates is None or start.coordinates is None or
+                                    (start.coordinates.latitude, start.coordinates.longitude) !=
+                                    (end.coordinates.latitude, end.coordinates.longitude)):
+                return {"schema_version": request.schema_version, "status": "clarification_required",
+                        "journey_type": "single_day", "message": "return_to_start conflicts with the supplied final destination.",
+                        "required_information": ["clarify return_to_start or final destination"]}
+        elif end is None:
+            return {"schema_version": request.schema_version, "status": "clarification_required",
+                    "journey_type": "single_day", "message": "Provide a final destination or set return_to_start=true.",
+                    "required_information": ["locations.final_destination or journey_preferences.return_to_start"]}
+        elif end.coordinates is None:
+            return {"schema_version": request.schema_version, "status": "clarification_required",
+                    "journey_type": "single_day", "message": "Provide coordinates for the final destination.",
+                    "required_information": ["locations.final_destination.coordinates"]}
+    if request.constraints.require_verified_opening_hours and request.trip.start_date is None:
+        return {"schema_version": request.schema_version, "status": "clarification_required",
+                "journey_type": decision.journey_type,
+                "message": "A travel date is required to verify weekday-specific opening hours.",
+                "required_information": ["trip.start_date"]}
 
     try:
         internal, unsupported = internal_plan_payload(request)
@@ -968,13 +1083,36 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
             "itinerary": None,
         }
 
-    result = plan_itinerary(normalized)
+    try:
+        result = plan_itinerary(normalized)
+    except HTTPException as error:
+        detail = str(error.detail)
+        if "time limit without finding a feasible itinerary" in detail.lower():
+            return {"schema_version": request.schema_version, "status": "not_solved",
+                    "journey_type": decision.journey_type, "reason_code": "solver_timeout",
+                    "message": detail, "itinerary": None}
+        if any(term in detail.lower() for term in ("no feasible itinerary", "required attraction", "unavailable under opening-hour policy")):
+            return {"schema_version": request.schema_version, "status": "infeasible",
+                    "journey_type": decision.journey_type, "message": detail,
+                    "itinerary": None}
+        raise
+    enforced = ["driving mode", "OSRM road-network travel distances and durations",
+                "daily start and end times", "attraction visiting-duration estimates",
+                "restaurant ranking pipeline"]
+    if decision.journey_type == "fixed_base_multi_day":
+        enforced.append("selected hotel starts and ends each day")
+    else:
+        enforced.append("provided independent start and end locations")
+    if request.constraints.max_daily_driving_minutes is not None:
+        enforced.append("maximum daily driving duration")
+    if request.constraints.require_verified_opening_hours:
+        enforced.append("verified opening windows for scheduled attractions")
     return {
         "schema_version": request.schema_version,
         "status": "planned",
         "journey_type": decision.journey_type,
         "decision_reason": decision.reason,
-        "enforced_constraints": ["fixed selected hotel", "driving mode", "daily start and end hours", "attraction preference scores", "restaurant cuisine ranking"],
+        "enforced_constraints": enforced,
         "not_enforced": [],
         "itinerary": result,
     }

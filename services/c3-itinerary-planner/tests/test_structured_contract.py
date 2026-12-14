@@ -34,6 +34,20 @@ def fixed_request(**updates):
     return data
 
 
+def single_day_request(*, end=None, return_to_start=False, constraints=None):
+    start = {"name": "Kandy start", "coordinates": {"latitude": 7.2906, "longitude": 80.6337}}
+    locations = {"starting_location": start, "must_visit_attractions": ["Attraction A"]}
+    if end is not None:
+        locations["final_destination"] = end
+    return {
+        "schema_version": "1.0", "journey_type": "single_day",
+        "trip": {"duration_days": 1, "start_date": "2027-01-10", "end_date": "2027-01-11"},
+        "locations": locations,
+        "constraints": constraints or {"daily_start_time": "09:00", "daily_end_time": "18:00"},
+        "journey_preferences": {"return_to_start": return_to_start},
+    }
+
+
 def test_valid_fixed_base_adapts_to_existing_request():
     request = StructuredItineraryRequest.model_validate(fixed_request())
     decision = determine_journey_type(request)
@@ -46,6 +60,7 @@ def test_valid_fixed_base_adapts_to_existing_request():
     assert internal["restaurant_preferences"]["cuisine_preferences"] == {"sri_lankan": 5}
     assert internal["context"]["accommodation_nights"] == 2
     assert internal["trip_id"] != another_internal["trip_id"]
+    assert internal["trip"]["spatial_temporal_constraints"] is True
 
 
 @pytest.mark.parametrize("payload,expected", [
@@ -153,6 +168,61 @@ def test_api_fixed_base_reuses_existing_pipeline_handler(monkeypatch):
     assert response.json()["status"] == "planned"
     assert captured["request"].hotel.hotel_id == "k1"
     assert captured["request"].trip.num_days == 3
+
+
+@pytest.mark.parametrize("end,return_to_start,expected_name", [
+    ({"name": "Peradeniya", "coordinates": {"latitude": 7.27, "longitude": 80.59}}, False, "Peradeniya"),
+    (None, True, "Kandy start"),
+])
+def test_single_day_hotel_free_adapter_supports_independent_or_round_trip_anchors(end, return_to_start, expected_name):
+    request = StructuredItineraryRequest.model_validate(single_day_request(end=end, return_to_start=return_to_start))
+    internal, unsupported = internal_plan_payload(request)
+    normalized = main.PlanRequest.model_validate(internal)
+    assert not unsupported
+    assert normalized.hotel is None
+    assert normalized.trip.route_start.name == "Kandy start"
+    assert normalized.trip.route_end.name == expected_name
+    assert normalized.trip.spatial_temporal_constraints is True
+    assert normalized.trip.want_to_visit == ["Attraction A"]
+
+
+def test_single_day_api_preserves_hotel_free_request_and_daily_drive_limit(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(main, "plan_itinerary", lambda request: (captured.setdefault("request", request), {"status": "success"})[1])
+    payload = single_day_request(
+        end={"name": "Peradeniya", "coordinates": {"latitude": 7.27, "longitude": 80.59}},
+        constraints={"daily_start_time": "09:15", "daily_end_time": "18:00", "max_daily_driving_minutes": 120},
+    )
+    response = TestClient(main.app).post("/v1/itinerary/plan", json=payload)
+    assert response.status_code == 200
+    assert response.json()["status"] == "planned"
+    adapted = captured["request"]
+    assert adapted.hotel is None
+    assert adapted.trip.max_daily_driving_minutes == 120
+    assert adapted.trip.day_start_minute_of_day == 555
+    assert adapted.trip.route_end.name == "Peradeniya"
+
+
+def test_structured_api_converts_required_route_failure_to_infeasible(monkeypatch):
+    def fail(_request):
+        from fastapi import HTTPException
+        raise HTTPException(status_code=500, detail="No feasible itinerary satisfies required attraction constraints.")
+    monkeypatch.setattr(main, "plan_itinerary", fail)
+    response = TestClient(main.app).post("/v1/itinerary/plan", json=single_day_request(return_to_start=True))
+    assert response.status_code == 200
+    assert response.json()["status"] == "infeasible"
+    assert response.json()["itinerary"] is None
+
+
+def test_structured_api_does_not_call_solver_timeout_infeasible(monkeypatch):
+    def timeout(_request):
+        from fastapi import HTTPException
+        raise HTTPException(status_code=500, detail="OR-Tools reached its search time limit without finding a feasible itinerary; infeasibility was not proven.")
+    monkeypatch.setattr(main, "plan_itinerary", timeout)
+    response = TestClient(main.app).post("/v1/itinerary/plan", json=single_day_request(return_to_start=True))
+    assert response.status_code == 200
+    assert response.json()["status"] == "not_solved"
+    assert response.json()["reason_code"] == "solver_timeout"
 
 
 def test_api_does_not_run_fixed_pipeline_with_unenforced_constraints(monkeypatch):

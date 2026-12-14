@@ -144,6 +144,11 @@ if missing_columns:
         f"Missing required input columns: {sorted(missing_columns)}"
     )
 
+# Keep the source OSM value intact for the schedule optimizer. Blank or
+# unavailable values remain blank and are surfaced as unknown, never inferred.
+if "opening_hours" not in pois.columns:
+    pois["opening_hours"] = pd.NA
+
 print("\nPreparing POI interest features...")
 print("-----------------------------------------")
 print(f"POIs loaded: {len(pois)}")
@@ -274,6 +279,7 @@ output_columns = [
     "latitude",
     "longitude",
     "description",
+    "opening_hours",
 ] + category_columns + [
     "interest_category_count",
     "matched_categories"

@@ -43,11 +43,12 @@ def latest_handoff():
 def test_latest_handoff_selection_and_defaults(latest_handoff):
     original = deepcopy(latest_handoff)
     request = main.PlanRequest.model_validate(latest_handoff)
-    normalized = request.model_dump()
+    normalized = request.model_dump(exclude_unset=True)
     assert normalized["hotel"] == {"hotel_id": "ella", "name": "Ella example",
                                    "latitude": 6.86, "longitude": 81.04, "district": "Badulla"}
     assert normalized["trip"] == {"num_days": 3, "day_start_hour": 9,
-                                  "day_end_hour": 18, "travel_mode": "driving", "want_to_visit": ["Yala"]}
+                                  "day_end_hour": 18, "travel_mode": "driving", "start_date": "2026-12-20",
+                                  "want_to_visit": ["Yala"]}
     assert normalized["restaurant_preferences"] == DEFAULT_RESTAURANT_PREFERENCES
     assert normalized["medical_support"] == {"required": False, "priority": "normal"}
     assert normalized["attraction_preferences"]["nature_wildlife"] == 5
@@ -234,7 +235,7 @@ def test_ella_family(ella):
     assert adapted["attraction_preferences"]["nature_wildlife"] == 5.0
     assert sum(adapted["attraction_preferences"].values()) == 10.0
     assert ella == original
-    assert main.PlanRequest.model_validate(ella).model_dump(exclude_none=True) == adapted
+    assert main.PlanRequest.model_validate(ella).model_dump(exclude_none=True, exclude_unset=True) == adapted
 
 
 @pytest.mark.parametrize("interest,category", [
@@ -359,7 +360,7 @@ def isolated_pipeline(monkeypatch, tmp_path):
 
 
 def refresh_pipeline_output(script):
-    if script.name == "04_optimize_multi_day.py":
+    if script.name in {"04_optimize_multi_day.py", "05_optimize_spatial_temporal.py"}:
         path = main.ITINERARY_FILE
         path.write_text(path.read_text(encoding="utf-8") + "", encoding="utf-8")
         stamp = time.time_ns() + 1_000_000_000

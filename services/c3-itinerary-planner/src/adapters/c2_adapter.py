@@ -118,6 +118,12 @@ def adapt_c2_handoff(payload: dict) -> dict:
         needs = [n.strip().lower() for n in _string_list(health.get("needs", []), "health.needs")
                  if n.strip().lower() in SUPPORTED_HEALTH_NEEDS]
     schedule = {"num_days": num_days, "day_start_hour": 9, "day_end_hour": 18, "travel_mode": "driving"}
+    if isinstance(trip.get("check_in"), str):
+        try:
+            date.fromisoformat(trip["check_in"])
+            schedule["start_date"] = trip["check_in"]
+        except ValueError:
+            pass
     if trip.get("want_to_visit") is not None:
         schedule["want_to_visit"] = deepcopy(_string_list(trip["want_to_visit"], "trip.want_to_visit"))
     context.update({

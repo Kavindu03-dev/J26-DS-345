@@ -85,6 +85,7 @@ class TravelConstraints(BaseModel):
     max_daily_driving_minutes: int | None = Field(default=None, strict=True, gt=0, le=1440)
     transportation_mode: str = "driving"
     accessibility_requirements: list[str] = Field(default_factory=list, max_length=30)
+    require_verified_opening_hours: bool = False
 
     @model_validator(mode="after")
     def time_window(self):
@@ -92,6 +93,10 @@ class TravelConstraints(BaseModel):
             raise ValueError("daily time windows must be local times without a timezone offset.")
         if self.daily_end_time <= self.daily_start_time:
             raise ValueError("daily_end_time must be later than daily_start_time on the same day.")
+        window = (self.daily_end_time.hour * 60 + self.daily_end_time.minute
+                  - self.daily_start_time.hour * 60 - self.daily_start_time.minute)
+        if self.max_daily_driving_minutes is not None and self.max_daily_driving_minutes > window:
+            raise ValueError("max_daily_driving_minutes cannot exceed the daily time window.")
         return self
 
 
@@ -172,17 +177,44 @@ class StructuredItineraryRequest(BaseModel):
         return self
 
 
-def internal_plan_payload(request: StructuredItineraryRequest) -> dict:
-    """Translate only enforceable fields to the existing pipeline contract."""
+def internal_plan_payload(request: StructuredItineraryRequest) -> tuple[dict, list[str]]:
+    """Translate the validated request without inventing accommodation."""
     from .adapters.c2_adapter import DEFAULT_RESTAURANT_PREFERENCES, INTEREST_CATEGORIES, map_interests_to_preferences
+    from .journey_type import determine_journey_type
+    decision = determine_journey_type(request)
     hotel = request.hotel
-    if hotel.selected_hotel_id is None:
-        raise ValueError("Select a Component 2 recommended hotel before fixed-base planning.")
-    selected = next(h for h in hotel.recommended_hotels if h.hotel_id == hotel.selected_hotel_id)
-    hotel_town = " ".join(selected.town.split()).casefold()
-    district = {"ella": "Badulla", "kandy": "Kandy", "colombo": "Colombo", "galle": "Galle", "galle fort": "Galle"}.get(hotel_town)
-    if district is None:
-        raise ValueError(f"Cannot resolve a supported C3 district for selected hotel town {selected.town!r}.")
+    selected = None
+    hotel_payload = None
+    route_start = route_end = None
+    hotel_town = None
+    if decision.journey_type == "fixed_base_multi_day":
+        if hotel.selected_hotel_id is None:
+            raise ValueError("Select a Component 2 recommended hotel before fixed-base planning.")
+        selected = next(h for h in hotel.recommended_hotels if h.hotel_id == hotel.selected_hotel_id)
+        hotel_town = " ".join(selected.town.split()).casefold()
+        district = {"ella": "Badulla", "kandy": "Kandy", "colombo": "Colombo", "galle": "Galle", "galle fort": "Galle"}.get(hotel_town)
+        if district is None:
+            raise ValueError(f"Cannot resolve a supported C3 district for selected hotel town {selected.town!r}.")
+        hotel_payload = {"hotel_id": selected.hotel_id, "name": selected.name, "latitude": selected.latitude,
+                         "longitude": selected.longitude, "district": district}
+    elif decision.journey_type == "single_day":
+        start = request.locations.starting_location
+        end = request.locations.final_destination
+        if start is None or start.coordinates is None:
+            raise ValueError("A single-day starting location with coordinates is required.")
+        if request.journey_preferences.return_to_start is True:
+            if end is not None:
+                if end.coordinates is None or (start.coordinates.latitude, start.coordinates.longitude) != (end.coordinates.latitude, end.coordinates.longitude):
+                    raise ValueError("return_to_start=true conflicts with a different or unverifiable final destination.")
+            end = start
+        elif end is None:
+            raise ValueError("Supply a final destination or set return_to_start=true.")
+        if end.coordinates is None:
+            raise ValueError("A single-day final destination with coordinates is required.")
+        route_start = {"name": start.name, "latitude": start.coordinates.latitude, "longitude": start.coordinates.longitude}
+        route_end = {"name": end.name, "latitude": end.coordinates.latitude, "longitude": end.coordinates.longitude}
+    else:
+        raise ValueError("This journey type is not supported by the current optimizer.")
     interests = request.preferences.attraction_interests
     attraction = map_interests_to_preferences(interests)
     for category, score in request.preferences.attraction_categories.items():
@@ -197,12 +229,8 @@ def internal_plan_payload(request: StructuredItineraryRequest) -> dict:
     unknown_interests = [item for item in interests if item.strip().lower() not in INTEREST_CATEGORIES]
     if unknown_interests:
         unsupported.append("unmapped attraction interests: " + ", ".join(unknown_interests))
-    if request.locations.must_visit_attractions:
-        unsupported.append("mandatory attraction inclusion")
     if request.locations.flexible_visiting_order is False:
         unsupported.append("fixed destination visiting order")
-    if request.constraints.max_daily_driving_minutes is not None:
-        unsupported.append("maximum daily driving duration")
     if request.constraints.accessibility_requirements:
         unsupported.append("accessibility-constrained optimization")
     if request.preferences.dietary_requirements:
@@ -217,27 +245,43 @@ def internal_plan_payload(request: StructuredItineraryRequest) -> dict:
         unsupported.append("medical-requirement-aware optimization")
     if request.locations.requested_destinations:
         unsupported.append("requested destination inclusion")
-    for label, location, endpoint in (
-        ("starting", request.locations.starting_location, "starts"),
-        ("final", request.locations.final_destination, "returns to"),
-    ):
-        if location and " ".join(location.name.split()).casefold() != hotel_town:
-            unsupported.append(f"custom {label} location (pipeline {endpoint} the selected hotel)")
-        elif location and location.coordinates and (
-            location.coordinates.latitude != selected.latitude or location.coordinates.longitude != selected.longitude
-        ):
-            unsupported.append(f"custom {label} coordinates (pipeline {endpoint} the selected hotel)")
-    if request.constraints.daily_start_time.minute or request.constraints.daily_end_time.minute:
-        unsupported.append("minute-level daily time windows")
-    if request.journey_preferences.return_to_start is False:
-        unsupported.append("ending away from the selected hotel")
-    if request.journey_preferences.same_hotel is False:
-        unsupported.append("changing accommodation during the trip")
+    if decision.journey_type == "fixed_base_multi_day":
+        for label, location, endpoint in (("starting", request.locations.starting_location, "starts"),
+                                          ("final", request.locations.final_destination, "returns to")):
+            if location and " ".join(location.name.split()).casefold() != hotel_town:
+                unsupported.append(f"custom {label} location (pipeline {endpoint} the selected hotel)")
+            elif location and location.coordinates and (location.coordinates.latitude != selected.latitude
+                                                        or location.coordinates.longitude != selected.longitude):
+                unsupported.append(f"custom {label} coordinates (pipeline {endpoint} the selected hotel)")
+        if request.journey_preferences.return_to_start is False:
+            unsupported.append("ending away from the selected hotel")
+        if request.journey_preferences.same_hotel is False:
+            unsupported.append("changing accommodation during the trip")
+    if request.constraints.require_verified_opening_hours and request.trip.start_date is None:
+        raise ValueError("Provide trip.start_date to verify weekday-specific attraction hours.")
+
+    start_minute = request.constraints.daily_start_time.hour * 60 + request.constraints.daily_start_time.minute
+    end_minute = request.constraints.daily_end_time.hour * 60 + request.constraints.daily_end_time.minute
+    trip_payload = {
+        "num_days": request.trip.duration_days,
+        "day_start_hour": request.constraints.daily_start_time.hour,
+        "day_end_hour": request.constraints.daily_end_time.hour,
+        "day_start_minute_of_day": start_minute,
+        "day_end_minute_of_day": end_minute,
+        "max_daily_driving_minutes": request.constraints.max_daily_driving_minutes,
+        "require_verified_opening_hours": request.constraints.require_verified_opening_hours,
+        "start_date": request.trip.start_date.isoformat() if request.trip.start_date else None,
+        "travel_mode": "driving",
+        "spatial_temporal_constraints": True,
+    }
+    if request.locations.must_visit_attractions:
+        trip_payload["want_to_visit"] = list(request.locations.must_visit_attractions)
+    if route_start is not None:
+        trip_payload.update(route_start=route_start, route_end=route_end)
     internal = {
         "trip_id": f"C3_V1_{uuid4().hex}",
-        "hotel": {"hotel_id": selected.hotel_id, "name": selected.name, "latitude": selected.latitude, "longitude": selected.longitude, "district": district},
-        "trip": {"num_days": request.trip.duration_days, "day_start_hour": request.constraints.daily_start_time.hour,
-                 "day_end_hour": request.constraints.daily_end_time.hour, "travel_mode": "driving"},
+        "hotel": hotel_payload,
+        "trip": trip_payload,
         "attraction_preferences": attraction,
         "restaurant_preferences": restaurants,
         "medical_support": {"required": False, "priority": "normal"},
@@ -248,8 +292,9 @@ def internal_plan_payload(request: StructuredItineraryRequest) -> dict:
                     "party_size": request.trip.party_size, "travel_style": request.trip.travel_style,
                     "total_budget": request.trip.total_budget, "currency": request.trip.currency,
                     "requested_destinations": [d.model_dump() for d in request.locations.requested_destinations],
-                    "selected_hotel_town": selected.town, "selected_hotel_price_per_night": selected.price_per_night,
-                    "selected_hotel_total_cost": selected.total_accommodation_cost,
+                    "selected_hotel_town": selected.town if selected else None,
+                    "selected_hotel_price_per_night": selected.price_per_night if selected else None,
+                    "selected_hotel_total_cost": selected.total_accommodation_cost if selected else None,
                     "health_consent_given": request.health.consent_given,
                     "health_requirements": request.health.medical_requirements if request.health.consent_given else [],
                     "dietary_requirements": request.preferences.dietary_requirements,
