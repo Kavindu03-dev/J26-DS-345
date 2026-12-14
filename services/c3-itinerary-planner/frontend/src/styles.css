@@ -1371,4 +1371,43 @@ small {
 .planning-defaults { font-size: 11px; line-height: 1.6; margin: 14px 0 8px; }
 .selection-prompt { margin: 18px 0 0; }
 .conversation-panel .generate-button { margin-top: 18px; }
+.controls-column { min-width: 0; }
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 9px; background: #e9eee8; }
+.mode-switch button { min-height: 38px; border: 0; border-radius: 6px; padding: 7px 9px; background: transparent; color: #60736a; font-size: 10px; font-weight: 650; line-height: 1.4; }
+.mode-switch button.active { color: var(--green); background: white; box-shadow: 0 1px 4px #1e443813; }
+.mode-switch button:disabled { opacity: .65; }
+.live-trip-form .control-heading { margin-bottom: 17px; }
+.live-trip-form .control-heading h2 { font-size: 17px; }
+.live-trip-form .control-heading p { margin-top: 4px; }
+.trip-form-fields { display: grid; grid-template-columns: 1fr; gap: 11px; min-width: 0; padding: 0; margin: 0; border: 0; }
+.trip-field { display: grid; gap: 5px; min-width: 0; color: #5f7169; font-size: 10px; font-weight: 600; }
+.trip-field b { color: var(--orange); }
+.trip-field input:not([type='checkbox']), .trip-field select, .trip-field textarea { width: 100%; min-height: 35px; padding: 8px; border: 1px solid #d7e1d6; border-radius: 6px; background: #fbfcf9; color: var(--ink); font-size: 11px; font-weight: 450; }
+.trip-field textarea { resize: vertical; }
+.trip-field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; }
+.form-hint { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.trip-choice-group { min-width: 0; padding: 9px; margin: 0; border: 1px solid var(--line); border-radius: 7px; }
+.trip-choice-group legend { padding: 0 4px; color: #5f7169; font-size: 10px; font-weight: 650; }
+.trip-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 5px; }
+.trip-choice { display: flex; align-items: flex-start; gap: 6px; color: #53665d; font-size: 10px; line-height: 1.4; }
+.trip-choice input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--green); }
+.trip-fixed-dates { padding: 2px 0; }
+.live-trip-form .generate-button { margin-top: 14px; }
+.live-trip-form .generate-button:disabled, .live-panel .generate-button:disabled { cursor: wait; }
+.inline-error { padding: 9px 10px; margin-top: 10px; border: 1px solid #e6c7b8; border-radius: 6px; background: #fff8f4; color: #81432b; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.hotel-recommendations { padding-top: 18px; margin-top: 20px; border-top: 1px solid var(--line); }
+.recommendation-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.recommendation-heading h3 { margin: 3px 0 0; }
+.hotel-rank { flex: 0 0 auto; padding: 4px 6px; border-radius: 5px; background: #edf3eb; color: var(--green); font-size: 9px; font-weight: 700; }
+.live-hotel-heading { display: flex; align-items: flex-start; gap: 7px; }
+.live-hotel-heading h4 { min-width: 0; }
+.hotel-photo { display: block; width: 100%; max-height: 135px; margin: 0 0 11px; border-radius: 7px; object-fit: cover; }
+.hotel-booking-link { display: inline-block; margin: 0 0 10px; color: var(--green); font-size: 10px; font-weight: 650; }
+.recommendation-explanation { margin: 0 0 8px; color: #566b61; font-size: 10px; line-height: 1.55; }
+.hotel-unavailable-reason { padding: 8px; margin: 8px 0 0; border-radius: 6px; background: #f8f1eb; color: #7e492e; font-size: 10px; line-height: 1.5; }
+.hotel-choice.unavailable { background: #fbfaf8; }
+.hotel-choice.unavailable .select-hotel { cursor: not-allowed; }
+@media(max-width:800px) {
+  .mode-switch button { font-size: 9px; padding: 7px 5px; }
+}
 @media (min-width: 801px) { .workspace { grid-template-columns: 320px minmax(0, 1fr); } }

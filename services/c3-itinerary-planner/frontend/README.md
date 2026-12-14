@@ -1,7 +1,33 @@
-﻿# Component 3 conversation demo
+# Component 3 itinerary planner
 
-Requirements: Node.js 20.19+ or 22.12+, C3 on port 8003, OSRM on port 5000,
-and the existing pipeline datasets/dependencies.
+Requirements: Node.js 20.19+ or 22.12+, Component 2 on port 8002, C3 on port
+8003, OSRM on port 5000, and the existing C2/C3 datasets and dependencies.
+
+## Start the services
+
+Start C2 in one terminal:
+
+```powershell
+cd D:\RP\J26-DS-345\services\c2-hotel-recommender
+pip install -r requirements.txt
+uvicorn src.main:app --port 8002
+```
+
+C2 needs its external hotel/model data. Configure `C2_DATA_DIR` and
+`C2_EXTRA_DIR` as documented in `services/c2-hotel-recommender/README.md`.
+
+Start C3 in another terminal:
+
+```powershell
+cd D:\RP\J26-DS-345\services\c3-itinerary-planner
+pip install -r requirements.txt
+uvicorn src.main:app --port 8003
+```
+
+C3 planning also needs the local pipeline datasets and an OSRM server on port
+5000. The routing scripts currently use `http://localhost:5000`.
+
+Start the frontend in a third terminal:
 
 ```powershell
 cd D:\RP\J26-DS-345\services\c3-itinerary-planner\frontend
@@ -9,35 +35,54 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL. Choose a **Demo Conversation Scenario**, explicitly select a
-hotel, then click **Generate Optimized Itinerary**. No hotel is selected and no
-request is sent on initial load. Changing scenario or hotel clears all results.
-The flow represents Conversation → C2 Recommendations → Hotel Selection → C3
-Planning → Results. Conversation text and hotel lists are predefined examples;
-there is no live C4 chatbot or C2 API call.
+Open the Vite URL printed in the terminal.
 
-`src/data/demoScenarios.js` contains actual C2-shaped `for_c3` examples, with two
-hotel choices per area. Hotel names, IDs, towns and coordinates are copied from
-`services/c1-review-engine/data/hotel_aspect_profiles.csv` (repository-relative).
-Demo order is predefined, not a computed C2 ranking. Pricing, booking metadata,
-photos and hospital distances are null because verified values are unavailable.
-The shared three-night dates and party/interests are fictional traveler inputs,
-not facts about hotels. No datasets were edited.
+Run the frontend integration tests and production build with `npm test` and
+`npm run build` from the `frontend` directory.
 
-The client submits `{for_c3, selected_hotel_id}` to `/api/plan-itinerary`.
-The C3 adapter generates the trip ID and uses its existing interest mapping and
-restaurant defaults. Driving and 09:00–18:00 are explicitly C3 defaults. Health
-needs are not shared in these examples; medical optimization remains off.
-See [C2 handoff contract](../C2_HANDOFF.md) for the bridge rules.
+## Use live recommendations
 
-The Vite proxy forwards `/api` to `http://127.0.0.1:8003` (localhost over IPv4),
-with a five-minute pipeline timeout. `npm run build` writes ignored `dist/`;
-production hosting needs an equivalent reverse proxy. Requests are serialized
-by the existing backend lock.
+The initial mode is **Live Hotel Recommendations**. Enter structured trip
+preferences to call C2's `POST /recommendations`, select an available hotel,
+then generate the itinerary. C3 forwards the returned `for_c3` object and the
+selected hotel ID to its existing planner endpoint. The live workflow does not
+use C2's NLP endpoint or require Ollama.
 
-All map, itinerary, metric and restaurant panels use the latest API response.
-Day tabs update the selected route and details. Missing route metrics show N/A;
-missing geometry leaves markers only. Optional restaurant detours are excluded
-from route totals. ABSA aspects are shown only when present, never as invented
-zeros. Medical indicators describe access, not safety or guaranteed response.
-OpenStreetMap tiles and optional Google Fonts require internet access.
+C3 supports trips of 1–14 days. Hotel recommendations with missing or invalid
+coordinates, duplicate IDs, or towns outside C3's supported Ella, Kandy,
+Colombo, and Galle areas remain visible with an explanation and cannot be
+selected. The UI never chooses a hotel automatically.
+
+## Demo scenarios
+
+**Demo Scenarios** remains available as an optional example mode. Its
+predefined hotels are not presented as live C2 results. The samples in
+`src/data/demoScenarios.js` contain C2-shaped `for_c3` objects; names, IDs,
+towns, and coordinates were copied from repository hotel-profile data. Demo
+ordering, example party details, and preferences are not current C2 output.
+
+Changing mode, running a new hotel search, or changing the demo scenario clears
+the previous selection and itinerary so old results are not associated with a
+new request.
+
+## API proxy settings
+
+The Vite proxy strips `/c2-api` and forwards to C2, and strips `/api` and
+forwards to C3. Defaults are `http://127.0.0.1:8002` and
+`http://127.0.0.1:8003`. Override them in `frontend/.env.local`:
+
+```dotenv
+C2_API_TARGET=http://127.0.0.1:8002
+C3_API_TARGET=http://127.0.0.1:8003
+```
+
+Restart Vite after changing targets. Proxying keeps browser requests
+same-origin; C2 CORS settings do not need changes. Production hosting for the
+built static frontend must provide equivalent `/c2-api/*` and `/api/*`
+reverse-proxy routes to C2 and C3. `npm run build` writes the ignored `dist/`
+folder.
+
+The itinerary map, route metrics, attraction details, and restaurant panels
+continue to use the C3 API response. OSM map tiles and optional Google Fonts
+require internet access. C3 planning requests are serialized by its existing
+backend lock.
