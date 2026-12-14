@@ -77,9 +77,13 @@ def adapt_c2_handoff(payload: dict) -> dict:
     district = TOWN_DISTRICTS.get(" ".join(town.lower().split())) if isinstance(town, str) else None
     if district is None:
         raise ValueError(f"Cannot resolve district for selected hotel town {town!r}; supported areas: Ella, Kandy, Colombo, Galle.")
-    trip = handoff.get("trip")
+    legacy_trip = handoff.get("trip")
+    renamed_trip = handoff.get("tourist_trip_details")
+    if legacy_trip is not None and renamed_trip is not None and legacy_trip != renamed_trip:
+        raise ValueError("for_c3.trip and for_c3.tourist_trip_details conflict; provide only one authoritative trip object.")
+    trip = renamed_trip if renamed_trip is not None else legacy_trip
     if not isinstance(trip, dict):
-        raise ValueError("for_c3.trip must be an object.")
+        raise ValueError("for_c3.trip (or verified alias tourist_trip_details) must be an object.")
     try:
         num_days = derive_num_days(trip.get("check_in"), trip.get("check_out"))
         day_source = "dates"

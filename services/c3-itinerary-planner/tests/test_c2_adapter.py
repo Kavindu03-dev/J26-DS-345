@@ -2,6 +2,8 @@
 
 from copy import deepcopy
 import json
+import os
+import time
 
 from fastapi.testclient import TestClient
 import pytest
@@ -145,7 +147,7 @@ def test_latest_no_consent_ignores_even_invalid_needs(latest_handoff):
 def test_latest_api_normalizes_before_pipeline(latest_handoff, isolated_pipeline):
     client, calls = isolated_pipeline
     response = client.post("/plan-itinerary", json=latest_handoff)
-    assert response.status_code == 200
+    assert response.status_code == 200, response.json()
     saved = json.loads(main.INPUT_FILE.read_text(encoding="utf-8"))
     assert saved["hotel"]["hotel_id"] == latest_handoff["selected_hotel_id"]
     assert response.json()["trip_id"] == saved["trip_id"]
@@ -349,8 +351,24 @@ def isolated_pipeline(monkeypatch, tmp_path):
     monkeypatch.setattr(main, "ITINERARY_FILE", itinerary)
     monkeypatch.setattr(main, "RESTAURANT_FILE", restaurants)
     calls = []
-    monkeypatch.setattr(main, "run_script", lambda script: calls.append(script))
+    def run(script):
+        calls.append(script)
+        refresh_pipeline_output(script)
+    monkeypatch.setattr(main, "run_script", run)
     return TestClient(main.app), calls
+
+
+def refresh_pipeline_output(script):
+    if script.name == "04_optimize_multi_day.py":
+        path = main.ITINERARY_FILE
+        path.write_text(path.read_text(encoding="utf-8") + "", encoding="utf-8")
+        stamp = time.time_ns() + 1_000_000_000
+        os.utime(path, ns=(stamp, stamp))
+    elif script.name == "06_rank_restaurants_with_absa.py":
+        path = main.RESTAURANT_FILE
+        path.write_text(path.read_text(encoding="utf-8") + "", encoding="utf-8")
+        stamp = time.time_ns() + 1_000_000_000
+        os.utime(path, ns=(stamp, stamp))
 
 
 def test_api_external_input_persists_metadata_and_skips_medical(ella, isolated_pipeline):
@@ -442,6 +460,7 @@ def test_routes_match_days_and_preserve_existing_response(route_pipeline, intern
 
     def run(script):
         calls.append(script)
+        refresh_pipeline_output(script)
         if script.name == "03_build_route_geometry.py":
             # Deliberately generate in reverse order.
             for day in (2, 1):
@@ -497,6 +516,7 @@ def test_unavailable_routes_are_null(route_pipeline, internal_request, monkeypat
 
     def run(script):
         calls.append(script)
+        refresh_pipeline_output(script)
         if script.name == "03_build_route_geometry.py":
             if route_state == "mismatched":
                 write_route(1, feature_day=2)
@@ -513,7 +533,7 @@ def test_unavailable_routes_are_null(route_pipeline, internal_request, monkeypat
 
     monkeypatch.setattr(main, "run_script", run)
     response = client.post("/plan-itinerary", json=internal_request)
-    assert response.status_code == 200
+    assert response.status_code == 200, response.json()
     days = response.json()["days"]
     assert days[0]["route"] is None
     if route_state == "skipped":
@@ -527,12 +547,15 @@ def test_second_request_does_not_reuse_first_request_route(route_pipeline, inter
     client, calls = route_pipeline
 
     def run(script):
+        refresh_pipeline_output(script)
         if script.name == "03_build_route_geometry.py":
             write_route(1)
 
     monkeypatch.setattr(main, "run_script", run)
-    assert client.post("/plan-itinerary", json=internal_request).json()["days"][0]["route"] is not None
+    first_response = client.post("/plan-itinerary", json=internal_request)
+    assert first_response.status_code == 200, first_response.json()
+    assert first_response.json()["days"][0]["route"] is not None
     monkeypatch.setattr(main, "run_script", lambda script: calls.append(script))
     response = client.post("/plan-itinerary", json=internal_request)
-    assert response.status_code == 200
-    assert all(day["route"] is None for day in response.json()["days"])
+    assert response.status_code == 500
+    assert "was not regenerated" in response.json()["detail"]
