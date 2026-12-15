@@ -1,6 +1,7 @@
 """Versioned structured request contract for Component 4 to Component 3."""
 
 from datetime import date, time
+from decimal import Decimal
 import math
 import os
 from typing import Literal
@@ -80,6 +81,143 @@ class TouristPreferences(BaseModel):
         return self
 
 
+class TransportationCostAssumption(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    method: Literal["per_km", "fuel", "fixed_trip", "fixed_daily"]
+    cost_per_km: Decimal | None = None
+    fuel_price_per_litre: Decimal | None = None
+    fuel_efficiency_km_per_litre: Decimal | None = None
+    amount: Decimal | None = None
+    vehicle_quantity: int | None = Field(default=None, strict=True, ge=1, le=20)
+    day_number: int | None = Field(default=None, strict=True, ge=1, le=14)
+
+    @model_validator(mode="after")
+    def method_parameters(self):
+        values = (self.cost_per_km, self.fuel_price_per_litre, self.fuel_efficiency_km_per_litre, self.amount)
+        if any(value is not None and (not value.is_finite() or value < 0) for value in values):
+            raise ValueError("transport cost amounts must be finite and non-negative")
+        if self.method == "per_km":
+            valid = self.cost_per_km is not None and self.vehicle_quantity is not None and self.fuel_price_per_litre is None and self.fuel_efficiency_km_per_litre is None and self.amount is None and self.day_number is None
+        elif self.method == "fuel":
+            valid = self.fuel_price_per_litre is not None and self.fuel_price_per_litre > 0 and self.fuel_efficiency_km_per_litre is not None and self.fuel_efficiency_km_per_litre > 0 and self.vehicle_quantity is not None and self.cost_per_km is None and self.amount is None and self.day_number is None
+        elif self.method == "fixed_trip":
+            valid = self.amount is not None and self.cost_per_km is None and self.fuel_price_per_litre is None and self.fuel_efficiency_km_per_litre is None and self.day_number is None and self.vehicle_quantity is None
+        else:
+            valid = self.amount is not None and self.day_number is not None and self.cost_per_km is None and self.fuel_price_per_litre is None and self.fuel_efficiency_km_per_litre is None and self.vehicle_quantity is None
+        if not valid:
+            raise ValueError("provide only the parameters required by the selected transportation method")
+        return self
+
+
+class AttractionCostEstimate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    poi_id: str = Field(min_length=1, max_length=200)
+    amount: Decimal
+    pricing_basis: Literal["per_person", "per_group"]
+    currency: str = Field(default="LKR", pattern=r"^[A-Za-z]{3}$")
+
+    @model_validator(mode="after")
+    def valid_money(self):
+        if not self.amount.is_finite() or self.amount < 0:
+            raise ValueError("attraction estimate must be finite and non-negative")
+        self.currency = self.currency.upper()
+        return self
+
+
+class MealCostEstimate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    amount: Decimal
+    pricing_basis: Literal["per_person_per_meal", "per_group_per_meal", "per_person_daily", "per_group_daily", "per_person_trip", "per_group_trip"]
+    quantity: int = Field(default=1, strict=True, ge=1, le=1000)
+    day_number: int | None = Field(default=None, strict=True, ge=1, le=14)
+    currency: str = Field(default="LKR", pattern=r"^[A-Za-z]{3}$")
+
+    @model_validator(mode="after")
+    def valid_money(self):
+        if not self.amount.is_finite() or self.amount < 0:
+            raise ValueError("meal estimate must be finite and non-negative")
+        self.currency = self.currency.upper()
+        if self.pricing_basis.endswith("daily") and self.day_number is None:
+            raise ValueError("daily meal estimates require day_number")
+        if not self.pricing_basis.endswith("daily") and self.day_number is not None:
+            raise ValueError("day_number is only valid for a daily meal estimate")
+        return self
+
+
+class AccommodationCostEstimate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    overnight_requirement_id: str | None = None
+    selected_hotel_id: str | None = None
+    amount: Decimal
+    pricing_basis: Literal["per_night_per_room", "per_stay"]
+    room_quantity: int | None = Field(default=None, strict=True, ge=1, le=20)
+    night_quantity: int | None = Field(default=None, strict=True, ge=1, le=30)
+    currency: str = Field(default="LKR", pattern=r"^[A-Za-z]{3}$")
+
+    @model_validator(mode="after")
+    def valid_money(self):
+        if not self.amount.is_finite() or self.amount < 0:
+            raise ValueError("accommodation estimate must be finite and non-negative")
+        self.currency = self.currency.upper()
+        if self.pricing_basis == "per_night_per_room" and (self.room_quantity is None or self.night_quantity is None):
+            raise ValueError("per-night accommodation estimates require room_quantity and night_quantity")
+        return self
+
+
+class OtherCostEstimate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1, max_length=120)
+    amount: Decimal
+    pricing_basis: Literal["per_person", "per_group", "per_vehicle", "fixed"]
+    quantity: int | None = Field(default=None, strict=True, ge=1, le=1000)
+    day_number: int | None = Field(default=None, strict=True, ge=1, le=14)
+    currency: str = Field(default="LKR", pattern=r"^[A-Za-z]{3}$")
+
+    @model_validator(mode="after")
+    def valid_money(self):
+        if not self.amount.is_finite() or self.amount < 0:
+            raise ValueError("other cost estimate must be finite and non-negative")
+        self.currency = self.currency.upper()
+        if self.pricing_basis == "per_vehicle" and self.quantity is None:
+            raise ValueError("per-vehicle costs require an explicitly supplied vehicle quantity")
+        if self.quantity is None:
+            self.quantity = 1
+        return self
+
+
+class CostAssumptions(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    currency: str = Field(default="LKR", pattern=r"^[A-Za-z]{3}$")
+    fixture_label: str | None = Field(default=None, min_length=3, max_length=160)
+    transportation: TransportationCostAssumption | None = None
+    daily_transportation_costs: list[TransportationCostAssumption] = Field(default_factory=list, max_length=14)
+    attraction_estimates: list[AttractionCostEstimate] = Field(default_factory=list, max_length=500)
+    meal_estimates: list[MealCostEstimate] = Field(default_factory=list, max_length=42)
+    accommodation_estimates: list[AccommodationCostEstimate] = Field(default_factory=list, max_length=14)
+    other_expenses: list[OtherCostEstimate] = Field(default_factory=list, max_length=100)
+    fixed_hotel_room_quantity: int | None = Field(default=None, strict=True, ge=1, le=20)
+    meal_estimates_complete: bool = False
+    other_expenses_complete: bool = False
+
+    @model_validator(mode="after")
+    def currency_and_unique_costs(self):
+        self.currency = self.currency.upper()
+        if any(item.method != "fixed_daily" for item in self.daily_transportation_costs):
+            raise ValueError("daily_transportation_costs accept only fixed_daily records")
+        daily_numbers = [item.day_number for item in self.daily_transportation_costs]
+        if len(daily_numbers) != len(set(daily_numbers)):
+            raise ValueError("daily transportation cost day_number values must be unique")
+        if self.daily_transportation_costs and self.transportation is not None:
+            raise ValueError("use either transportation or daily_transportation_costs, not both")
+        ids = [item.poi_id for item in self.attraction_estimates]
+        if len(ids) != len(set(ids)):
+            raise ValueError("attraction estimate poi_id values must be unique")
+        night_ids = [item.overnight_requirement_id for item in self.accommodation_estimates if item.overnight_requirement_id]
+        if len(night_ids) != len(set(night_ids)):
+            raise ValueError("accommodation estimate requirement IDs must be unique")
+        return self
+
+
 class TravelConstraints(BaseModel):
     model_config = ConfigDict(extra="forbid")
     daily_start_time: time = time(9, 0)
@@ -126,6 +264,7 @@ class RecommendedHotel(BaseModel):
     latitude: float = Field(strict=True, ge=-90, le=90, allow_inf_nan=False)
     longitude: float = Field(strict=True, ge=-180, le=180, allow_inf_nan=False)
     price_per_night: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
+    price_pricing_basis: Literal["per_room_per_night", "per_stay_per_night"] | None = None
     total_accommodation_cost: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
     accessibility_information: list[str] = Field(default_factory=list)
     nearest_hospital_km: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
@@ -168,7 +307,7 @@ class HealthPreferences(BaseModel):
 
 class StructuredItineraryRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    schema_version: Literal["1.0"] = "1.0"
+    schema_version: Literal["1.0", "1.1"] = "1.0"
     journey_type: Literal["single_day", "fixed_base_multi_day", "multi_destination"] | None = None
     trip: TripDetails
     locations: Locations = Field(default_factory=Locations)
@@ -177,6 +316,8 @@ class StructuredItineraryRequest(BaseModel):
     journey_preferences: JourneyPreferences = Field(default_factory=JourneyPreferences)
     hotel: HotelInformation = Field(default_factory=HotelInformation)
     health: HealthPreferences = Field(default_factory=HealthPreferences)
+    budget_assessment_mode: Literal["advisory"] | None = None
+    cost_assumptions: CostAssumptions | None = None
 
     @model_validator(mode="after")
     def requirements(self):
@@ -184,6 +325,12 @@ class StructuredItineraryRequest(BaseModel):
             raise ValueError("Only driving transportation_mode is currently supported.")
         if self.preferences.meal_budget is not None and self.trip.currency != "LKR":
             raise ValueError("meal_budget requires currency=LKR; currency conversion is unsupported.")
+        if self.cost_assumptions:
+            day_numbers = [item.day_number for item in self.cost_assumptions.daily_transportation_costs]
+            day_numbers += [item.day_number for item in self.cost_assumptions.meal_estimates if item.day_number is not None]
+            day_numbers += [item.day_number for item in self.cost_assumptions.other_expenses if item.day_number is not None]
+            if any(day > self.trip.duration_days for day in day_numbers):
+                raise ValueError("cost assumption day_number cannot exceed trip.duration_days")
         return self
 
 
@@ -204,8 +351,10 @@ class ConfirmedAccommodation(BaseModel):
     hotel_town: str = Field(min_length=1, max_length=160)
     hotel_latitude: float = Field(strict=True, ge=-90, le=90, allow_inf_nan=False)
     hotel_longitude: float = Field(strict=True, ge=-180, le=180, allow_inf_nan=False)
-    price_per_night: float | None = Field(default=None, strict=True, gt=0, allow_inf_nan=False)
-    total_accommodation_cost: float | None = Field(default=None, strict=True, gt=0, allow_inf_nan=False)
+    price_per_night: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
+    price_pricing_basis: Literal["per_room_per_night", "per_stay_per_night"] | None = None
+    total_accommodation_cost: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
+    room_quantity: int | None = Field(default=None, strict=True, ge=1, le=20)
     currency: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
     accessibility_information: list[str] = Field(default_factory=list, max_length=50)
     nearest_hospital_name: str | None = Field(default=None, max_length=200)
@@ -325,9 +474,9 @@ def internal_plan_payload(request: StructuredItineraryRequest, *, multi_destinat
         unsupported.append("accessibility-constrained optimization")
     if request.preferences.dietary_requirements:
         unsupported.append("dietary filtering")
-    if request.preferences.meal_budget is not None:
+    if request.preferences.meal_budget is not None and request.budget_assessment_mode != "advisory":
         unsupported.append("meal-budget optimization")
-    if request.trip.total_budget is not None:
+    if request.trip.total_budget is not None and request.budget_assessment_mode != "advisory":
         unsupported.append("trip-budget optimization")
     if request.trip.travel_style:
         unsupported.append("travel-style preference optimization")

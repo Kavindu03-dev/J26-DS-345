@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from .adapters.c2_adapter import adapt_c2_handoff, adapt_c2_to_c3
 from .c4_contract import (AccommodationConfirmationRequest, AccommodationUnavailableRequest,
                           StructuredItineraryRequest, internal_plan_payload)
+from .cost_model import assess_itinerary_costs, request_currency_issue
 from .data.place_catalogue import load_place_catalogue
 from .journey_type import determine_journey_type
 from .optimization.multi_destination import OSRMUnavailable, get_osrm_route, plan_provisional_multi_destination
@@ -1085,6 +1086,10 @@ def _plan_structured_itinerary(request: StructuredItineraryRequest, *, multi_des
             "message": decision.reason,
             "required_information": [decision.reason],
         }
+    currency_issue = request_currency_issue(request)
+    if currency_issue:
+        return {"schema_version": request.schema_version, "journey_type": decision.journey_type,
+                **currency_issue, "itinerary": None}
     multi_destination_plan = multi_destination_plan_override
     if decision.journey_type == "multi_destination":
         if multi_destination_plan is None:
@@ -1282,6 +1287,11 @@ def _plan_structured_itinerary(request: StructuredItineraryRequest, *, multi_des
                                              "opening_hours": "checked_by_optimizer",
                                              "required_attractions": "checked_by_optimizer",
                                              "route_geometry": "recalculated_by_pipeline"}
+    if request.budget_assessment_mode == "advisory" or request.cost_assumptions is not None:
+        response["cost_assessment"] = assess_itinerary_costs(
+            request, response, confirmed_accommodations=confirmed_accommodations,
+            destination_master_path=DESTINATION_MASTER_FILE)
+        response["budget_optimization_performed"] = False
     return response
 
 
@@ -1334,22 +1344,33 @@ def _validate_hotel_place(selection, requirement, catalogue):
     return None
 
 
+def _recommended_hotel_record(selection):
+    handoff = selection.c2_handoff.get("for_c3", selection.c2_handoff)
+    hotels = handoff.get("recommended_hotels") if isinstance(handoff, dict) else None
+    if not isinstance(hotels, list):
+        return None
+    matches = [hotel for hotel in hotels if isinstance(hotel, dict)
+               and str(hotel.get("hotel_id", "")) == selection.selected_hotel_id]
+    return matches[0] if len(matches) == 1 else None
+
+
 def _validate_recommended_hotel(selection):
     """Require the selected fields to be present in the caller's per-night C2 handoff."""
     handoff = selection.c2_handoff.get("for_c3", selection.c2_handoff)
     hotels = handoff.get("recommended_hotels") if isinstance(handoff, dict) else None
     if not isinstance(hotels, list):
         return "The per-night C2 handoff must include its recommended_hotels list."
-    matches = [hotel for hotel in hotels if isinstance(hotel, dict)
-               and str(hotel.get("hotel_id", "")) == selection.selected_hotel_id]
-    if len(matches) != 1:
+    candidate = _recommended_hotel_record(selection)
+    if candidate is None:
         return "The selected hotel ID must identify exactly one hotel in that overnight's C2 handoff."
-    candidate = matches[0]
     comparisons = (("name", selection.selected_hotel_name), ("town", selection.hotel_town),
                    ("latitude", selection.hotel_latitude), ("longitude", selection.hotel_longitude))
     for key, supplied in comparisons:
         if candidate.get(key) != supplied:
             return f"Selected hotel field {key!r} does not match the corresponding C2 recommendation."
+    if selection.price_pricing_basis is not None and "price_per_night_lkr" in candidate:
+        if selection.price_pricing_basis != "per_stay_per_night":
+            return "C2 price_per_night_lkr is an all-rooms-per-night amount and must use per_stay_per_night pricing basis."
     stay_in = candidate.get("stay_in")
     trip = handoff.get("tourist_trip_details", handoff.get("trip", {}))
     if not stay_in:
@@ -1474,6 +1495,18 @@ def confirm_accommodation(body: AccommodationConfirmationRequest):
     selected_metadata = []
     for requirement in expected:
         selection = selected_by_id[requirement["requirement_id"]]
+        c2_hotel = _recommended_hotel_record(selection) if selection.recommendation_source == "component_2" else None
+        selected_price = selection.price_per_night
+        selected_total = selection.total_accommodation_cost
+        selected_price_basis = selection.price_pricing_basis
+        selected_currency = selection.currency
+        if c2_hotel is not None:
+            selected_price = selected_price if selected_price is not None else c2_hotel.get("price_per_night_lkr")
+            selected_total = selected_total if selected_total is not None else c2_hotel.get("total_hotel_cost_lkr")
+            if "price_per_night_lkr" in c2_hotel or "total_hotel_cost_lkr" in c2_hotel:
+                selected_currency = selected_currency or "LKR"
+            if "price_per_night_lkr" in c2_hotel:
+                selected_price_basis = "per_stay_per_night"
         point = {"id": f"HOTEL:{selection.selected_hotel_id}", "name": selection.selected_hotel_name,
                  "latitude": selection.hotel_latitude, "longitude": selection.hotel_longitude}
         boundary = requirement["day_number"]
@@ -1487,9 +1520,11 @@ def confirm_accommodation(body: AccommodationConfirmationRequest):
                                   "latitude": selection.hotel_latitude, "longitude": selection.hotel_longitude,
                                   "check_in_date": selection.check_in_date.isoformat() if selection.check_in_date else None,
                                   "check_out_date": selection.check_out_date.isoformat() if selection.check_out_date else None,
-                                  "price_per_night": selection.price_per_night,
-                                  "total_accommodation_cost": selection.total_accommodation_cost,
-                                  "currency": selection.currency,
+                                  "price_per_night": selected_price,
+                                  "price_pricing_basis": selected_price_basis,
+                                  "total_accommodation_cost": selected_total,
+                                  "room_quantity": selection.room_quantity,
+                                  "currency": selected_currency,
                                   "accessibility_information": selection.accessibility_information,
                                   "nearest_hospital_name": selection.nearest_hospital_name,
                                   "nearest_hospital_km": selection.nearest_hospital_km,
