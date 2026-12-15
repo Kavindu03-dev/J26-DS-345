@@ -20,10 +20,11 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .adapters.c2_adapter import adapt_c2_handoff, adapt_c2_to_c3
-from .c4_contract import StructuredItineraryRequest, internal_plan_payload
+from .c4_contract import (AccommodationConfirmationRequest, AccommodationUnavailableRequest,
+                          StructuredItineraryRequest, internal_plan_payload)
 from .data.place_catalogue import load_place_catalogue
 from .journey_type import determine_journey_type
-from .optimization.multi_destination import plan_provisional_multi_destination
+from .optimization.multi_destination import OSRMUnavailable, get_osrm_route, plan_provisional_multi_destination
 
 
 # ============================================================
@@ -1016,8 +1017,64 @@ def plan_itinerary(
             )
 
 
+def _provisional_plan_id(request, plan):
+    """Stable stateless reference, verified by regenerating the plan at confirmation time."""
+    optimized = plan.get("optimizer_itinerary")
+    if isinstance(optimized, pd.DataFrame):
+        optimized = [{key: (None if pd.isna(value) else value.item() if hasattr(value, "item") else value)
+                      for key, value in row.items()}
+                     for row in optimized.to_dict("records")]
+    schedule = plan.get("optimizer_schedule", {})
+    schedule_fingerprint = [{key: day.get(key) for key in
+                             ("day", "driving_time_min", "visiting_time_min", "waiting_time_min", "scheduled_duration_min")}
+                            for day in schedule.get("days", [])]
+    material = {"schema_version": request.schema_version,
+                "request": request.model_dump(mode="json"),
+                "endpoint_chain": [{key: point.get(key) for key in ("osm_id", "latitude", "longitude")}
+                                   for point in plan.get("endpoint_chain", [])],
+                "optimized_attractions_and_order": optimized,
+                "daily_schedule": schedule_fingerprint}
+    canonical = json.dumps(material, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                           default=str, allow_nan=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _load_provisional_plan(request, *, excluded_place_ids_by_layer=None):
+    try:
+        catalogue = load_place_catalogue(PLACE_CATALOGUE_FILE)
+    except (OSError, ValueError) as error:
+        return None, {"status": "data_unavailable", "journey_type": "multi_destination",
+                      "reason_code": "place_catalogue_unavailable",
+                      "message": f"Required OSM place catalogue is unavailable or invalid: {error}", "itinerary": None}
+    if not POI_SCORE_FILE.is_file():
+        return None, {"status": "data_unavailable", "journey_type": "multi_destination",
+                      "reason_code": "attraction_scores_unavailable",
+                      "message": "The scored attraction dataset required for daily planning is unavailable.", "itinerary": None}
+    try:
+        poi_frame = pd.read_csv(POI_SCORE_FILE)
+        if DESTINATION_MASTER_FILE.is_file():
+            master = pd.read_csv(DESTINATION_MASTER_FILE, usecols=lambda column: column in {"poi_id", "opening_hours"})
+            if "opening_hours" in master.columns:
+                master = master.drop_duplicates("poi_id", keep="first")
+                poi_frame = poi_frame.drop(columns=["opening_hours"], errors="ignore").merge(
+                    master[["poi_id", "opening_hours"]], on="poi_id", how="left")
+        plan = plan_provisional_multi_destination(
+            request, catalogue=catalogue, poi_frame=poi_frame, osrm_url=OSRM_BASE_URL,
+            excluded_place_ids_by_layer=excluded_place_ids_by_layer)
+        return (plan, None) if plan.get("status") == "accommodation_required" else (None, plan)
+    except Exception as error:
+        LOGGER.exception("Provisional multi-destination search failed")
+        return None, {"status": "search_incomplete", "journey_type": "multi_destination",
+                      "reason_code": "planner_error", "message": str(error), "itinerary": None}
+
+
 @app.post("/v1/itinerary/plan")
 def plan_structured_itinerary(request: StructuredItineraryRequest):
+    return _plan_structured_itinerary(request)
+
+
+def _plan_structured_itinerary(request: StructuredItineraryRequest, *, multi_destination_plan_override=None,
+                               confirmed_accommodations=None):
     """Versioned structured C4 interface; unsupported journey classes are explicit."""
     decision = determine_journey_type(request)
     if decision.clarification_required:
@@ -1028,33 +1085,12 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
             "message": decision.reason,
             "required_information": [decision.reason],
         }
-    multi_destination_plan = None
+    multi_destination_plan = multi_destination_plan_override
     if decision.journey_type == "multi_destination":
-        try:
-            catalogue = load_place_catalogue(PLACE_CATALOGUE_FILE)
-        except (OSError, ValueError) as error:
-            return {"schema_version": request.schema_version, "status": "data_unavailable",
-                    "journey_type": "multi_destination", "reason_code": "place_catalogue_unavailable",
-                    "message": f"Required OSM place catalogue is unavailable or invalid: {error}", "itinerary": None}
-        if not POI_SCORE_FILE.is_file():
-            return {"schema_version": request.schema_version, "status": "data_unavailable",
-                    "journey_type": "multi_destination", "reason_code": "attraction_scores_unavailable",
-                    "message": "The scored attraction dataset required for daily planning is unavailable.", "itinerary": None}
-        try:
-            poi_frame = pd.read_csv(POI_SCORE_FILE)
-            if DESTINATION_MASTER_FILE.is_file():
-                master = pd.read_csv(DESTINATION_MASTER_FILE, usecols=lambda column: column in {"poi_id", "opening_hours"})
-                if "opening_hours" in master.columns:
-                    master = master.drop_duplicates("poi_id", keep="first")
-                    poi_frame = poi_frame.drop(columns=["opening_hours"], errors="ignore").merge(
-                        master[["poi_id", "opening_hours"]], on="poi_id", how="left")
-            multi_destination_plan = plan_provisional_multi_destination(
-                request, catalogue=catalogue, poi_frame=poi_frame, osrm_url=OSRM_BASE_URL)
-        except Exception as error:
-            LOGGER.exception("Provisional multi-destination search failed")
-            return {"schema_version": request.schema_version, "status": "search_incomplete",
-                    "journey_type": "multi_destination", "reason_code": "planner_error",
-                    "message": str(error), "itinerary": None}
+        if multi_destination_plan is None:
+            multi_destination_plan, unavailable = _load_provisional_plan(request)
+            if unavailable:
+                return {"schema_version": request.schema_version, **unavailable}
         if multi_destination_plan.get("status") != "accommodation_required":
             return {"schema_version": request.schema_version, **multi_destination_plan,
                     "journey_type": "multi_destination", "itinerary": None}
@@ -1129,6 +1165,27 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
             "itinerary": None,
         }
 
+    if decision.journey_type == "multi_destination":
+        daily_window_minutes = (request.constraints.daily_end_time.hour * 60 + request.constraints.daily_end_time.minute
+                                - request.constraints.daily_start_time.hour * 60 - request.constraints.daily_start_time.minute)
+        daily_drive_limit = request.constraints.max_daily_driving_minutes or daily_window_minutes
+        for day_number, daily_route in enumerate(multi_destination_plan["day_routes"], start=1):
+            try:
+                direct_leg = get_osrm_route(daily_route["start"], daily_route["end"], osrm_url=OSRM_BASE_URL)
+            except OSRMUnavailable as error:
+                return {"schema_version": request.schema_version, "status": "data_unavailable",
+                        "journey_type": decision.journey_type, "reason_code": "road_routing_unavailable",
+                        "message": str(error), "itinerary": None}
+            if direct_leg["duration"] > daily_drive_limit * 60:
+                return {"schema_version": request.schema_version, "status": "infeasible",
+                        "journey_type": decision.journey_type,
+                        "reason_code": "selected_hotel_daily_driving_lower_bound_exceeds_limit",
+                        "message": "The actual OSRM fastest-route lower bound between a selected daily start and end exceeds the original daily driving budget or available daily time window.",
+                        "day_number": day_number,
+                        "osrm_lower_bound_minutes": round(direct_leg["duration"] / 60, 1),
+                        "max_daily_driving_minutes": daily_drive_limit,
+                        "itinerary": None}
+
     try:
         result = plan_itinerary(normalized)
     except HTTPException as error:
@@ -1142,7 +1199,13 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
             return {"schema_version": request.schema_version, "status": "infeasible",
                     "journey_type": decision.journey_type, "message": detail,
                     "itinerary": None}
-        if "osrm" in detail.lower() or "route/v1" in detail.lower() or "table/v1" in detail.lower():
+        if "or-tools did not produce a feasible itinerary" in detail.lower():
+            return {"schema_version": request.schema_version, "status": "search_incomplete",
+                    "journey_type": decision.journey_type, "reason_code": "optimizer_returned_no_solution_without_infeasibility_proof",
+                    "message": "The daily optimizer returned no solution, but did not prove that the constraints are infeasible.",
+                    "itinerary": None}
+        if any(term in detail.lower() for term in
+               ("osrm route request failed", "osrm table request failed", "osrm returned", "route/v1/driving", "table/v1/driving")):
             return {"schema_version": request.schema_version, "status": "data_unavailable",
                     "journey_type": decision.journey_type, "reason_code": "road_routing_unavailable",
                     "message": detail, "itinerary": None}
@@ -1164,7 +1227,7 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
         enforced.append("verified opening windows for scheduled attractions")
     response = {
         "schema_version": request.schema_version,
-        "status": "accommodation_required" if decision.journey_type == "multi_destination" else "planned",
+        "status": "planned" if confirmed_accommodations else ("accommodation_required" if decision.journey_type == "multi_destination" else "planned"),
         "journey_type": decision.journey_type,
         "decision_reason": decision.reason,
         "enforced_constraints": enforced,
@@ -1188,7 +1251,7 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
                 "check_out_date": check_out.isoformat() if check_out else None,
                 "party_size": request.trip.party_size,
                 "accommodation_preferences": request.journey_preferences.accommodation_preferences,
-                "accommodation_status": "unconfirmed",
+                "accommodation_status": "selected" if confirmed_accommodations else "unconfirmed",
                 "endpoint_status": "provisional_place_node_not_hotel",
                 "hotel_recommendation_requirement": {
                     "destination": place["name"], "check_in_date": check_in.isoformat() if check_in else None,
@@ -1207,4 +1270,303 @@ def plan_structured_itinerary(request: StructuredItineraryRequest):
         if daily_candidate_counts is not None:
             response["planning_search"]["daily_attraction_candidate_counts"] = daily_candidate_counts
         response["accommodation_notice"] = "The route is provisional. Each intermediate endpoint is an OSM place node; no hotel, availability, price, or booking is confirmed."
+        response["provisional_plan_id"] = _provisional_plan_id(request, multi_destination_plan)
+    if confirmed_accommodations:
+        response["accommodation_notice"] = "The selected hotel coordinates were used to re-optimize routes. Accommodation selection is not a booking confirmation."
+        response["selected_accommodations"] = confirmed_accommodations
+        response["accommodation_booking_status"] = "not_booked"
+        costs = [item["total_accommodation_cost"] for item in confirmed_accommodations
+                 if item.get("total_accommodation_cost") is not None]
+        response["supplied_total_accommodation_cost"] = sum(costs) if len(costs) == len(confirmed_accommodations) else None
+        response["constraint_validation"] = {"daily_driving_limit": "passed_by_optimizer",
+                                             "opening_hours": "checked_by_optimizer",
+                                             "required_attractions": "checked_by_optimizer",
+                                             "route_geometry": "recalculated_by_pipeline"}
     return response
+
+
+def _normalize_place_label(value):
+    return " ".join("".join(char.lower() if char.isalnum() else " " for char in str(value)).split())
+
+
+def _great_circle_km(lat1, lon1, lat2, lon2):
+    from math import asin, cos, radians, sin, sqrt
+    dlat, dlon = radians(lat2 - lat1), radians(lon2 - lon1)
+    value = sin(dlat / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(dlon / 2) ** 2
+    return 6371.0088 * 2 * asin(sqrt(value))
+
+
+def _validate_hotel_place(selection, requirement, catalogue):
+    place = requirement["place"]
+    if str(selection.place_osm_id) != str(place["osm_id"]):
+        return "The supplied hotel does not reference the expected OSM overnight place."
+    if selection.day_number != requirement["day_number"]:
+        return "The supplied hotel is assigned to a different overnight day."
+    if selection.requested_town != place["name"]:
+        return "requested_town does not match the regenerated provisional OSM place; clarify the place mapping."
+    expected_checkin = requirement.get("check_in_date")
+    expected_checkout = requirement.get("check_out_date")
+    if expected_checkin and (selection.check_in_date != date.fromisoformat(expected_checkin)
+                             or selection.check_out_date != date.fromisoformat(expected_checkout)):
+        return "Hotel dates do not match this overnight requirement."
+    hotel_point = (selection.hotel_latitude, selection.hotel_longitude)
+    distance = _great_circle_km(*hotel_point, place["latitude"], place["longitude"])
+    if distance > 30:
+        return f"Selected hotel is {distance:.1f} km from the provisional place; the 30 km place-mapping limit was exceeded."
+    town_key = _normalize_place_label(selection.hotel_town)
+    place_rows = catalogue[catalogue["place_type"].isin(["city", "town"])].copy()
+    place_rows["_distance"] = place_rows.apply(
+        lambda row: _great_circle_km(*hotel_point, float(row["latitude"]), float(row["longitude"])), axis=1)
+    nearby = place_rows[place_rows["_distance"] <= 30].sort_values("_distance")
+    if nearby.empty:
+        return "Hotel town cannot be matched to a catalogue city/town within 30 km; clarification is required."
+    closest = float(nearby.iloc[0]["_distance"])
+    tied = nearby[nearby["_distance"] <= closest + 0.75]
+    if len(tied) > 1:
+        return "Hotel coordinates map ambiguously to multiple nearby OSM towns; clarification is required."
+    matched = nearby.iloc[0]
+    matched_label = _normalize_place_label(matched["name"])
+    if town_key not in {matched_label, _normalize_place_label(place["name"])}:
+        return "Hotel town label conflicts with its nearest OSM town mapping; clarification is required."
+    if _great_circle_km(float(matched["latitude"]), float(matched["longitude"]),
+                        place["latitude"], place["longitude"]) > 30:
+        return "Hotel town maps to a different provisional overnight place."
+    return None
+
+
+def _validate_recommended_hotel(selection):
+    """Require the selected fields to be present in the caller's per-night C2 handoff."""
+    handoff = selection.c2_handoff.get("for_c3", selection.c2_handoff)
+    hotels = handoff.get("recommended_hotels") if isinstance(handoff, dict) else None
+    if not isinstance(hotels, list):
+        return "The per-night C2 handoff must include its recommended_hotels list."
+    matches = [hotel for hotel in hotels if isinstance(hotel, dict)
+               and str(hotel.get("hotel_id", "")) == selection.selected_hotel_id]
+    if len(matches) != 1:
+        return "The selected hotel ID must identify exactly one hotel in that overnight's C2 handoff."
+    candidate = matches[0]
+    comparisons = (("name", selection.selected_hotel_name), ("town", selection.hotel_town),
+                   ("latitude", selection.hotel_latitude), ("longitude", selection.hotel_longitude))
+    for key, supplied in comparisons:
+        if candidate.get(key) != supplied:
+            return f"Selected hotel field {key!r} does not match the corresponding C2 recommendation."
+    stay_in = candidate.get("stay_in")
+    trip = handoff.get("tourist_trip_details", handoff.get("trip", {}))
+    if not stay_in:
+        stays = trip.get("stay_in", []) if isinstance(trip, dict) else []
+        stay_in = stays[0] if isinstance(stays, list) and len(stays) == 1 else None
+    if not stay_in or _normalize_place_label(stay_in) != _normalize_place_label(selection.requested_town):
+        return "The C2 recommendation destination does not match this overnight's requested town."
+    for handoff_key, supplied in (("check_in", selection.check_in_date), ("check_out", selection.check_out_date)):
+        expected = trip.get(handoff_key) if isinstance(trip, dict) else None
+        if not expected or supplied is None or str(expected) != supplied.isoformat():
+            return f"C2 {handoff_key} does not match the selected hotel's overnight dates."
+    expected_nights = (selection.check_out_date - selection.check_in_date).days
+    if candidate.get("nights") is not None and candidate["nights"] != expected_nights:
+        return "C2 recommendation night count does not match this overnight requirement."
+    details = selection.c2_hotel_details or {}
+    if details:
+        for key, supplied in (("hotel_id", selection.selected_hotel_id), ("name", selection.selected_hotel_name),
+                              ("town", selection.hotel_town), ("latitude", selection.hotel_latitude),
+                              ("longitude", selection.hotel_longitude)):
+            if details.get(key) != supplied:
+                return f"C2 hotel details field {key!r} does not match the selected recommendation."
+    aliases = (("price_per_night_lkr", selection.price_per_night),
+               ("total_hotel_cost_lkr", selection.total_accommodation_cost),
+               ("nearest_hospital_km", selection.nearest_hospital_km),
+               ("nearest_hospital_minutes", selection.nearest_hospital_minutes))
+    for key, supplied in aliases:
+        if supplied is None:
+            continue
+        candidate_value = candidate.get(key)
+        if candidate_value is not None:
+            if supplied != candidate_value:
+                return f"Selected hotel field {key!r} does not match the C2 handoff."
+            continue
+        hospital = details.get("nearest_hospital") or {}
+        detail_key = {"nearest_hospital_km": "km", "nearest_hospital_minutes": "minutes_by_car"}.get(key)
+        if detail_key is None or hospital.get(detail_key) != supplied:
+            return f"Selected hotel field {key!r} is absent from the C2 handoff/details and cannot be supplied as verified data."
+    if selection.nearest_hospital_name is not None:
+        hospital = details.get("nearest_hospital") or {}
+        if hospital.get("name") != selection.nearest_hospital_name:
+            return "Nearest-hospital name is absent from the C2 handoff and does not match C2 hotel details."
+    if "accessibility_information" in candidate:
+        if selection.accessibility_information != candidate["accessibility_information"]:
+            return "Accessibility information does not match the C2 handoff."
+    elif selection.accessibility_information:
+        feature_checks = details.get("feature_checks", {})
+        if not feature_checks:
+            return "Accessibility information is absent from the C2 handoff/details and cannot be supplied as verified data."
+        for item in selection.accessibility_information:
+            feature, separator, status = item.partition("=")
+            if not separator or feature not in feature_checks or feature_checks[feature].get("status") != status:
+                return "Accessibility information does not match the C2 hotel detail feature checks."
+    return None
+
+
+@app.post("/v1/itinerary/confirm-accommodation")
+def confirm_accommodation(body: AccommodationConfirmationRequest):
+    request = body.original_journey_request
+    if determine_journey_type(request).journey_type != "multi_destination":
+        return {"schema_version": body.schema_version, "status": "unsupported",
+                "reason_code": "accommodation_confirmation_requires_multi_destination",
+                "message": "The multi-night confirmation endpoint only accepts a multi-destination provisional journey."}
+    if request.trip.start_date is None or request.trip.end_date is None:
+        return {"schema_version": body.schema_version, "status": "clarification_required",
+                "reason_code": "travel_dates_required_for_accommodation",
+                "message": "Supply the original trip dates so each selected hotel can be checked against its overnight."}
+    plan, failure = _load_provisional_plan(request)
+    if failure:
+        return {"schema_version": body.schema_version, **failure}
+    current_plan_id = _provisional_plan_id(request, plan)
+    if body.provisional_plan_id != current_plan_id:
+        return {"schema_version": body.schema_version, "status": "clarification_required",
+                "reason_code": "provisional_plan_stale_or_mismatched",
+                "message": "The provisional plan no longer matches the current regenerated route and overnight places. Submit the latest provisional plan before confirming hotels."}
+    chain = plan["endpoint_chain"]
+    expected = []
+    for day_number, place in enumerate(chain[1:-1], start=1):
+        check_in = request.trip.start_date + timedelta(days=day_number - 1) if request.trip.start_date else None
+        check_out = check_in + timedelta(days=1) if check_in else None
+        expected.append({"requirement_id": f"overnight-day-{day_number}-{place['osm_id']}",
+                         "day_number": day_number,
+                         "place": {"osm_id": str(place["osm_id"]), "name": place["name"],
+                                   "latitude": float(place["latitude"]), "longitude": float(place["longitude"])},
+                         "check_in_date": check_in.isoformat() if check_in else None,
+                         "check_out_date": check_out.isoformat() if check_out else None})
+    expected_ids = [item["requirement_id"] for item in expected]
+    if body.overnight_requirement_ids != expected_ids:
+        return {"schema_version": body.schema_version, "status": "clarification_required",
+                "reason_code": "overnight_requirements_mismatch",
+                "message": "The supplied overnight requirements do not match the regenerated plan.",
+                "required_information": expected_ids}
+    selected_by_id = {item.overnight_requirement_id: item for item in body.selected_accommodations}
+    if set(selected_by_id) != set(expected_ids):
+        return {"schema_version": body.schema_version, "status": "clarification_required",
+                "reason_code": "accommodation_selection_incomplete_or_unknown",
+                "message": "Select exactly one hotel for every current overnight; missing and unknown requirement identifiers are not accepted.",
+                "missing_requirement_ids": sorted(set(expected_ids) - set(selected_by_id)),
+                "unknown_requirement_ids": sorted(set(selected_by_id) - set(expected_ids))}
+    try:
+        catalogue = load_place_catalogue(PLACE_CATALOGUE_FILE)
+    except (OSError, ValueError) as error:
+        return {"schema_version": body.schema_version, "status": "data_unavailable",
+                "reason_code": "place_catalogue_unavailable", "message": str(error)}
+    errors = []
+    for requirement in expected:
+        selection = selected_by_id[requirement["requirement_id"]]
+        problem = _validate_hotel_place(selection, requirement, catalogue)
+        if problem:
+            errors.append({"overnight_requirement_id": requirement["requirement_id"], "message": problem})
+        recommendation_problem = _validate_recommended_hotel(selection)
+        if recommendation_problem:
+            errors.append({"overnight_requirement_id": requirement["requirement_id"],
+                           "message": recommendation_problem})
+    hotel_ids = [item.selected_hotel_id for item in selected_by_id.values()]
+    if len(hotel_ids) != len(set(hotel_ids)):
+        errors.append({"message": "The same hotel ID cannot be assigned to multiple separate overnight locations."})
+    if errors:
+        return {"schema_version": body.schema_version, "status": "clarification_required",
+                "reason_code": "accommodation_selection_invalid", "validation_errors": errors}
+
+    day_routes = [dict(route, start=dict(route["start"]), end=dict(route["end"])) for route in plan["day_routes"]]
+    selected_metadata = []
+    for requirement in expected:
+        selection = selected_by_id[requirement["requirement_id"]]
+        point = {"id": f"HOTEL:{selection.selected_hotel_id}", "name": selection.selected_hotel_name,
+                 "latitude": selection.hotel_latitude, "longitude": selection.hotel_longitude}
+        boundary = requirement["day_number"]
+        day_routes[boundary - 1]["end"] = dict(point)
+        day_routes[boundary]["start"] = dict(point)
+        selected_metadata.append({"overnight_requirement_id": requirement["requirement_id"],
+                                  "day_number": boundary, "place_osm_id": selection.place_osm_id,
+                                  "selected_hotel_id": selection.selected_hotel_id,
+                                  "recommendation_source": selection.recommendation_source,
+                                  "name": selection.selected_hotel_name, "town": selection.hotel_town,
+                                  "latitude": selection.hotel_latitude, "longitude": selection.hotel_longitude,
+                                  "check_in_date": selection.check_in_date.isoformat() if selection.check_in_date else None,
+                                  "check_out_date": selection.check_out_date.isoformat() if selection.check_out_date else None,
+                                  "price_per_night": selection.price_per_night,
+                                  "total_accommodation_cost": selection.total_accommodation_cost,
+                                  "currency": selection.currency,
+                                  "accessibility_information": selection.accessibility_information,
+                                  "nearest_hospital_name": selection.nearest_hospital_name,
+                                  "nearest_hospital_km": selection.nearest_hospital_km,
+                                  "nearest_hospital_minutes": selection.nearest_hospital_minutes,
+                                  "booking_status": "not_booked"})
+    confirmed_plan = {**plan, "day_routes": day_routes}
+    result = _plan_structured_itinerary(request, multi_destination_plan_override=confirmed_plan,
+                                        confirmed_accommodations=selected_metadata)
+    if result.get("status") == "infeasible":
+        result.setdefault("reason_code", "selected_hotel_routes_infeasible")
+        if "message" not in result:
+            result["message"] = "The selected hotel coordinates do not satisfy the original itinerary constraints. No constraints or hotel selections were changed."
+    return {**result, "schema_version": body.schema_version,
+            "original_journey_type": "multi_destination",
+            "travel_dates": {"start_date": request.trip.start_date.isoformat() if request.trip.start_date else None,
+                             "end_date": request.trip.end_date.isoformat() if request.trip.end_date else None,
+                             "duration_days": request.trip.duration_days}}
+
+
+@app.post("/v1/itinerary/accommodation-unavailable")
+def accommodation_unavailable(body: AccommodationUnavailableRequest):
+    request = body.original_journey_request
+    if determine_journey_type(request).journey_type != "multi_destination":
+        return {"schema_version": body.schema_version, "status": "unsupported",
+                "reason_code": "alternative_search_requires_multi_destination"}
+    plan, failure = _load_provisional_plan(request)
+    if failure:
+        return {"schema_version": body.schema_version, **failure}
+    if body.provisional_plan_id != _provisional_plan_id(request, plan):
+        return {"schema_version": body.schema_version, "status": "clarification_required",
+                "reason_code": "provisional_plan_stale_or_mismatched",
+                "message": "Regenerate the current provisional itinerary before requesting alternatives."}
+    overnight = next((i for i, point in enumerate(plan["endpoint_chain"][1:-1], start=1)
+                      if f"overnight-day-{i}-{point['osm_id']}" == body.overnight_requirement_id), None)
+    if overnight is None:
+        return {"schema_version": body.schema_version, "status": "clarification_required",
+                "reason_code": "unknown_overnight_requirement",
+                "message": "The overnight requirement identifier is not part of the current plan."}
+    current_osm_id = str(plan["endpoint_chain"][overnight]["osm_id"])
+    if current_osm_id not in body.rejected_place_osm_ids:
+        return {"schema_version": body.schema_version, "status": "clarification_required",
+                "reason_code": "rejected_place_not_current_requirement",
+                "message": "Include the current provisional OSM place ID among the rejected places for this night."}
+    alternative, failure = _load_provisional_plan(
+        request, excluded_place_ids_by_layer={overnight - 1: body.rejected_place_osm_ids})
+    if failure:
+        status = failure.get("status")
+        if status not in {"infeasible", "planning_timeout", "data_unavailable", "search_incomplete",
+                          "clarification_required", "unsupported"}:
+            status = "search_incomplete"
+        return {"schema_version": body.schema_version, "status": status,
+                "reason_code": failure.get("reason_code", "no_alternative_found_within_search_bounds"),
+                "message": failure.get("message", "No alternative overnight location was found within configured search bounds."),
+                "search_bounds": failure.get("candidate_expansions", [])}
+    alternative_requirements = []
+    for day_number, place in enumerate(alternative["endpoint_chain"][1:-1], start=1):
+        check_in = request.trip.start_date + timedelta(days=day_number - 1) if request.trip.start_date else None
+        check_out = check_in + timedelta(days=1) if check_in else None
+        alternative_requirements.append({
+            "requirement_id": f"overnight-day-{day_number}-{place['osm_id']}",
+            "day_number": day_number, "place": place,
+            "check_in_date": check_in.isoformat() if check_in else None,
+            "check_out_date": check_out.isoformat() if check_out else None,
+            "party_size": request.trip.party_size,
+            "accommodation_preferences": request.journey_preferences.accommodation_preferences,
+            "accommodation_status": "unconfirmed",
+            "hotel_recommendation_requirement": {"destination": place["name"],
+                "check_in_date": check_in.isoformat() if check_in else None,
+                "check_out_date": check_out.isoformat() if check_out else None,
+                "party_size": request.trip.party_size,
+                "accommodation_preferences": request.journey_preferences.accommodation_preferences,
+                "requires_component_2_recommendation": True,
+                "requires_explicit_hotel_selection": True}})
+    return {"schema_version": body.schema_version, "status": "accommodation_adjustment_required",
+            "message": "A different provisional place was found within bounded search. This does not establish accommodation availability.",
+            "provisional_plan_id": _provisional_plan_id(request, alternative),
+            "rejected_place_osm_ids": body.rejected_place_osm_ids,
+            "overnight_requirements": alternative_requirements,
+            "planning_search": {key: alternative.get(key) for key in
+                                ("candidate_expansions", "candidate_chains_evaluated", "search_method")}}

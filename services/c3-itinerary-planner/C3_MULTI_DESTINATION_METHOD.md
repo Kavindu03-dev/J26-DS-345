@@ -2,9 +2,9 @@
 
 ## Status and architecture
 
-**Implemented in Phase 5B:** a bounded provisional point-to-point planner at `POST /v1/itinerary/plan`, route-corridor candidate filtering, OSM city/town overnight candidates, OSRM road-time endpoint search, feasibility evaluation by the existing daily OR-Tools optimizer, provisional accommodation requirements, and route/restaurant pipeline integration for different daily endpoints.
+**Implemented in Phase 5B and 5C:** a bounded provisional point-to-point planner at `POST /v1/itinerary/plan`, route-corridor candidate filtering, OSM city/town overnight candidates, OSRM road-time endpoint search, feasibility evaluation by the existing daily OR-Tools optimizer, provisional accommodation requirements, stateless multi-night hotel confirmation and route re-optimization, bounded alternative-place requests, and route/restaurant pipeline integration for different daily endpoints.
 
-**Still future work:** live C2 recommendation requests, selected hotels for each overnight, hotel-coordinate re-optimization (Phase 5C), hotel availability, restaurant meal/detour scheduling, GPS replanning, and a proof of globally optimal endpoint selection. This planner does not book accommodation. A place node is not a hotel.
+**Still future work:** direct C2 integration, actual hotel availability/booking, restaurant meal/detour scheduling, GPS replanning, and a proof of globally optimal endpoint selection. C4 orchestrates C2 and collects hotel selections. C3 does not book accommodation. A place node is not a hotel.
 
 C3's existing runtime remains the inner daily optimizer. It scores attractions using the existing scoring stage, enforces OSRM driving times, day limits and supported opening hours, generates actual OSRM route geometries, then runs the current route-based restaurant filter, detour and ranking stages. The outer planner passes a continuous sequence of daily start/end points. For multi-destination journeys, the same existing OR-Tools daily optimizer is invoked per day on that day's route-corridor attractions; chosen attraction IDs are removed from later daily candidate sets, preventing cross-day repeats while allowing attractions to be selected along each leg.
 
@@ -51,4 +51,32 @@ The catalogue is generated from an approved Sri Lanka OSM PBF snapshot by `src.d
 
 Evaluate mandatory-stop coverage, daily drive/schedule violations, opening-hour violations and unknown-hours share, route distance/time against feasible baselines, attraction utility and diversity by day, wait time, overnight count, provisional-to-confirmed hotel feasibility, search-expansion and timeout rates, candidate counts, runtime by corridor size, and route quality against a no-corridor baseline. Compare heuristic endpoints with exhaustive enumeration on small fixtures only; report optimality gaps only when a valid bound exists.
 
-Phase 5C should accept one explicitly selected C2 hotel per required overnight, validate date/party/destination coverage, replace provisional town endpoints with selected hotel coordinates, rerun affected OSRM tables and daily optimizers, rebuild route geometries and restaurant rankings, and return a structured infeasibility/adjustment result when the selected hotels break constraints. C3 must not silently move a selected hotel or claim booking confirmation.
+The initial Phase 5C implementation follows this workflow through stateless confirmation and route re-optimization. The geographic association rule and unavailable-location endpoint are bounded capabilities; direct C2 calls, bookings, and unsupported constraints remain outside C3.
+# Phase 5C accommodation confirmation
+
+The provisional endpoint chain remains the Phase 5B search result. Phase 5C adds a stateless two-stage accommodation workflow:
+
+1. `POST /v1/itinerary/plan` returns provisional OSM place nodes, stable per-night requirement IDs, and a digest over the validated request plus ordered OSM endpoint IDs/coordinates.
+2. Component 4 independently requests one-town hotel recommendations from Component 2 for each requirement, presents the results, and collects an explicit choice for every night. Component 3 does not call Component 2.
+3. `POST /v1/itinerary/confirm-accommodation` receives the original request, digest, requirement ID list, and one selected hotel per night. It regenerates the provisional route and rejects stale/mismatched IDs, incomplete or duplicate selections, wrong dates/days/OSM IDs, invalid coordinates, duplicate hotel IDs, and unclear geographic town mappings.
+4. Each hotel coordinate replaces the provisional place at the day boundary. C3 reruns its existing daily attraction optimizer and pipeline, including OSRM travel matrices, schedules, route geometries and restaurant detour ranking. It does not rename an existing route in place.
+
+The request includes selected hotel ID/name/town/coordinates, check-in/out, optional supplied cost fields, accessibility notes and hospital proximity. C3 validates town association spatially against the OSM city/town catalogue (30 km matching radius) and rejects a near-tie as ambiguous. A town label alone is insufficient. This is a bounded geographic association rule, not a guarantee that Component 2 has hotel coverage there. Confirmation requires trip dates and one hotel selection per generated overnight. Returned cost information is descriptive; budget optimization is not implemented. `accommodation_booking_status` is always `not_booked`.
+
+When a C2 request returns no options, Component 4 can report the unavailable overnight through `POST /v1/itinerary/accommodation-unavailable`, including the current provisional ID, requirement ID, and rejected OSM IDs. C3 performs a bounded re-search with those IDs excluded for that overnight layer. An alternative chain is returned as `accommodation_adjustment_required`; C4 must request fresh hotel recommendations and explicit choices for the new requirements. If bounds are exhausted, the response distinguishes search incompleteness, timeout, data unavailability, or the planner's supported infeasibility result. It does not infer global hotel unavailability from one C2 response.
+
+The confirmation envelope is stateless: every call resubmits the original journey and the provisional digest. C3 regenerates the route before applying selections. No shared mutable plan file, latest-request global, or server-side plan registry is used. The digest is an identifier, not an authorization credential. A changed route/data environment causes regeneration and may require the user to review the new provisional plan.
+
+## C2/C4 contract coordination status
+
+The actual C2 structured endpoint is `POST /recommendations` and accepts one destination string with optional check-in/out, party, budget, interests, accessibility/health requirements and top-k fields. Its `for_c3` output includes a tourist trip handoff and a flat list of hotel objects with Booking.com hotel ID, hotel name, town/stay-in, coordinates, nightly/total cost and nearest-hospital fields. The local C2 branch uses `for_c3.trip`; the fetched `origin/Hotel_Recommendation` branch uses `for_c3.tourist_trip_details` and adds nearest-hospital minutes. Neither shape contains C3's stable OSM overnight requirement ID, so Component 4 must attach that ID when it builds the confirmation envelope. The C2 README documents a November dataset with 46 data towns and nearby search, but does not promise coverage for all OSM towns.
+
+The C3 1.1 confirmation and unavailable-accommodation envelopes are implemented candidates for team review, not an assertion that C4 orchestration or a shared team contract has shipped. C4 currently handles orchestration and conversation; C3 owns routing and schedule feasibility; C2 owns hotel recommendations and hotel facts.
+
+### Current confirmation limits
+
+- The present multi-destination optimizer treats OSM place nodes as overnight boundaries. It does not add an independent mandatory through-waypoint for every named destination after accommodation substitution.
+- Hospital distance/time and accessibility values are carried as supplied hotel metadata. Medical and accessibility constrained route optimization remain unsupported and are reported as such by the existing capability checks.
+- Accommodation price fields are carried through for display only. No budget objective or price comparison is run.
+- A failed candidate-town search is bounded; `search_incomplete` is not global infeasibility and no result from C2 is not global unavailability.
+- Hotel coordinates and town mapping are validated against the OSM catalogue, but no C2 recommendation is generated or verified by C3.

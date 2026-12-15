@@ -125,8 +125,8 @@ class RecommendedHotel(BaseModel):
     town: str = Field(min_length=1)
     latitude: float = Field(strict=True, ge=-90, le=90, allow_inf_nan=False)
     longitude: float = Field(strict=True, ge=-180, le=180, allow_inf_nan=False)
-    price_per_night: float | None = Field(default=None, strict=True, gt=0, allow_inf_nan=False)
-    total_accommodation_cost: float | None = Field(default=None, strict=True, gt=0, allow_inf_nan=False)
+    price_per_night: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
+    total_accommodation_cost: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
     accessibility_information: list[str] = Field(default_factory=list)
     nearest_hospital_km: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
     nearest_hospital_minutes: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
@@ -184,6 +184,83 @@ class StructuredItineraryRequest(BaseModel):
             raise ValueError("Only driving transportation_mode is currently supported.")
         if self.preferences.meal_budget is not None and self.trip.currency != "LKR":
             raise ValueError("meal_budget requires currency=LKR; currency conversion is unsupported.")
+        return self
+
+
+class ConfirmedAccommodation(BaseModel):
+    """One explicitly selected C2 hotel attached to one stable OSM overnight requirement."""
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    overnight_requirement_id: str = Field(min_length=1, max_length=200)
+    day_number: int = Field(strict=True, ge=1, le=14)
+    place_osm_id: str = Field(min_length=1, max_length=80)
+    requested_town: str = Field(min_length=1, max_length=160)
+    recommendation_source: Literal["component_2", "fixture"]
+    c2_handoff: dict = Field(min_length=1)
+    c2_hotel_details: dict | None = None
+    check_in_date: date | None = None
+    check_out_date: date | None = None
+    selected_hotel_id: str = Field(min_length=1, max_length=200)
+    selected_hotel_name: str = Field(min_length=1, max_length=300)
+    hotel_town: str = Field(min_length=1, max_length=160)
+    hotel_latitude: float = Field(strict=True, ge=-90, le=90, allow_inf_nan=False)
+    hotel_longitude: float = Field(strict=True, ge=-180, le=180, allow_inf_nan=False)
+    price_per_night: float | None = Field(default=None, strict=True, gt=0, allow_inf_nan=False)
+    total_accommodation_cost: float | None = Field(default=None, strict=True, gt=0, allow_inf_nan=False)
+    currency: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
+    accessibility_information: list[str] = Field(default_factory=list, max_length=50)
+    nearest_hospital_name: str | None = Field(default=None, max_length=200)
+    nearest_hospital_km: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
+    nearest_hospital_minutes: float | None = Field(default=None, strict=True, ge=0, allow_inf_nan=False)
+
+    @model_validator(mode="before")
+    @classmethod
+    def reject_boolean_coordinates(cls, value):
+        if isinstance(value, dict) and any(type(value.get(key)) is bool for key in ("hotel_latitude", "hotel_longitude")):
+            raise ValueError("hotel coordinates must be numeric, not boolean.")
+        return value
+
+    @model_validator(mode="after")
+    def dates(self):
+        if (self.check_in_date is None) != (self.check_out_date is None):
+            raise ValueError("check_in_date and check_out_date must be supplied together.")
+        if self.check_in_date is not None and self.check_out_date <= self.check_in_date:
+            raise ValueError("check_out_date must be after check_in_date.")
+        if self.currency is not None:
+            self.currency = self.currency.upper()
+        return self
+
+
+class AccommodationConfirmationRequest(BaseModel):
+    """Stateless confirmation envelope. The server regenerates and verifies the provisional chain."""
+    model_config = ConfigDict(extra="forbid")
+    schema_version: Literal["1.1"] = "1.1"
+    original_journey_request: StructuredItineraryRequest
+    provisional_plan_id: str = Field(min_length=64, max_length=64, pattern=r"^[0-9a-f]{64}$")
+    overnight_requirement_ids: list[str] = Field(min_length=1, max_length=13)
+    selected_accommodations: list[ConfirmedAccommodation] = Field(min_length=1, max_length=13)
+
+    @model_validator(mode="after")
+    def duplicate_ids(self):
+        ids = [item.overnight_requirement_id for item in self.selected_accommodations]
+        if len(ids) != len(set(ids)):
+            raise ValueError("selected accommodation overnight identifiers must be unique.")
+        if len(self.overnight_requirement_ids) != len(set(self.overnight_requirement_ids)):
+            raise ValueError("provisional overnight requirement identifiers must be unique.")
+        return self
+
+
+class AccommodationUnavailableRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    schema_version: Literal["1.1"] = "1.1"
+    original_journey_request: StructuredItineraryRequest
+    provisional_plan_id: str = Field(min_length=64, max_length=64, pattern=r"^[0-9a-f]{64}$")
+    overnight_requirement_id: str = Field(min_length=1, max_length=200)
+    rejected_place_osm_ids: list[str] = Field(min_length=1, max_length=100)
+
+    @model_validator(mode="after")
+    def duplicate_rejections(self):
+        if len(self.rejected_place_osm_ids) != len(set(self.rejected_place_osm_ids)):
+            raise ValueError("rejected place OSM IDs must be unique.")
         return self
 
 

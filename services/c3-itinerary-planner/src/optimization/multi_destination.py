@@ -241,7 +241,8 @@ def plan_provisional_multi_destination(request, *, catalogue: pd.DataFrame, poi_
                                        osrm_url=OSRM_URL, http_get=requests.get,
                                        corridor_width_m=DEFAULT_CORRIDOR_WIDTH_M,
                                        optimizer=optimize_spatial_temporal,
-                                       max_evaluations=MAX_DAILY_OPTIMIZER_EVALUATIONS):
+                                       max_evaluations=MAX_DAILY_OPTIMIZER_EVALUATIONS,
+                                       excluded_place_ids_by_layer=None):
     """Find a bounded, attraction-feasible town chain; never claim global optimality."""
     days = request.trip.duration_days
     nights = request.trip.accommodation_nights if request.trip.accommodation_nights is not None else days - 1
@@ -313,6 +314,13 @@ def plan_provisional_multi_destination(request, *, catalogue: pd.DataFrame, poi_
         if row["place_type"] not in {"city", "town"}:
             return {"status": "clarification_required", "message": f"Requested overnight destination {location.name!r} is not a primary city/town candidate.", "required_information": ["choose a city or town for the overnight"]}
         required_places.append(CorridorCandidate(f"OSM:{resolved['osm_id']}", resolved["name"], resolved["latitude"], resolved["longitude"], row["place_type"], 0.0, 0.0, True, resolved["osm_id"]))
+    rejected_required = {str(item.osm_id) for item in required_places} & {
+        str(place_id) for place_ids in (excluded_place_ids_by_layer or {}).values() for place_id in place_ids
+    }
+    if rejected_required:
+        return {"status": "clarification_required", "reason_code": "required_destination_cannot_be_excluded",
+                "message": "A rejected overnight is also a mandatory requested destination. Change that destination explicitly before searching for alternatives.",
+                "required_place_osm_ids": sorted(rejected_required)}
     if len(required_places) > nights:
         return {"status": "search_incomplete", "reason_code": "too_many_required_overnight_destinations",
                 "message": "There are more required intermediate destinations than available overnight boundaries; none were dropped."}
@@ -381,6 +389,12 @@ def plan_provisional_multi_destination(request, *, catalogue: pd.DataFrame, poi_
                                                    "corridor_distance_m": 0.0}))
         per_layer_limit = max(1, min(MAX_TOWNS_PER_OVERNIGHT_LAYER, TABLE_CANDIDATE_LIMIT // nights))
         layer_candidates = _select_layer_candidates(towns, nights, max_per_layer=per_layer_limit)
+        excluded_place_ids_by_layer = excluded_place_ids_by_layer or {}
+        for layer_index, excluded_ids in excluded_place_ids_by_layer.items():
+            if 0 <= int(layer_index) < len(layer_candidates):
+                excluded = set(map(str, excluded_ids))
+                layer_candidates[int(layer_index)] = [item for item in layer_candidates[int(layer_index)]
+                                                      if item.osm_id not in excluded]
         # Pin user-required destinations to the nearest distinct overnight layer;
         # retain the explicit order when fixed, or road-corridor progress when flexible.
         if required_places:

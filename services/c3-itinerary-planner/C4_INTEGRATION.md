@@ -91,7 +91,7 @@ OR-Tools uses a finite search limit. Proven `ROUTING_INFEASIBLE` outcomes return
 
 For requests that need constraints C3 cannot enforce, the API returns `unsupported_constraints` rather than a successful itinerary: trip or meal budget optimization, travel-style preference optimization, dietary filtering, accessibility-constrained optimization, unmapped attraction interests, or medical-requirement-aware optimization. Fixed-base custom anchors that conflict with the selected hotel are also unsupported. These values are not presented as if the itinerary satisfied them.
 
-Confirmed hotel bases across days, full OSM opening-hours syntax, budget optimization, GPS replanning, and dynamic conversational replanning are not implemented by this interface. Provisional town selection does not call C2 and does not alter the existing attraction ranking weights.
+The schema 1.1 confirmation workflow for selected hotel bases is documented below. Full OSM opening-hours syntax, budget optimization, GPS replanning, and dynamic conversational replanning are not implemented by this interface. Provisional town selection does not call C2 and does not alter the existing attraction ranking weights.
 
 ## Responses
 
@@ -181,6 +181,43 @@ An ambiguous place name returns `clarification_required`. An unavailable catalog
 
 ## Future extension
 
-For each `overnight_requirements` entry, C4 can request hotel recommendations from C2 using the place name, dates, party size and any supplied accommodation preferences. C2 remains the hotel recommender. C4 must collect explicit selection per overnight before a confirmed-hotel itinerary is requested.
+For each `overnight_requirements` entry, C4 requests hotel recommendations from C2 using the place name, dates, party size and any supplied accommodation preferences. C2 remains the hotel recommender. C4 collects explicit selection per overnight before calling the schema 1.1 confirmation endpoint below.
 
-See [C3_MULTI_DESTINATION_METHOD.md](C3_MULTI_DESTINATION_METHOD.md) for the implemented Phase 5B algorithm, bounds, statuses, evaluation results and Phase 5C design.
+See [C3_MULTI_DESTINATION_METHOD.md](C3_MULTI_DESTINATION_METHOD.md) for the implemented multi-destination algorithm, bounds, statuses, and accommodation confirmation limits.
+
+## Phase 5C multi-night accommodation coordination (schema 1.1)
+
+**C3 implementation contract; confirm with the C2 and C4 owners before integration.** C4 remains responsible for calling C2 separately for every overnight destination and collecting an explicit hotel choice for each night. C3 does not call C2 and does not claim that a selection is booked. The new endpoints are:
+
+- `POST /v1/itinerary/plan` — existing schema 1.0 request; a successful multi-destination response now includes `provisional_plan_id`.
+- `POST /v1/itinerary/confirm-accommodation` — schema 1.1 stateless confirmation envelope. It includes the original schema 1.0 journey, provisional plan ID and ordered requirement IDs, plus one selected hotel per requirement.
+- `POST /v1/itinerary/accommodation-unavailable` — schema 1.1 report for one rejected OSM place and bounded alternative-place search.
+
+The provisional ID is a deterministic digest of the original validated request and OSM endpoint identities/coordinates. Confirmation recomputes the provisional plan and rejects a changed ID or changed ordered requirements as stale. No plan is stored in a shared file or process-global “latest plan” slot. Confirmation checks that every requirement appears exactly once, the day and OSM ID match, dates match the original trip, hotel IDs are unique, coordinates are valid, and the hotel's coordinates and town label map unambiguously to a nearby catalogue city/town. The selected hotel must also appear exactly once in that overnight's `c2_handoff.recommended_hotels` list with matching name, town and coordinates; supplied price, hospital and accessibility fields must match the C2 record. `recommendation_source` distinguishes `component_2` from a clearly labelled `fixture`. The current geographic matching radius is 30 km; ambiguous nearby town mappings require clarification. This is a bounded mapping rule, not proof that C2 serves that place.
+
+The digest also includes the selected attraction IDs/order and per-day schedule totals, so a regenerated feasible route with different stop selections is treated as a new provisional result.
+
+Example confirmation (fixture-shaped values only):
+
+```json
+{
+  "schema_version": "1.1",
+  "original_journey_request": {"schema_version": "1.0", "journey_type": "multi_destination", "trip": {"duration_days": 3, "accommodation_nights": 2, "start_date": "2027-01-10", "end_date": "2027-01-13", "party_size": 2}, "locations": {"starting_location": {"name": "Galle"}, "final_destination": {"name": "Anuradhapura"}}, "journey_preferences": {"same_hotel": false, "allow_intermediate_overnight": true, "accommodation_locations_flexible": true}},
+  "provisional_plan_id": "<64-character-id-returned-by-C3>",
+  "overnight_requirement_ids": ["overnight-day-1-<osm-id>", "overnight-day-2-<osm-id>"],
+  "selected_accommodations": [
+    {"overnight_requirement_id": "overnight-day-1-<osm-id>", "day_number": 1, "place_osm_id": "<osm-id>", "requested_town": "<provisional OSM place name>", "check_in_date": "2027-01-10", "check_out_date": "2027-01-11", "selected_hotel_id": "<C2 hotel ID>", "selected_hotel_name": "<C2 hotel name>", "hotel_town": "<C2 hotel town>", "hotel_latitude": 6.84, "hotel_longitude": 79.96, "price_per_night": 12000, "total_accommodation_cost": 12000, "currency": "LKR", "accessibility_information": [], "nearest_hospital_km": 2.1},
+    {"overnight_requirement_id": "overnight-day-2-<osm-id>", "day_number": 2, "place_osm_id": "<osm-id>", "requested_town": "<provisional OSM place name>", "check_in_date": "2027-01-11", "check_out_date": "2027-01-12", "selected_hotel_id": "<C2 hotel ID>", "selected_hotel_name": "<C2 hotel name>", "hotel_town": "<C2 hotel town>", "hotel_latitude": 7.43, "hotel_longitude": 80.22}
+  ]
+}
+```
+
+Each selected-accommodation object also requires `recommendation_source` (`component_2` or `fixture`) and a `c2_handoff` object containing the per-night C2 `trip`/`tourist_trip_details` plus its full `recommended_hotels` array. C3 matches `selected_hotel_id` against exactly one recommendation and checks that the selected name, town, coordinates, and supplied price/hospital fields agree. Optional `c2_hotel_details` carries the C2 `GET /hotels/{hotel_id}` response when C4 has fetched it; supplied nearest-hospital name/distance or feature status must agree with that response. Fixture values must use `recommendation_source: "fixture"`; they are not C2 recommendations.
+
+On acceptance, C3 substitutes each selected hotel's coordinates at the corresponding day boundary and calls the existing multi-day daily optimizer again. This recomputes OSRM matrices/routes, daily attraction order and schedules, route geometry, and route-based restaurant candidates/ranks. The response is `planned` only after the optimizer pipeline succeeds; otherwise it returns a constraint/data/search status. The response includes selected hotel details, supplied accommodation costs when provided, route constraint validation, and `accommodation_booking_status: "not_booked"`. Prices are reported as supplied metadata and are not optimized. C2's existing `for_c3` hotel fields (`hotel_id`, `name`, `town`, `stay_in`, `latitude`, `longitude`, `price_per_night_lkr`, `total_hotel_cost_lkr`, `nearest_hospital_km`, and in the fetched branch `nearest_hospital_minutes`) must be mapped explicitly by C4. The field names do not match the schema 1.1 envelope one-for-one; C3 does not reinterpret cost or health values silently.
+
+When C2 returns no option for a requirement, C4 may call `/v1/itinerary/accommodation-unavailable` with the original journey, current plan ID, requirement ID and rejected OSM place IDs for that night. C3 excludes those IDs in the bounded candidate search and returns `accommodation_adjustment_required` with a new provisional plan ID if another route is found. Because this interface is stateless, C4 must carry forward the complete rejected-ID list for that night (including the newly rejected current place) on every repeated adjustment call; C3 cannot remember prior rejections that are omitted. It returns `search_incomplete`, `planning_timeout`, `infeasible`, or `data_unavailable` as applicable when none is returned. A single no-results response from C2 does not establish that accommodation is globally unavailable.
+
+The C2 service accepts one destination at a time at `POST /recommendations`; its structured request uses `destination`, optional `check_in`/`check_out`, `adults`, `children`, `budget_lkr`, `interests`, `accessibility_needs`, `health`, and `health_consent` (plus documented optional fields such as `nights`, `must`, and `wishes`). It can return hotel IDs, town, coordinates, nightly and total costs, nearest-hospital distance/time and availability/feature metadata in its own result. The local branch's handoff uses `for_c3.trip`; fetched `origin/Hotel_Recommendation` uses `for_c3.tourist_trip_details`. Its README describes November data for 46 towns and nearby-town hotel search, but does not guarantee accommodation coverage for every OSM candidate. C4 must submit a destination supported by C2 and handle an empty `ranked_hotels` list.
+
+The C4 service currently does not orchestrate C2/C3; its existing code only exposes health. The endpoints and envelope above are implemented in C3 but remain a proposed cross-component contract pending team agreement. Multi-stop explicit destination waypoints, medical-access constrained optimization, and budget-aware hotel choice are not claimed by this interface.
