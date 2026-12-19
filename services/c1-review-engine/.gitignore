@@ -4,9 +4,10 @@ models/*.json
 models/*.bin
 models/*.pt
 models/*.safetensors
+models/*.onnx
+models/*.onnx.data
 !models/.gitkeep
 !models/deberta_absa_config.json
-!models/deberta_v3_small_absa.onnx.data
 
 
 # Frontend build & dependencies

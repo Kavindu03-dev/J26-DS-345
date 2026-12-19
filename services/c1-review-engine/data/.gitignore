@@ -15,8 +15,13 @@ checkpoints/*
 !processed/*_report*.csv
 !processed/*_breakdown*.csv
 
-# Strictly ignore large scraped corpora (exceeds 100MB GitHub limit)
+# Strictly ignore large scraped/enriched corpora & live update temp/log outputs
 processed/research_dataset_unified.csv
+processed/reviews_enriched.csv
 processed/reviews_by_hotel.json
+processed/c2_trusted_reviews.csv.gz
+processed/live/
+raw/hotels_seed_backup_*.csv
+raw/reviews_raw_*.csv
 
 
