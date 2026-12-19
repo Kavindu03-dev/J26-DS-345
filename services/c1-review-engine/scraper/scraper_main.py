@@ -31,16 +31,29 @@ from src.extractors.tripadvisor_extractor import extract_tripadvisor_reviews
 from src.processing.normalizer import normalize_and_export_dataset
 from src.utils import long_delay
 
-def run_extraction_platforms(platform="all", max_reviews=DEFAULT_REVIEWS_PER_ENTITY, headless=DEFAULT_HEADLESS, limit_hotels=None, reset_ta_checkpoint=False, reset_gmap_checkpoint=False):
+def run_extraction_platforms(platform="all", max_reviews=DEFAULT_REVIEWS_PER_ENTITY, headless=DEFAULT_HEADLESS, limit_hotels=None, reset_ta_checkpoint=False, reset_gmap_checkpoint=False, refresh_scores=False, random_sample=False):
     """Execute review extraction across specified platforms for the same hotels."""
     print("=================================================================")
     print(f"      PHASE 3: MULTI-SOURCE REVIEW & TRUST EXTRACTION ({platform.upper()}) ")
     print("=================================================================")
     
+    if random_sample:
+        # Booking.com only (added 2026-12-01): a random sample of each hotel's English reviews, all hotels
+        extract_booking_reviews(max_reviews_per_hotel=max_reviews, headless=headless, limit_hotels=limit_hotels,
+                                random_sample=True)
+        return
+
+    if refresh_scores:
+        # Booking.com only (added 2026-12-01): re-read the scores of reviews already collected, nothing else
+        extract_booking_reviews(max_reviews_per_hotel=max_reviews, headless=headless, limit_hotels=limit_hotels,
+                                refresh_scores=True)
+        return
+
     if platform in ["all", "booking"]:
         print("\n>>> [1/3] Extracting Verified Reviews from Booking.com...")
         booking_cap = max(10, int(max_reviews * 0.50)) if platform == "all" else max_reviews
-        extract_booking_reviews(max_reviews_per_hotel=booking_cap, headless=headless, limit_hotels=limit_hotels)
+        extract_booking_reviews(max_reviews_per_hotel=booking_cap, headless=headless, limit_hotels=limit_hotels,
+                                refresh_scores=refresh_scores)
         long_delay(3.0, 6.0)
 
     if platform in ["all", "google"]:
@@ -96,9 +109,18 @@ def main():
     parser.add_argument("--reset-ta-checkpoint", action="store_true", help="Reset previous TripAdvisor checkpoint flags (useful after DataDome unblock)")
     parser.add_argument("--reset-gmap-checkpoint", action="store_true", help="Reset previous Google Maps checkpoint flags (to extract 20 reviews for previously visited properties)")
     parser.add_argument("--headful", action="store_true", help="Run browser in visible mode (default is headless)")
+    parser.add_argument("--refresh-scores", action="store_true",
+                        help="Booking.com only: collect nothing new, re-read the real score and reviewer country of the "
+                             "reviews already collected (saved to data/raw/reviews_booking_score_fixes.csv, used by --phase export)")
+    parser.add_argument("--random-sample", action="store_true",
+                        help="Booking.com only: a random sample of --max-reviews English reviews per hotel (random pages of "
+                             "10; all reviews if a hotel has fewer), for every hotel in the seed, saved to "
+                             "data/raw/reviews_raw_booking_random.csv; --phase export then uses it instead of the older reviews")
 
     args = parser.parse_args()
     headless = not args.headful
+    if args.random_sample and args.refresh_scores:
+        parser.error("use --random-sample or --refresh-scores, not both")
 
     if args.phase == "all":
         run_full_pipeline(
@@ -118,7 +140,9 @@ def main():
             headless=headless,
             limit_hotels=args.limit_hotels,
             reset_ta_checkpoint=args.reset_ta_checkpoint,
-            reset_gmap_checkpoint=args.reset_gmap_checkpoint
+            reset_gmap_checkpoint=args.reset_gmap_checkpoint,
+            refresh_scores=args.refresh_scores,
+            random_sample=args.random_sample
         )
     elif args.phase == "export":
         normalize_and_export_dataset()
